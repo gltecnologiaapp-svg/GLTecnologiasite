@@ -33,9 +33,7 @@
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-light);
@@ -88,7 +86,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transform: none;
     }
 
     .brand-title {
@@ -181,9 +178,7 @@
       margin-bottom: 16px;
     }
 
-    .hero h1 span {
-      color: var(--orange);
-    }
+    .hero h1 span { color: var(--orange); }
 
     .hero p {
       font-size: 1.02rem;
@@ -245,7 +240,6 @@
       gap: 8px;
     }
 
-    /* CARTÃO DO LOGO ORIGINAL INTEIRO E FIXADO */
     .hero-logo-card {
       background: #F1F3F6;
       border-radius: 28px;
@@ -272,7 +266,6 @@
       width: 100%;
       height: auto;
       object-fit: contain;
-      transform: none;
       display: block;
     }
 
@@ -377,9 +370,7 @@
       gap: 10px;
     }
 
-    .feature-list li strong {
-      color: var(--navy);
-    }
+    .feature-list li strong { color: var(--navy); }
 
     .screen-switcher {
       display: flex;
@@ -427,34 +418,16 @@
       position: relative;
     }
 
-    .phone-screen.dark-ui {
-      background: #0B1221;
-      color: #F8FAFC;
-    }
+    .phone-screen.dark-ui { background: #0B1221; color: #F8FAFC; }
+    .phone-screen.light-ui { background: #F1F5F9; color: #0F172A; }
 
-    .phone-screen.light-ui {
-      background: #F1F5F9;
-      color: #0F172A;
-    }
-
-    /* UI Classes App (Dark) */
     .cls-topbar {
       background: linear-gradient(135deg, #D97706, #B45309);
       padding: 14px;
       color: #fff;
     }
-
-    .cls-topbar h4 {
-      font-size: 0.92rem;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-    }
-
-    .cls-topbar small {
-      display: block;
-      font-size: 0.72rem;
-      opacity: 0.92;
-    }
+    .cls-topbar h4 { font-size: 0.92rem; font-weight: 900; letter-spacing: 0.3px; }
+    .cls-topbar small { display: block; font-size: 0.72rem; opacity: 0.92; }
 
     .cls-xp-box {
       background: rgba(0, 0, 0, 0.25);
@@ -467,290 +440,48 @@
       font-size: 0.76rem;
     }
 
-    .xp-bar {
-      width: 110px;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 4px;
-    }
+    .xp-bar { width: 110px; height: 7px; background: rgba(255, 255, 255, 0.2); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .xp-fill { height: 100%; background: #FACC15; }
+    .cls-body { padding: 12px; display: grid; gap: 10px; }
+    .cls-card { background: #131E36; border: 1px solid #233354; border-radius: 14px; padding: 12px; }
+    .cls-select { width: 100%; background: #0B1221; border: 1.5px solid #F59E0B; color: #FBBF24; padding: 9px 10px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; margin-top: 6px; }
+    .cls-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ui-pill-btn { border: none; border-radius: 10px; padding: 9px 10px; font-size: 0.76rem; font-weight: 800; color: #fff; text-align: center; }
+    .trail-node { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 0; }
+    .node-badge { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 900; position: relative; margin-bottom: 6px; }
+    .node-num { position: absolute; bottom: -5px; right: -6px; background: #0B1221; color: #FBBF24; border: 1px solid #F59E0B; font-size: 0.65rem; padding: 1px 5px; border-radius: 99px; }
 
-    .xp-fill {
-      height: 100%;
-      background: #FACC15;
-    }
+    .report-paper { background: #FFFFFF; color: #1E293B; border-radius: 12px; padding: 14px; font-size: 0.76rem; }
+    .report-paper h5 { text-align: center; color: #0F2342; font-size: 0.86rem; font-weight: 900; margin: 6px 0 2px; }
+    .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; padding: 8px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0; }
+    .req-box { border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px; margin-bottom: 7px; background: #F8FAFC; }
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; text-align: center; }
+    .sig-slot { border: 1px dashed #94A3B8; border-radius: 8px; padding: 6px; font-size: 0.7rem; }
 
-    .cls-body {
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .cls-card {
-      background: #131E36;
-      border: 1px solid #233354;
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .cls-select {
-      width: 100%;
-      background: #0B1221;
-      border: 1.5px solid #F59E0B;
-      color: #FBBF24;
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      margin-top: 6px;
-    }
-
-    .cls-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .ui-pill-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #fff;
-      text-align: center;
-    }
-
-    .trail-node {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 10px 0;
-    }
-
-    .node-badge {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      font-weight: 900;
-      position: relative;
-      margin-bottom: 6px;
-    }
-
-    .node-num {
-      position: absolute;
-      bottom: -5px;
-      right: -6px;
-      background: #0B1221;
-      color: #FBBF24;
-      border: 1px solid #F59E0B;
-      font-size: 0.65rem;
-      padding: 1px 5px;
-      border-radius: 99px;
-    }
-
-    /* Report Paper inside phone */
-    .report-paper {
-      background: #FFFFFF;
-      color: #1E293B;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.76rem;
-    }
-
-    .report-paper h5 {
-      text-align: center;
-      color: #0F2342;
-      font-size: 0.86rem;
-      font-weight: 900;
-      margin: 6px 0 2px;
-    }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin: 10px 0;
-      padding: 8px;
-      background: #F8FAFC;
-      border-radius: 8px;
-      border: 1px solid #E2E8F0;
-    }
-
-    .req-box {
-      border: 1px solid #E2E8F0;
-      border-radius: 8px;
-      padding: 8px;
-      margin-bottom: 7px;
-      background: #F8FAFC;
-    }
-
-    .sig-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    .sig-slot {
-      border: 1px dashed #94A3B8;
-      border-radius: 8px;
-      padding: 6px;
-      font-size: 0.7rem;
-    }
-
-    /* UI Ranking & Diretor Master (Light) */
-    .rk-header {
-      background: #0F2342;
-      color: #fff;
-      padding: 14px;
-    }
-
-    .rk-header h4 {
-      font-size: 1rem;
-      font-weight: 900;
-    }
-
-    .rk-header small {
-      color: #FBBF24;
-      font-size: 0.73rem;
-      display: block;
-    }
-
-    .rk-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 10px 10px 4px;
-    }
-
-    .rk-tab {
-      background: #fff;
-      border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-align: center;
-      color: #0F2342;
-    }
-
-    .rk-tab.active {
-      background: #1D4ED8;
-      color: #fff;
-      border-color: #1D4ED8;
-    }
-
-    .rk-tab.purple-active {
-      background: #6D28D9;
-      color: #fff;
-      border-color: #6D28D9;
-    }
-
-    .rk-tab.orange-active {
-      background: #F58220;
-      color: #fff;
-      border-color: #F58220;
-    }
-
-    .rk-card {
-      background: #fff;
-      border: 1px solid #CBD5E1;
-      border-radius: 14px;
-      padding: 11px;
-      margin: 8px 10px;
-      font-size: 0.78rem;
-    }
-
+    .rk-header { background: #0F2342; color: #fff; padding: 14px; }
+    .rk-header h4 { font-size: 1rem; font-weight: 900; }
+    .rk-header small { color: #FBBF24; font-size: 0.73rem; display: block; }
+    .rk-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 10px 4px; }
+    .rk-tab { background: #fff; border: 1px solid #CBD5E1; border-radius: 10px; padding: 7px 4px; font-size: 0.72rem; font-weight: 800; text-align: center; color: #0F2342; }
+    .rk-tab.active { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+    .rk-tab.purple-active { background: #6D28D9; color: #fff; border-color: #6D28D9; }
+    .rk-tab.orange-active { background: #F58220; color: #fff; border-color: #F58220; }
+    .rk-card { background: #fff; border: 1px solid #CBD5E1; border-radius: 14px; padding: 11px; margin: 8px 10px; font-size: 0.78rem; }
     .rk-card.blue-tint { background: #EFF6FF; border-color: #BFDBFE; }
     .rk-card.purple-tint { background: #F5F3FF; border-color: #DDD6FE; }
     .rk-card.green-tint { background: #ECFDF5; border-color: #A7F3D0; }
     .rk-card.pink-tint { background: #FDF2F8; border-color: #FBCFE8; }
     .rk-card.gold-tint { background: #FFFBEB; border-color: #FCD34D; }
-
-    .rk-card h5 {
-      font-size: 0.84rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .rk-input {
-      width: 100%;
-      background: #fff;
-      border: 1px solid #94A3B8;
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 0.78rem;
-      margin-bottom: 6px;
-      color: #0F172A;
-    }
-
-    .role-chips {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin: 6px 0;
-    }
-
-    .role-chip {
-      border: 1px solid #CBD5E1;
-      background: #fff;
-      border-radius: 8px;
-      padding: 5px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.72rem;
-    }
-
-    .role-chip.selected {
-      background: #15803D;
-      color: #fff;
-      border-color: #15803D;
-    }
-
-    .pts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .pts-pill {
-      border-radius: 999px;
-      padding: 6px 8px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.7rem;
-      text-align: center;
-    }
-
-    .star-unit-box {
-      background: #0F2342;
-      color: #fff;
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
-
-    .star-progress {
-      height: 6px;
-      background: rgba(255,255,255,0.2);
-      border-radius: 99px;
-      margin: 6px 0;
-      overflow: hidden;
-    }
-
-    .star-progress-fill {
-      height: 100%;
-      background: #FBBF24;
-    }
+    .rk-card h5 { font-size: 0.84rem; font-weight: 900; margin-bottom: 6px; }
+    .rk-input { width: 100%; background: #fff; border: 1px solid #94A3B8; border-radius: 8px; padding: 7px 9px; font-size: 0.78rem; margin-bottom: 6px; color: #0F172A; }
+    .role-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+    .role-chip { border: 1px solid #CBD5E1; background: #fff; border-radius: 8px; padding: 5px; text-align: center; font-weight: 700; font-size: 0.72rem; }
+    .role-chip.selected { background: #15803D; color: #fff; border-color: #15803D; }
+    .pts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .pts-pill { border-radius: 999px; padding: 6px 8px; color: #fff; font-weight: 800; font-size: 0.7rem; text-align: center; }
+    .star-unit-box { background: #0F2342; color: #fff; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .star-progress { height: 6px; background: rgba(255,255,255,0.2); border-radius: 99px; margin: 6px 0; overflow: hidden; }
+    .star-progress-fill { height: 100%; background: #FBBF24; }
 
     /* ================= INTERACTIVE DEMO SANDBOX ================= */
     .sandbox-grid {
@@ -770,31 +501,11 @@
       justify-content: space-between;
     }
 
-    .sandbox-card h3 {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
+    .sandbox-card h3 { font-size: 1.15rem; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .sandbox-card > div > p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; }
 
-    .sandbox-card > div > p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 9px 11px;
@@ -803,13 +514,7 @@
       font-size: 0.85rem;
     }
 
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
+    .action-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     .btn-sm {
       border: none;
       border-radius: 10px;
@@ -818,12 +523,13 @@
       font-size: 0.78rem;
       cursor: pointer;
       color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: transform 0.1s;
     }
-
-    .btn-sm:active {
-      transform: scale(0.97);
-    }
+    .btn-sm:active { transform: scale(0.97); }
 
     .status-banner {
       background: #F8FAFC;
@@ -871,9 +577,7 @@
       color: #14532D;
     }
 
-    .bank-box strong {
-      color: #0F2342;
-    }
+    .bank-box strong { color: #0F2342; }
 
     .pix-grid-3 {
       display: grid;
@@ -888,6 +592,14 @@
       border: 1.5px solid #CBD5E1;
       border-radius: 16px;
       padding: 16px;
+    }
+
+    .admin-box {
+      margin-top: 22px;
+      padding: 16px;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 16px;
     }
 
     .validator-box {
@@ -914,11 +626,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .footer-grid h4 {
-      color: #fff;
-      margin-bottom: 10px;
-      font-size: 1rem;
-    }
+    .footer-grid h4 { color: #fff; margin-bottom: 10px; font-size: 1rem; }
 
     .contact-card-footer {
       background: rgba(255, 255, 255, 0.06);
@@ -929,23 +637,9 @@
       gap: 12px;
     }
 
-    .contact-person {
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .contact-person:last-of-type {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .whatsapp-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
+    .contact-person { padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .contact-person:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .whatsapp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .whatsapp-btn {
       display: inline-flex;
       align-items: center;
@@ -970,24 +664,10 @@
       color: #94A3B8;
     }
 
-    @media (max-width: 1050px) {
-      .sandbox-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    @media (max-width: 1050px) { .sandbox-grid { grid-template-columns: 1fr; } }
     @media (max-width: 960px) {
-      .hero-grid,
-      .app-showcase,
-      .app-showcase.reverse,
-      .footer-grid,
-      .pix-grid-3 {
-        grid-template-columns: 1fr;
-      }
-
-      nav {
-        display: none;
-      }
+      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3 { grid-template-columns: 1fr; }
+      nav { display: none; }
     }
   </style>
 </head>
@@ -1032,3 +712,896 @@
           <div class="pill">⭐ App Diretor Master (v2.0)</div>
           <div class="pill">🛡️ 100% Offline + Backup .JSON</div>
         </div>
+
+        <div class="hero-actions">
+          <a href="#licenca-pix" class="btn-primary">💠 Adquirir Licenças via Pix</a>
+          <a href="#contato" class="btn-outline">📱 Ver Contatos</a>
+        </div>
+      </div>
+
+      <div class="hero-logo-card">
+        <div class="hero-logo-zoom-box">
+          <img src="logo1.png" alt="GL Tecnologia APP — Logo Oficial" class="hero-logo-img" />
+        </div>
+        <p>Projeto Líder Luiz Eduardo • Suíte Oficial v2.0 & v2.2</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APLICATIVOS ================= -->
+  <section class="section">
+    <!-- 1. CLASSES -->
+    <div id="classes" class="section-header">
+      <div class="eyebrow">Aplicativo 01 • Versão 2.2</div>
+      <h2>Classes de Amigo à Guia</h2>
+      <p>Trilha dividida em Físico & Espiritual, Ficha Cadastral completa, anexos de provas, assinatura digital do líder e geração de Portfólio Oficial em PDF.</p>
+    </div>
+
+    <div class="app-showcase">
+      <div class="app-info">
+        <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.2</span>
+        <h3>Cartões de Classes Gamificados com Portfólio Oficial</h3>
+        <p>
+          Acompanhe o progresso de cada desbravador desde <strong>Amigo & Avançada (10 anos)</strong> até <strong>Guia</strong>. Cada requisito concluído soma XP, evolui a patente (ex.: <em>Patente: Aspirante • 220 / 300 XP</em>) e alimenta automaticamente o relatório imprimível.
+        </p>
+        <ul class="feature-list">
+          <li><span>🧭</span><div><strong>Trilha Dividida (Física e Espiritual):</strong> Navegação visual por fases (#1 Idade Mínima, #2 Membro Ativo, #3 Voto e Lei, #4 Livro de Leitura, #5 Vaso de Barro até #33 Especialidade Missionária/Agrícola).</div></li>
+          <li><span>🪪</span><div><strong>Ficha Cadastral do Desbravador:</strong> Foto 3×4 pela câmera, Nome Completo, Data de Nascimento com cálculo automático de idade, Celular, CPF, Pai, Mãe, Tipo Sanguíneo e Alergias.</div></li>
+          <li><span>📎</span><div><strong>Comprovantes & Assinatura Digital:</strong> Anexe múltiplas fotos ou PDFs por requisito e valide com a <strong>Assinatura Digital do Líder</strong> protegida por senha, convertida para PNG limpo.</div></li>
+          <li><span>🖨️</span><div><strong>Relatórios da Classe & Assinaturas Oficiais:</strong> Relatório Físico/Prático e Espiritual pronto para impressão com campos de assinatura para <strong>Diretor(a)</strong>, <strong>Regional</strong>, <strong>Distrital</strong> e <strong>Instrutor de classes</strong>.</div></li>
+        </ul>
+        <div>
+          <strong style="font-size: 0.84rem; color: var(--navy); display: block; margin-bottom: 8px;">Alterne entre as telas reais do aplicativo:</strong>
+          <div class="screen-switcher" id="clsTabs">
+            <button class="tab-btn active" onclick="showClsScreen('inicial', this)">1. Tela Inicial (0 XP)</button>
+            <button class="tab-btn" onclick="showClsScreen('trilhas', this)">2. Trilhas & Progresso</button>
+            <button class="tab-btn" onclick="showClsScreen('ficha', this)">3. Ficha Cadastral</button>
+            <button class="tab-btn" onclick="showClsScreen('fase', this)">4. Fase #1 & Assinatura</button>
+            <button class="tab-btn" onclick="showClsScreen('relatorio', this)">5. Relatório Oficial PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-screen dark-ui" id="clsPhoneScreen"></div>
+      </div>
+    </div>
+
+    <!-- 2. RANKING UNIDADES -->
+    <div id="ranking" class="section-header" style="margin-top: 72px;">
+      <div class="eyebrow">Aplicativo 02 • Versão 2.0</div>
+      <h2>Ranking Unidades — Arautos da Verdade</h2>
+      <p>Pontuação automatizada de presença, pontualidade, uniforme, convidados externos, atividades da unidade e geração de Ranking PDF.</p>
+    </div>
+
+    <div class="app-showcase reverse">
+      <div class="phone-frame">
+        <div class="phone-screen light-ui" id="rkPhoneScreen"></div>
+      </div>
+
+      <div class="app-info">
+        <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.0</span>
+        <h3>Controle Completo da Unidade & Pontuação por Critérios</h3>
+        <p>
+          Desenvolvido para o <strong>Clube Arautos da Verdade</strong> (ex.: <em>Unidade Falcão</em>), organiza lançamentos por data, horário de referência e período, gerando o <strong>Ranking PDF</strong> e exportando o backup <code>.json</code> para o Diretor Master.
+        </p>
+        <ul class="feature-list">
+          <li><span>⏱️</span><div><strong>1. Clube, Unidade, Dia e Horário:</strong> Regra automática de horário (até <code>+5 min = 100% dos pontos</code>; após = metade) e botão <em>Somar Dia para Todos</em>.</div></li>
+          <li><span>⭐</span><div><strong>2. Meta 5 Estrelas (+500 pts):</strong> Define a quantidade de integrantes da unidade (ex.: 6, 8, 10) e calcula automaticamente quanto falta para a premiação 5 estrelas.</div></li>
+          <li><span>🧑‍🤝‍🧑</span><div><strong>3. Cadastro de Integrantes & Pontos Rápidos:</strong> Cargos (<em>Conselheiro, Capitão, Secretário, Desbravador</em>), foto pela câmera/galeria e botões <code>+30 Horário</code>, <code>+30 Cad/Can/Bíbli</code>, <code>+300 Lenço</code> e <code>+500 Amigo</code>.</div></li>
+          <li><span>🤝</span><div><strong>4. Convidados Externos & Atividades da Unidade:</strong> Convidados (<code>2.000 pts cada</code>) com senha do diretor e checklist com foto para Escola Sabatina e Kit Completo (<code>+500 pts</code>).</div></li>
+        </ul>
+        <div>
+          <strong style="font-size: 0.84rem; color: var(--navy); display: block; margin-bottom: 8px;">Alterne entre as seções do Ranking Unidades:</strong>
+          <div class="screen-switcher" id="rkTabs">
+            <button class="tab-btn active" onclick="showRkScreen('lancamento', this)">1. Lançamento & Meta 5★</button>
+            <button class="tab-btn" onclick="showRkScreen('integrantes', this)">2. Integrantes & Pontos</button>
+            <button class="tab-btn" onclick="showRkScreen('convidados', this)">3. Convidados & Atividades</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. APP DIRETOR MASTER -->
+    <div id="diretor-master" class="section-header" style="margin-top: 72px;">
+      <div class="eyebrow">Aplicativo 03 • Versão 2.0 • Central do Clube</div>
+      <h2>App Diretor Master</h2>
+      <p>Consolide os backups (.json) de todos os conselheiros, configure as faixas de pontuação de 1★ a 5★, registre eventos com assinaturas e gere o PDF oficial do clube.</p>
+    </div>
+
+    <div class="app-showcase">
+      <div class="app-info">
+        <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.0</span>
+        <h3>Painel Executivo do Diretor & Quadro 5 Estrelas</h3>
+        <p>
+          O <strong>App Diretor Master</strong> recebe os arquivos <code>.json</code> exportados pelos conselheiros no <em>Ranking Unidades</em>, soma automaticamente a pontuação de cada unidade e calcula o nível de estrelas (de <strong>1★</strong> a <strong>5★</strong>) e o destaque individual de <em>Conselheiros</em>, <em>Capitães</em> e <em>Secretários</em>.
+        </p>
+        <ul class="feature-list">
+          <li><span>📥</span><div><strong>Importação Consolidada (.json):</strong> Botão <strong>Puxar Backups dos Conselheiros (.json)</strong> que reúne todas as unidades do clube (ex.: <em>Unidade Pantera • 1045 pts • ★★★★★ 100%</em>) em um único painel.</div></li>
+          <li><span>⭐</span><div><strong>Aba Cinco Estrelas (Valor Total e Porcentagens):</strong> Configure o <em>Valor total de 5 estrelas (pontos)</em> e defina as porcentagens personalizadas para <strong>5★ (100%)</strong>, <strong>4★ (70%)</strong>, <strong>3★</strong>, <strong>2★</strong> e <strong>1★</strong>.</div></li>
+          <li><span>📅</span><div><strong>Aba Eventos e PDF:</strong> Registre eventos oficiais do clube com <em>Nome do evento</em>, <em>Data (AAAA-MM-DD)</em>, <em>Descrição / relatório</em>, <strong>Foto Celular / Galeria</strong> e <strong>Coletar Assinatura</strong> digital.</div></li>
+          <li><span>🖨️</span><div><strong>Relatório Geral & Impressão:</strong> Geração imediata de relatório consolidado pelos botões <strong>Imprimir / PD</strong> e <strong>Salvar PDF</strong>, além de opção <strong>Limpar Tudo</strong> para novo ciclo.</div></li>
+        </ul>
+        <div>
+          <strong style="font-size: 0.84rem; color: var(--navy); display: block; margin-bottom: 8px;">Alterne entre as telas reais do App Diretor Master:</strong>
+          <div class="screen-switcher" id="dmTabs">
+            <button class="tab-btn active" onclick="showDmScreen('quadro', this)">1. Quadro 5 Estrelas (Ativo)</button>
+            <button class="tab-btn" onclick="showDmScreen('inicial', this)">2. Tela Inicial & Importação</button>
+            <button class="tab-btn" onclick="showDmScreen('eventos', this)">3. Eventos e PDF</button>
+            <button class="tab-btn" onclick="showDmScreen('estrelas', this)">4. Config. Cinco Estrelas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-screen light-ui" id="dmPhoneScreen"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEÇÃO PAGBANK PIX & CONTADOR FIREBASE ================= -->
+  <section id="licenca-pix" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Licenciamento por Quantidade • PagBank Pix + Firebase</div>
+      <h2>Adquirir Licenças via Pix</h2>
+      <p>Informe o nome do clube/comprador e a quantidade de aplicativos (1, 30, 50 ou quantos precisar). O código Pix é gerado na hora e a senha é liberada assim que o pagamento for confirmado.</p>
+    </div>
+
+    <div class="pix-panel">
+      <div class="bank-box">
+        <strong>🏦 Conta Recebedora (PagBank):</strong><br/>
+        Favorecido: <strong>LUIZ EDUARDO CRUZ DA SILVA</strong> • Chave Pix (CPF): <strong>561.286.902-97</strong> • Valor por aplicativo: <strong>R$ 30,00</strong><br/>
+        Banco: <strong>290 - PagSeguro Internet Instituição de Pagamento S.A.</strong> • Ag: <strong>0001</strong> • Conta: <strong>19386945-0</strong>
+      </div>
+
+      <div class="pix-grid-3">
+        <div class="form-group">
+          <label>Nome do Clube ou Comprador *</label>
+          <input type="text" id="pixClienteNome" placeholder="Ex.: Clube Arautos da Verdade" />
+        </div>
+
+        <div class="form-group">
+          <label>Quantidade de aplicativos (ex.: 1, 30, 50)</label>
+          <input type="number" id="pixQtdApps" value="1" min="1" oninput="atualizarResumoPix()" />
+        </div>
+
+        <div class="form-group">
+          <label>Total a pagar em Pix (R$ 30,00 cada)</label>
+          <input type="text" id="pixTotalFormatado" readonly value="R$ 30,00" style="font-weight: 900; background: #F8FAFC; color: var(--green);" />
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-sm" style="background: var(--green);" onclick="gerarPedidoPix()">
+          💠 Gerar Pagamento em Pix
+        </button>
+        <button type="button" class="btn-sm" style="background: var(--orange);" onclick="copiarCodigoPix()">
+          📋 Copiar Código Pix
+        </button>
+      </div>
+
+      <!-- RESULTADO DO PIX PARA O CLIENTE (SEM EXPOR A SENHA ANTES DO PAGAMENTO) -->
+      <div id="pixResultadoBox" class="pix-result-box">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <div>
+            <small style="color: var(--text-muted); font-weight: 700;">CÓDIGO DO PEDIDO:</small>
+            <div id="pedidoCodigoTexto" style="font-size: 1.05rem; font-weight: 900; color: var(--navy);">---</div>
+          </div>
+          <div style="text-align: right;">
+            <small style="color: var(--text-muted); font-weight: 700;">STATUS DA SENHA:</small>
+            <div id="statusPedidoBadge" style="font-size: 0.92rem; font-weight: 900; color: #B45309;">🔒 Aguardando Pagamento Pix</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label>1º Passo — Copie e pague o Pix no app do seu banco:</label>
+          <textarea id="pixCopiaCola" rows="3" readonly style="font-size: 0.78rem; background: #fff; font-family: monospace;"></textarea>
+        </div>
+
+        <p style="font-size: 0.82rem; color: #334155; margin-bottom: 10px;">
+          <strong>2º Passo:</strong> Após pagar o Pix, envie o comprovante no WhatsApp para liberarmos sua senha imediatamente (válida para <strong id="resumoQtdTexto">1</strong> aparelho(s)):
+        </p>
+
+        <div class="action-row">
+          <a id="btnEnviarComprovanteWpp" href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="btn-sm" style="background: #16A34A;">
+            📲 Enviar Comprovante no WhatsApp (Luiz Eduardo)
+          </a>
+          <button type="button" class="btn-sm" style="background: var(--navy);" onclick="verificarLiberacaoCliente()">
+            🔄 Já paguei — Verificar Liberação da Senha
+          </button>
+        </div>
+
+        <div id="boxSenhaLiberada" style="display:none; margin-top: 12px; background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 12px; padding: 12px; color: #14532D;">
+          <strong>✅ Pagamento Confirmado! Sua senha de ativação é:</strong>
+          <div id="senhaLiberadaFinal" style="font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; margin-top: 4px; color: #0F2342;"></div>
+        </div>
+      </div>
+
+      <!-- ÁREA DO ADMINISTRADOR (LUIZ EDUARDO) PARA LIBERAR APÓS CAIR O PIX -->
+      <div class="admin-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <strong style="color: #92400E; font-size: 0.92rem;">🔑 Área do Administrador (Luiz Eduardo)</strong>
+            <div style="font-size: 0.78rem; color: #78350F;">Confirme aqui os pagamentos recebidos no PagBank para liberar a senha ao cliente.</div>
+          </div>
+          <button type="button" class="btn-sm" style="background: #92400E;" onclick="abrirPainelAdmin()">
+            🔓 Gerenciar & Liberar Senhas
+          </button>
+        </div>
+
+        <div id="painelAdminLista" style="display: none; margin-top: 14px;"></div>
+      </div>
+
+      <!-- VALIDADOR / CONTADOR DE SENHA NO FIREBASE -->
+      <div class="validator-box">
+        <h3 style="font-size: 1.05rem; font-weight: 900; color: var(--navy); margin-bottom: 6px;">
+          🔐 Consultar e Contar Uso da Senha no Firebase
+        </h3>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+          Valida se a senha já foi paga/liberada e controla o limite exato de aparelhos (ex.: 1, 30, 50).
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Senha da Licença</label>
+            <input type="text" id="validarSenhaInput" placeholder="Ex.: GL30-A1B2C3" />
+          </div>
+          <div class="form-group">
+            <label>ID do Aparelho (ex.: Android ID)</label>
+            <input type="text" id="validarDeviceInput" value="APARELHO-01" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-sm" style="background: var(--navy);" onclick="consultarSenhaFirebase()">
+            🔍 Consultar Contador
+          </button>
+          <button type="button" class="btn-sm" style="background: var(--blue);" onclick="consumirLicencaFirebase()">
+            📲 Ativar Aparelho (+1 Uso)
+          </button>
+        </div>
+
+        <div id="resultadoValidacaoFirebase" style="margin-top: 10px; font-size: 0.84rem; font-weight: 700; color: var(--navy);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE SANDBOX ================= -->
+  <section id="simulador" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Experimente no Navegador</div>
+      <h2>Simulador Interativo dos 3 Aplicativos</h2>
+      <p>Teste ao vivo a assinatura de requisitos, o lançamento de pontos da unidade e a apuração de estrelas no Diretor Master.</p>
+    </div>
+
+    <div class="sandbox-grid">
+      <div class="sandbox-card">
+        <div>
+          <h3>🏕️ 1. Classes (v2.2)</h3>
+          <p>Conclua requisitos e assine com a senha de administrador.</p>
+          <div class="status-banner">
+            <div>
+              <strong id="simPathfinderName" style="color: var(--navy);">Luiz Eduardo Cruz da Silva</strong>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">52 anos • O+ • Aspirante</div>
+            </div>
+            <div style="background: #FEF3C7; color: #B45309; padding: 5px 10px; border-radius: 99px; font-weight: 900; font-size: 0.78rem;">
+              <span id="simXpVal">220</span> / 300 XP
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nome do Desbravador(a)</label>
+            <input type="text" id="inpName" value="Luiz Eduardo Cruz da Silva" oninput="updateSimProfile()" />
+          </div>
+          <div class="form-group">
+            <label>Requisito (#3 Voto e Lei • +30 XP)</label>
+            <textarea id="inpNote" rows="2">Decorado e explicado o significado do Voto e da Lei dos Desbravadores.</textarea>
+          </div>
+        </div>
+        <div>
+          <div class="action-row">
+            <button class="btn-sm" style="background: var(--orange);" onclick="signRequirement()">✍️ Assinar Líder</button>
+            <button class="btn-sm" style="background: var(--blue);" onclick="downloadBackup('classes')">💾 Backup .JSON</button>
+          </div>
+          <div id="clsFeedback" style="margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--green);"></div>
+        </div>
+      </div>
+
+      <div class="sandbox-card">
+        <div>
+          <h3>🏆 2. Ranking Unidades (v2.0)</h3>
+          <p>Clube <strong>Arautos da Verdade</strong> • Unidade Falcão.</p>
+          <div class="status-banner">
+            <div>
+              <strong style="color: var(--navy);">Unidade Falcão</strong>
+              <div style="font-size: 0.74rem; color: var(--text-muted);" id="rkMetaStatus">Meta 5★: 1 / 6 cadastrados</div>
+            </div>
+            <div style="background: #DCFCE7; color: #15803D; padding: 5px 10px; border-radius: 99px; font-weight: 900; font-size: 0.8rem;">
+              <span id="rkTotalPts">30</span> pts
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+            <div class="form-group">
+              <label>Integrante</label>
+              <input type="text" id="rkMemberName" placeholder="Ex.: Carlos" />
+            </div>
+            <div class="form-group">
+              <label>Cargo</label>
+              <select id="rkMemberRole">
+                <option>Desbravador</option>
+                <option>Conselheiro(a)</option>
+                <option>Capitão</option>
+                <option>Secretário(a)</option>
+              </select>
+            </div>
+          </div>
+          <div id="rkMembersList">
+            <div class="member-item">
+              <div>
+                <strong>Carlos</strong> <span style="color: var(--text-muted);">(Conselheiro)</span>
+                <div style="font-size: 0.7rem; color: var(--green);">No prazo • +30 pts</div>
+              </div>
+              <div style="display: flex; gap: 4px;">
+                <button class="btn-sm" style="background: var(--orange); padding: 4px 7px; font-size: 0.7rem;" onclick="addMemberPts(300)">+300 Lenço</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="btn-sm" style="background: var(--green);" onclick="addUnitMember()">➕ Adicionar</button>
+          <button class="btn-sm" style="background: var(--teal);" onclick="addUnitActivity(500, 'Escola Sabatina')">+500 Sabatina</button>
+          <button class="btn-sm" style="background: var(--navy);" onclick="downloadBackup('ranking')">💾 Backup</button>
+        </div>
+      </div>
+
+      <div class="sandbox-card">
+        <div>
+          <h3>⭐ 3. Diretor Master (v2.0)</h3>
+          <p>Consolide unidades, calcule estrelas e registre eventos.</p>
+          <div class="status-banner" style="background: #0F2342; color: #fff; border: none;">
+            <div>
+              <strong id="dmUnitTitle">Unidade Pantera</strong>
+              <div style="font-size: 0.74rem; color: #FBBF24;" id="dmStarsLabel">★★★★★ • 100% (5 Estrelas)</div>
+            </div>
+            <div style="background: rgba(251, 191, 36, 0.2); color: #FBBF24; padding: 5px 10px; border-radius: 99px; font-weight: 900; font-size: 0.8rem;">
+              <span id="dmUnitPts">1045</span> pts
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Meta Total de 5 Estrelas (pontos)</label>
+            <input type="number" id="dmMaxStars" value="1000" oninput="recalcDirectorStars()" />
+          </div>
+          <div class="form-group">
+            <label>Registrar Evento do Clube</label>
+            <input type="text" id="dmEventName" placeholder="Ex.: Campori de Unidades 2027" />
+          </div>
+        </div>
+        <div>
+          <div class="action-row">
+            <button class="btn-sm" style="background: var(--blue);" onclick="importSampleJson()">📥 Puxar .JSON</button>
+            <button class="btn-sm" style="background: var(--purple);" onclick="registerClubEvent()">📅 Salvar Evento</button>
+            <button class="btn-sm" style="background: var(--teal);" onclick="downloadBackup('diretor')">📄 Salvar PDF/JSON</button>
+          </div>
+          <div id="dmFeedback" style="margin-top: 8px; font-size: 0.78rem; font-weight: 700; color: var(--navy);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contato">
+    <div class="footer-grid">
+      <div>
+        <h4>GL TECNOLOGIA APP</h4>
+        <p style="font-size: 0.88rem; line-height: 1.6;">
+          Desenvolvimento de aplicativos mobile e web offline-first voltados para a gestão de Clubes de Desbravadores, cartões de classes progressivas, rankings de unidades e painel da diretoria.
+        </p>
+      </div>
+      <div>
+        <h4>Sistemas Publicados</h4>
+        <ul style="list-style: none; font-size: 0.86rem; display: grid; gap: 6px;">
+          <li>• Classes de Amigo à Guia (v2.2)</li>
+          <li>• Ranking Unidades — Arautos da Verdade (v2.0)</li>
+          <li>• App Diretor Master — Quadro 5 Estrelas (v2.0)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atendimento & Contato</h4>
+        <div class="contact-card-footer">
+          <div class="contact-person">
+            <p style="font-size: 0.92rem; color: #fff; font-weight: 800;">👤 Luiz Eduardo</p>
+            <p style="font-size: 0.92rem; color: #FBBF24; font-weight: 800;">📱 92 99393-9567</p>
+          </div>
+          <div class="contact-person">
+            <p style="font-size: 0.92rem; color: #fff; font-weight: 800;">👤 Gabriela Neves</p>
+            <p style="font-size: 0.92rem; color: #FBBF24; font-weight: 800;">📱 92 99223-0892</p>
+          </div>
+          <p style="font-size: 0.78rem; color: #CBD5E1;">Projeto Líder Luiz Eduardo • Manaus - AM</p>
+          <div class="whatsapp-row">
+            <a href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="whatsapp-btn">💬 WhatsApp Luiz Eduardo</a>
+            <a href="https://wa.me/5592992230892" target="_blank" rel="noopener" class="whatsapp-btn">💬 WhatsApp Gabriela Neves</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GL TECNOLOGIA APP — Todos os direitos reservados.</span>
+      <span>Contatos: Luiz Eduardo (92 99393-9567) • Gabriela Neves (92 99223-0892)</span>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    const FIREBASE_URL = 'https://gl-tecnologia-licencas-default-rtdb.firebaseio.com';
+    const VALOR_UNITARIO = 30.00;
+    const SENHA_ADMIN = 'Glpjapp156#';
+
+    const DADOS_PAGBANK = {
+      chavePix: '56128690297',
+      favorecido: 'LUIZ EDUARDO CRUZ DA SILV',
+      cidade: 'MANAUS'
+    };
+
+    let pedidoAtualCodigo = '';
+
+    function formatarCampoEMV(id, valor) {
+      const len = String(valor.length).padStart(2, '0');
+      return `${id}${len}${valor}`;
+    }
+
+    function calcularCRC16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) !== 0 ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function montarPayloadPix(valorNumerico, txid) {
+      const gui = formatarCampoEMV('00', 'br.gov.bcb.pix');
+      const chave = formatarCampoEMV('01', DADOS_PAGBANK.chavePix);
+      const merchantAccount = formatarCampoEMV('26', gui + chave);
+      const merchantCategory = formatarCampoEMV('52', '0000');
+      const currency = formatarCampoEMV('53', '986');
+      const amount = formatarCampoEMV('54', valorNumerico.toFixed(2));
+      const country = formatarCampoEMV('58', 'BR');
+      const name = formatarCampoEMV('59', DADOS_PAGBANK.favorecido);
+      const city = formatarCampoEMV('60', DADOS_PAGBANK.cidade);
+      const txidField = formatarCampoEMV('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || 'GLTECHAPP');
+      const additionalData = formatarCampoEMV('62', txidField);
+
+      const semCrc =
+        formatarCampoEMV('00', '01') +
+        merchantAccount +
+        merchantCategory +
+        currency +
+        amount +
+        country +
+        name +
+        city +
+        additionalData +
+        '6304';
+
+      return semCrc + calcularCRC16(semCrc);
+    }
+
+    function atualizarResumoPix() {
+      const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const total = (qtd * VALOR_UNITARIO).toFixed(2).replace('.', ',');
+      document.getElementById('pixTotalFormatado').value = `R$ ${total}`;
+    }
+
+    function gerarCodigoAleatorio(prefixo) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let bloco = '';
+      for (let i = 0; i < 6; i++) {
+        bloco += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `${prefixo}-${bloco}`;
+    }
+
+    async function gerarPedidoPix() {
+      const cliente = document.getElementById('pixClienteNome').value.trim();
+      if (!cliente) {
+        alert('Por favor, informe o Nome do Clube ou Comprador antes de gerar o Pix.');
+        document.getElementById('pixClienteNome').focus();
+        return;
+      }
+
+      const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const valorTotal = Number((qtd * VALOR_UNITARIO).toFixed(2));
+      const pedidoId = gerarCodigoAleatorio('PED');
+      const senhaSecreta = gerarCodigoAleatorio(`GL${qtd}`);
+      const pixPayload = montarPayloadPix(valorTotal, pedidoId);
+
+      pedidoAtualCodigo = pedidoId;
+
+      const dadosPedido = {
+        pedido_id: pedidoId,
+        cliente,
+        senha: senhaSecreta,
+        limite_apps: qtd,
+        usados: 0,
+        pago: false,
+        status: 'aguardando_pagamento',
+        valor_unitario: VALOR_UNITARIO,
+        valor_pix: valorTotal,
+        aparelhos: {},
+        criado_em: new Date().toISOString()
+      };
+
+      try {
+        await fetch(`${FIREBASE_URL}/pedidos/${encodeURIComponent(pedidoId)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dadosPedido)
+        });
+      } catch (err) {
+        console.warn('Erro ao salvar pedido no Firebase:', err);
+      }
+
+      document.getElementById('pixResultadoBox').style.display = 'block';
+      document.getElementById('boxSenhaLiberada').style.display = 'none';
+      document.getElementById('pedidoCodigoTexto').textContent = pedidoId;
+      document.getElementById('statusPedidoBadge').style.color = '#B45309';
+      document.getElementById('statusPedidoBadge').textContent = '🔒 Aguardando Pagamento Pix';
+      document.getElementById('pixCopiaCola').value = pixPayload;
+      document.getElementById('resumoQtdTexto').textContent = qtd;
+
+      const msgWpp = encodeURIComponent(
+        `Olá Luiz Eduardo! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} aplicativo(s)) para *${cliente}*. Segue o comprovante para liberar a senha:`
+      );
+      document.getElementById('btnEnviarComprovanteWpp').href = `https://wa.me/5592993939567?text=${msgWpp}`;
+    }
+
+    function copiarCodigoPix() {
+      const campo = document.getElementById('pixCopiaCola');
+      if (!campo.value) {
+        alert('Clique primeiro em "Gerar Pagamento em Pix".');
+        return;
+      }
+      campo.select();
+      navigator.clipboard.writeText(campo.value);
+      alert('Código Pix Copia e Cola copiado! Abra o app do seu banco para pagar.');
+    }
+
+    async function verificarLiberacaoCliente() {
+      if (!pedidoAtualCodigo) {
+        alert('Gere um pedido Pix primeiro.');
+        return;
+      }
+
+      try {
+        const resp = await fetch(`${FIREBASE_URL}/pedidos/${encodeURIComponent(pedidoAtualCodigo)}.json`);
+        const pedido = await resp.json();
+
+        if (pedido && pedido.pago === true) {
+          document.getElementById('statusPedidoBadge').style.color = 'var(--green)';
+          document.getElementById('statusPedidoBadge').textContent = '✅ Pago e Liberado';
+          document.getElementById('boxSenhaLiberada').style.display = 'block';
+          document.getElementById('senhaLiberadaFinal').textContent = pedido.senha;
+          document.getElementById('validarSenhaInput').value = pedido.senha;
+        } else {
+          alert('Pagamento ainda pendente de confirmação. Envie o comprovante no WhatsApp para o Luiz Eduardo liberar.');
+        }
+      } catch (err) {
+        alert('Erro ao consultar o status: ' + err.message);
+      }
+    }
+
+    async function abrirPainelAdmin() {
+      const pass = prompt('Digite a senha de Administrador (Luiz Eduardo):');
+      if (pass !== SENHA_ADMIN) {
+        if (pass !== null) alert('Senha de administrador incorreta.');
+        return;
+      }
+
+      const container = document.getElementById('painelAdminLista');
+      container.style.display = 'block';
+      container.innerHTML = '<div style="font-size:0.82rem;color:#78350F;">Carregando pedidos do Firebase...</div>';
+
+      try {
+        const resp = await fetch(`${FIREBASE_URL}/pedidos.json`);
+        const pedidos = await resp.json();
+
+        if (!pedidos) {
+          container.innerHTML = '<div style="font-size:0.82rem;color:#78350F;">Nenhum pedido encontrado ainda.</div>';
+          return;
+        }
+
+        let html = '';
+        Object.keys(pedidos).reverse().forEach(key => {
+          const p = pedidos[key];
+          const pago = p.pago === true;
+          html += `
+            <div style="background:#fff;border:1px solid #FCD34D;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.82rem;">
+              <div>
+                <strong>${p.cliente}</strong> • Pedido: <code>${p.pedido_id}</code><br/>
+                Qtd: <strong>${p.limite_apps} app(s)</strong> • Valor: <strong>R$ ${Number(p.valor_pix).toFixed(2).replace('.', ',')}</strong><br/>
+                Senha: <strong>${p.senha}</strong> • Status: <strong style="color:${pago ? '#15803D' : '#B45309'}">${pago ? 'LIBERADA (' + (p.usados || 0) + '/' + p.limite_apps + ')' : 'AGUARDANDO PIX'}</strong>
+              </div>
+              <div>
+                ${pago
+                  ? `<span style="background:#DCFCE7;color:#15803D;padding:6px 10px;border-radius:8px;font-weight:800;">✓ Aprovado</span>`
+                  : `<button class="btn-sm" style="background:#15803D;" onclick="aprovarPedidoAdmin('${p.pedido_id}')">✅ Confirmar Pix e Liberar Senha</button>`
+                }
+              </div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+      } catch (err) {
+        container.innerHTML = `<div style="color:red;font-size:0.82rem;">Erro ao carregar pedidos: ${err.message}</div>`;
+      }
+    }
+
+    async function aprovarPedidoAdmin(pedidoId) {
+      try {
+        const respPedido = await fetch(`${FIREBASE_URL}/pedidos/${encodeURIComponent(pedidoId)}.json`);
+        const pedido = await respPedido.json();
+        if (!pedido) return;
+
+        await fetch(`${FIREBASE_URL}/pedidos/${encodeURIComponent(pedidoId)}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pago: true, status: 'liberado', aprovado_em: new Date().toISOString() })
+        });
+
+        await fetch(`${FIREBASE_URL}/licencas/${encodeURIComponent(pedido.senha)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            senha: pedido.senha,
+            cliente: pedido.cliente,
+            limite_apps: pedido.limite_apps,
+            usados: 0,
+            bloqueada: false,
+            aparelhos: {},
+            liberado_em: new Date().toISOString()
+          })
+        });
+
+        alert(`Pagamento confirmado! A senha ${pedido.senha} foi liberada para até ${pedido.limite_apps} aplicativo(s).`);
+        abrirPainelAdmin();
+      } catch (err) {
+        alert('Erro ao aprovar pedido: ' + err.message);
+      }
+    }
+
+    async function consultarSenhaFirebase() {
+      const senha = document.getElementById('validarSenhaInput').value.trim().toUpperCase();
+      const out = document.getElementById('resultadoValidacaoFirebase');
+      if (!senha) {
+        alert('Digite a senha para consultar.');
+        return;
+      }
+
+      try {
+        const resp = await fetch(`${FIREBASE_URL}/licencas/${encodeURIComponent(senha)}.json`);
+        const dados = await resp.json();
+        if (!dados) {
+          out.style.color = 'var(--red)';
+          out.textContent = `⛔ Senha "${senha}" não encontrada ou ainda aguardando confirmação de pagamento.`;
+          return;
+        }
+        const usados = Number(dados.usados || 0);
+        const limite = Number(dados.limite_apps || 0);
+        out.style.color = usados >= limite ? 'var(--red)' : 'var(--green)';
+        out.textContent = `Senha ${senha} (${dados.cliente}): ${usados} / ${limite} ativações usadas — ${usados >= limite ? 'LIMITE ATINGIDO' : 'DISPONÍVEL'}.`;
+      } catch (err) {
+        out.style.color = 'var(--red)';
+        out.textContent = `Erro ao consultar Firebase: ${err.message}`;
+      }
+    }
+
+    async function consumirLicencaFirebase() {
+      const senha = document.getElementById('validarSenhaInput').value.trim().toUpperCase();
+      const deviceIdRaw = document.getElementById('validarDeviceInput').value.trim();
+      const out = document.getElementById('resultadoValidacaoFirebase');
+
+      if (!senha || !deviceIdRaw) {
+        alert('Preencha a senha e o ID do aparelho.');
+        return;
+      }
+
+      const deviceKey = deviceIdRaw.replace(/[.#$/[\]]/g, '_');
+      const endpoint = `${FIREBASE_URL}/licencas/${encodeURIComponent(senha)}.json`;
+
+      try {
+        const resp = await fetch(endpoint);
+        const dados = await resp.json();
+
+        if (!dados) {
+          out.style.color = 'var(--red)';
+          out.textContent = `⛔ Senha "${senha}" inválida ou pagamento ainda não confirmado.`;
+          return;
+        }
+
+        const limite = Number(dados.limite_apps || 0);
+        const aparelhos = dados.aparelhos || {};
+
+        if (aparelhos[deviceKey]) {
+          out.style.color = 'var(--blue)';
+          out.textContent = `✓ Aparelho "${deviceIdRaw}" já estava ativado nesta senha (${Number(dados.usados || 0)} / ${limite} usados).`;
+          return;
+        }
+
+        const usadosAtual = Number(dados.usados || 0);
+        if (usadosAtual >= limite) {
+          out.style.color = 'var(--red)';
+          out.textContent = `⛔ BLOQUEADO! A senha ${senha} já atingiu o limite máximo de ${limite} aplicativos.`;
+          return;
+        }
+
+        const novoTotal = usadosAtual + 1;
+        aparelhos[deviceKey] = {
+          device_id: deviceIdRaw,
+          ativado_em: new Date().toISOString()
+        };
+
+        await fetch(endpoint, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            usados: novoTotal,
+            bloqueada: novoTotal >= limite,
+            aparelhos
+          })
+        });
+
+        out.style.color = 'var(--green)';
+        out.textContent = `✓ Ativação registrada! Senha ${senha}: ${novoTotal} / ${limite} usados (restam ${limite - novoTotal}).`;
+      } catch (err) {
+        out.style.color = 'var(--red)';
+        out.textContent = `Erro ao atualizar contador no Firebase: ${err.message}`;
+      }
+    }
+
+    const clsScreens = {
+      inicial: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>Trilha Dividida: Físico & Espiritual</small><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><div style="font-size:0.65rem;opacity:0.85;">DESBRAVADOR(A)</div><strong>Desbravador(a)</strong><div style="font-size:0.68rem;">Idade: 10 anos | Sangue: -</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>0 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:2%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="color:#FBBF24;font-weight:800;font-size:0.78rem;">🎓 SELECIONE A CLASSE</div><select class="cls-select"><option>Classe de Amigo & Avançada (10 anos)</option><option>Classe de Companheiro (11 anos)</option><option>Classe de Pesquisador (12 anos)</option><option>Classe de Pioneiro (13 anos)</option><option>Classe de Excursionista (14 anos)</option><option>Classe de Guia (15 anos)</option></select></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Trilha Física e Prática</div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;">📖 Trilha Espiritual</div></div><div class="cls-card"><div style="text-align:center;font-size:0.72rem;color:#94A3B8;margin-bottom:8px;">Ferramentas:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🪪 Ficha & Identidade</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Relatório Geral</div></div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;margin-top:8px;">🔑 Líder</div></div><div class="cls-card"><div style="font-size:0.7rem;color:#CBD5E1;margin-bottom:8px;">🛡️ Backup local para não perder dados ao limpar o navegador:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#1D4ED8;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#334155;">📂 Restaurar</div></div></div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.72rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#D97706;color:#fff;">🎂<span class="node-num">#1</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.84rem;">1. Idade Mínima</strong><small style="color:#FBBF24;">Disponível</small></div></div>`,
+      trilhas: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><strong>Luiz Eduardo Cruz...</strong><div style="font-size:0.68rem;">Idade: 52 anos | Sangue: O+</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>220 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:73%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="background:#1E293B;border:1px solid #F59E0B;color:#FBBF24;padding:6px 12px;border-radius:99px;font-weight:800;font-size:0.75rem;display:inline-block;">📖 TRILHA ESPIRITUAL E DE LEITURA</div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.7rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#2563EB;color:#fff;">🏅<span class="node-num">#3</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.82rem;">3. Voto e Lei</strong><small style="color:#FBBF24;">Disponível</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">📚<span class="node-num">#4</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">4. Livro de Leitura</strong><small style="color:#94A3B8;">Bloqueado</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">🏺<span class="node-num">#5</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">5. Livro Vaso de Barro</strong><small style="color:#94A3B8;">Bloqueado</small></div></div></div>`,
+      ficha: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;"><div><h4 style="color:#FBBF24;font-size:0.9rem;">🪪 FICHA CADASTRAL DO DESBRAVADOR</h4><small style="color:#94A3B8;">Preencha seus dados oficiais.</small></div><div style="background:#1E293B;border:1px solid #F59E0B;border-radius:10px;padding:6px;text-align:center;font-size:0.65rem;"><div>🧑‍✈️ Foto 3×4</div><span style="background:#D97706;color:#fff;padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px;">📷 Bater Foto</span></div></div><div style="display:grid;gap:7px;font-size:0.74rem;"><div><span style="color:#94A3B8;">Nome Completo *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Luiz Eduardo Cruz da Silva</div></div><div><span style="color:#94A3B8;">Data de Nascimento (DD/MM/AAAA) *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">15/10/1974</div></div><div><span style="color:#94A3B8;">Idade Calculada</span><div style="background:#0B1221;padding:7px;border-radius:8px;color:#FBBF24;font-weight:800;">52 anos</div></div><div><span style="color:#94A3B8;">Número de Celular</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">92993939567</div></div><div><span style="color:#94A3B8;">CPF</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">561.286.902-97</div></div><div><span style="color:#94A3B8;">Nome do Pai / Mãe</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Aluísio Perez • Francisca Cruz</div></div><div><span style="color:#94A3B8;">Tipo Sanguíneo & Alergias</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">O+ • Alergias: Não</div></div></div></div></div>`,
+      fase: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:center;"><small style="color:#FBBF24;font-weight:800;">I. GERAIS</small><span style="background:#78350F;color:#FBBF24;padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;">+30 XP</span></div><h4 style="font-size:0.95rem;margin:4px 0 8px;">1. IDADE MÍNIMA</h4><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;margin-bottom:8px;">Ter, no mínimo, 10 anos de idade.</div><div style="font-size:0.72rem;color:#FBBF24;margin-bottom:4px;">✏️ Suas Anotações / Resposta / Resumo:</div><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;border:1px solid #334155;margin-bottom:10px;">Eu tenho 52 ano</div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;margin-bottom:10px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>☁️ Anexar Comprovantes (Fotos/PDF)</strong><span style="color:#38BDF8;">1 anexo</span></div><div style="color:#10B981;font-weight:700;">✓ 1 comprovante anexado!</div><div style="background:#1E293B;padding:6px;border-radius:6px;margin-top:5px;font-size:0.68rem;">🪪 Documento_Identidade_JPEG.jpg</div></div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:#FBBF24;">✍️ Assinatura Digital do Líder</strong><span style="color:#10B981;font-weight:800;">Assinado</span></div><p style="font-size:0.66rem;color:#94A3B8;margin-bottom:6px;">Exige senha do líder para converter assinatura em PNG limpo.</p><div style="background:#fff;color:#0F172A;padding:6px;border-radius:6px;text-align:center;font-size:0.65rem;"><em>✍️ Assinatura Validada</em><br/><strong>Luiz Eduardo Cruz da Silva</strong><br/><span>490869 - Líder de Desbravadores • 2ª Região - AAmaR - UNoB</span></div></div></div></div>`,
+      relatorio: `<div class="cls-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#34D399;font-size:0.82rem;">📑 RELATÓRIOS DA CLASSE</strong><span style="background:#0F766E;padding:4px 10px;border-radius:8px;font-size:0.72rem;font-weight:800;">🖨️ Imprimir</span></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Físico</div><div class="ui-pill-btn" style="background:#1E293B;">📖 Espiritual</div></div><div class="report-paper"><div style="text-align:center;"><span style="border:1px solid #D97706;color:#B45309;padding:2px 8px;border-radius:99px;font-weight:800;font-size:0.66rem;">CLASSE DE AMIGO</span><h5>CLUBE DE DESBRAVADORES - RELATÓRIO FÍSICO E PRÁTICO</h5><small style="color:#64748B;">Portfólio Oficial • Projeto Líder Luiz Eduardo - Versão 2.2</small></div><div class="report-grid"><div><strong>Nome:</strong> Luiz Eduardo Cruz</div><div><strong>Idade:</strong> 52 anos</div><div><strong>Celular:</strong> 92993939567</div><div><strong>CPF:</strong> 561.286.902-97</div><div><strong>Pai:</strong> Aluísio Perez</div><div><strong>Mãe:</strong> Francisca Cruz</div><div><strong>Sangue:</strong> O+</div><div><strong>Alergias:</strong> Não</div></div><strong style="color:#B45309;">Progresso Físico e Prático:</strong><div class="req-box" style="margin-top:5px;"><strong style="color:#15803D;">[CONCLUÍDO] Fase #1: 1. Idade Mínima</strong> — Ter, no mínimo, 10 anos de idade.<br/><em>Resumo: Eu tenho 52 ano</em><br/><span style="color:#0F766E;font-weight:700;">✓ Assinado pelo Líder: Luiz Eduardo Cruz da Silva</span></div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #30: 6. Flores e Insetos</strong> — Identificar 10 flores silvestres e 10 insetos.</div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #31: 7. Fogueira Natural</strong> — Começar fogueira com materiais naturais.</div><div class="sig-grid"><div class="sig-slot"><strong>Diretor(a)</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Regional</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Distrital</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Instrutor de classes</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div></div></div></div>`
+    };
+
+    function showClsScreen(key, btn) {
+      document.getElementById('clsPhoneScreen').innerHTML = clsScreens[key];
+      if (btn) {
+        document.querySelectorAll('#clsTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    const rkScreens = {
+      lancamento: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Arautos da Verdade • 2026-12-05 a 2027-01-03 • Hora: 08:30</small></div><div class="rk-tabs"><div class="rk-tab active">👥 Contagem</div><div class="rk-tab">📅 Período</div><div class="rk-tab" style="background:#FEF3C7;color:#B45309;border-color:#F59E0B;">📄 Ranking PDF</div></div><div class="rk-card blue-tint"><h5 style="color:#1E3A8A;">1. Clube, Unidade, Dia e Horário do Lançamento</h5><label style="font-size:0.68rem;color:#475569;">Nome do Clube</label><div class="rk-input">Arautos da Verdade</div><label style="font-size:0.68rem;color:#475569;">Nome da Unidade</label><div class="rk-input">Unidade Falcão</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div><label style="font-size:0.66rem;">Dia (AAAA-MM-DD)</label><div class="rk-input">2026-12-05</div></div><div><label style="font-size:0.66rem;">Horário (HH:mm)</label><div class="rk-input">08:30</div></div></div><p style="font-size:0.68rem;color:#334155;margin:4px 0 8px;">Horário definido: 08:30 (até +5 min = 100% dos pontos; após = metade).</p><div class="ui-pill-btn" style="background:#0F766E;margin-bottom:6px;">➕ Somar Dia (2026-12-05 • 08:30) para Todos</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#15803D;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#1D4ED8;">🔄 Restaurar</div></div></div><div class="rk-card"><h5 style="color:#1E3A8A;">2. Meta 5 Estrelas: 0 / 6 cadastrados (+0 pts)</h5><label style="font-size:0.68rem;color:#475569;">Quantidade de integrantes da unidade (ex: 6, 8, 10)</label><div class="rk-input">6</div><p style="font-size:0.68rem;color:#475569;">Faltam 6 cadastro(s) para 5 estrelas (+500 pts e premiação). Pode adicionar quantos membros precisar.</p></div>`,
+      integrantes: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Arautos da Verdade • Unidade Falcão • Hora: 12:00</small></div><div class="rk-card purple-tint"><h5 style="color:#5B21B6;">3. Cadastrar Integrante com Foto</h5><div class="rk-input" style="color:#94A3B8;">Nome</div><div class="role-chips"><div class="role-chip">Conselheiro</div><div class="role-chip">Capitão</div><div class="role-chip">Secretário</div><div class="role-chip selected">Desbravador</div></div><div class="cls-grid-2" style="margin:8px 0;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto Câmera</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div></div><div class="ui-pill-btn" style="background:#15803D;">➕ Adicionar na Unidade</div></div><div class="rk-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:0.9rem;">carlos</strong><div style="font-size:0.7rem;color:#1D4ED8;font-weight:700;">Conselheiro(a) • Acumulado: 30 pts (1 dia(s))</div><div style="font-size:0.68rem;color:#15803D;">Hora gravada/foto: 12:00 • Ref: 12:00 (no prazo (+5 min))</div></div><span style="color:#DC2626;font-size:1rem;">🗑️</span></div><div class="pts-grid"><div class="pts-pill" style="background:#15803D;">+30 Horário</div><div class="pts-pill" style="background:#6D28D9;">+30 Cad/Can/Bíbli</div><div class="pts-pill" style="background:#F58220;">✓ +300 Lenço</div><div class="pts-pill" style="background:#0F766E;">👤 +500 Amigo</div></div></div>`,
+      convidados: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Arautos da Verdade • Projeto Líder Luiz Eduardo - v2.0</small></div><div class="rk-card green-tint"><h5 style="color:#15803D;">4. Convidados Externos — 2.000 pts cada</h5><p style="font-size:0.7rem;margin-bottom:6px;">Meta da unidade: 2 pessoas (1/2) • Total liberado: 0 pts</p><div class="rk-input" style="color:#94A3B8;">Nome do convidado</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div><div class="ui-pill-btn" style="background:#15803D;">Registrar</div></div><div style="font-size:0.72rem;color:#B45309;font-weight:700;">• luiz (pendente senha diretor)</div></div><div class="rk-card pink-tint"><h5 style="color:#9D174D;">5. Atividades da Unidade</h5><div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;">☐ Unidade completa na Escola Sabatina (+500 pts)</span><span style="background:#F58220;color:#fff;padding:4px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">📷 Foto</span></div><div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;">☐ Unidade completa com kit (caderno, caneta e Bíblia) (+500 pts)</span><span style="background:#F58220;color:#fff;padding:4px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">📷 Foto</span></div></div>`
+    };
+
+    function showRkScreen(key, btn) {
+      document.getElementById('rkPhoneScreen').innerHTML = rkScreens[key];
+      if (btn) {
+        document.querySelectorAll('#rkTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    const dmScreens = {
+      quadro: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>1 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab active">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card blue-tint"><div class="ui-pill-btn" style="background:#1D4ED8;margin-bottom:6px;">📂 Puxar Backups dos Conselheiros (.json)</div><div class="cls-grid-2" style="margin-bottom:6px;"><div class="ui-pill-btn" style="background:#15803D;">🖨️ Imprimir / PD</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Salvar PDF</div></div><div class="ui-pill-btn" style="background:#DC2626;">🗑️ Limpar Tudo</div></div><div class="rk-card gold-tint"><h5 style="color:#B45309;">★★★★★ QUADRO DE ESTRELAS</h5><div class="star-unit-box"><div style="display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#FBBF24;font-weight:700;">Unidade • ★★★★★</small><div style="font-size:1.05rem;font-weight:900;">Pantera</div></div><strong style="color:#FBBF24;font-size:1rem;">1045 pts</strong></div><div class="star-progress"><div class="star-progress-fill" style="width:100%;"></div></div><small style="font-size:0.68rem;color:#CBD5E1;">100% • 5★ • 100%</small></div><div style="background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#1D4ED8;font-weight:700;">Conselheiro • ★★★★★</small><br/><strong>Luiz (Pantera)</strong><br/><small style="color:#64748B;">100% • 5★ • 100%</small></div><strong style="color:#1D4ED8;">45 pts</strong></div><div style="background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#6D28D9;font-weight:700;">Capitão • ★</small><br/><strong>João (Pantera)</strong></div><strong style="color:#6D28D9;">0 pts</strong></div></div>`,
+      inicial: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>0 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab active">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card blue-tint"><div class="ui-pill-btn" style="background:#1D4ED8;margin-bottom:6px;">📂 Puxar Backups dos Conselheiros (.json)</div><div class="cls-grid-2" style="margin-bottom:6px;"><div class="ui-pill-btn" style="background:#15803D;">🖨️ Imprimir / PD</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Salvar PDF</div></div><div class="ui-pill-btn" style="background:#DC2626;">🗑️ Limpar Tudo</div></div><div class="rk-card"><p style="color:#334155;font-size:0.8rem;line-height:1.5;">Importe os arquivos <strong>.json</strong> de backup dos conselheiros ou configure os valores e porcentagens na aba <strong>Cinco Estrelas</strong>.</p></div>`,
+      eventos: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>0 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab">🏆 Ranking 5 Estrelas</div><div class="rk-tab purple-active">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card purple-tint"><h5 style="color:#5B21B6;">Eventos — Foto, Assinaturas e Relatório PDF</h5><div class="rk-input" style="color:#64748B;">Nome do evento</div><label style="font-size:0.66rem;color:#475569;">Data do evento (AAAA-MM-DD)</label><div class="rk-input">2026-12-05</div><div class="rk-input" style="color:#64748B;">Descrição / relatório do evento</div><div class="cls-grid-2" style="margin:8px 0;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto Celular</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div></div><div class="ui-pill-btn" style="background:#6D28D9;margin-bottom:6px;">✍️ Coletar Assinatura (0)</div><div class="ui-pill-btn" style="background:#15803D;">💾 Salvar Evento</div></div>`,
+      estrelas: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>0 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab orange-active">⭐ Cinco Estrelas</div></div><div class="rk-card gold-tint"><h5 style="color:#0F2342;">★★★★★ Cinco Estrelas — Valor Total e Porcentagens</h5><p style="font-size:0.7rem;color:#475569;margin-bottom:8px;">Informe o valor total de 5 estrelas e, de 5 até 1 estrela, preencha o valor em pontos e a porcentagem (%).</p><div class="rk-input" style="color:#64748B;">Valor total de 5 estrelas (pontos)</div></div><div class="rk-card"><h5>★★★★★ (5 estrelas)</h5><div class="cls-grid-2"><div class="rk-input" style="color:#64748B;margin-bottom:0;">Valor (5★)</div><div class="rk-input" style="margin-bottom:0;">100%</div></div></div><div class="rk-card"><h5>★★★★ (4 estrelas)</h5><div class="cls-grid-2"><div class="rk-input" style="color:#64748B;margin-bottom:0;">Valor (4★)</div><div class="rk-input" style="margin-bottom:0;">70%</div></div></div>`
+    };
+
+    function showDmScreen(key, btn) {
+      document.getElementById('dmPhoneScreen').innerHTML = dmScreens[key];
+      if (btn) {
+        document.querySelectorAll('#dmTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    let currentXp = 220;
+    let totalUnitPts = 30;
+    let memberCount = 1;
+    let dmCurrentPts = 1045;
+
+    function updateSimProfile() {
+      const name = document.getElementById('inpName').value.trim() || 'Desbravador(a)';
+      document.getElementById('simPathfinderName').textContent = name;
+    }
+
+    function signRequirement() {
+      const pass = prompt('Digite a senha de Administrador para validar e converter a assinatura em PNG limpo:');
+      if (pass === SENHA_ADMIN) {
+        currentXp = Math.min(300, currentXp + 30);
+        document.getElementById('simXpVal').textContent = currentXp;
+        document.getElementById('clsFeedback').textContent = '✓ Assinado pelo Líder Luiz Eduardo Cruz da Silva (+30 XP)!';
+      } else if (pass !== null) {
+        alert('Senha de administrador incorreta.');
+      }
+    }
+
+    function addUnitMember() {
+      const name = document.getElementById('rkMemberName').value.trim();
+      const role = document.getElementById('rkMemberRole').value;
+      if (!name) { alert('Digite o nome do integrante.'); return; }
+      memberCount++;
+      totalUnitPts += 30;
+      if (memberCount === 6) totalUnitPts += 500;
+      document.getElementById('rkTotalPts').textContent = totalUnitPts;
+      document.getElementById('rkMetaStatus').textContent = `Meta 5★: ${memberCount} / 6 cadastrados ${memberCount >= 6 ? '(+500 pts!)' : ''}`;
+      const list = document.getElementById('rkMembersList');
+      const div = document.createElement('div');
+      div.className = 'member-item';
+      div.innerHTML = `<div><strong>${name}</strong> <span style="color: var(--text-muted);">(${role})</span><div style="font-size: 0.7rem; color: var(--green);">No prazo • +30 pts</div></div><div style="display: flex; gap: 4px;"><button class="btn-sm" style="background: var(--orange); padding: 4px 7px; font-size: 0.7rem;" onclick="addMemberPts(300)">+300 Lenço</button></div>`;
+      list.appendChild(div);
+      document.getElementById('rkMemberName').value = '';
+    }
+
+    function addMemberPts(pts) {
+      totalUnitPts += pts;
+      document.getElementById('rkTotalPts').textContent = totalUnitPts;
+    }
+
+    function addUnitActivity(pts, label) {
+      totalUnitPts += pts;
+      document.getElementById('rkTotalPts').textContent = totalUnitPts;
+      alert(`Atividade registrada: ${label} (+${pts} pts)`);
+    }
+
+    function recalcDirectorStars() {
+      const max = Math.max(100, Number(document.getElementById('dmMaxStars').value) || 1000);
+      const pct = Math.min(100, Math.round((dmCurrentPts / max) * 100));
+      let stars = '★ (1 Estrela)';
+      if (pct >= 80) stars = '★★★★★ (5 Estrelas)';
+      else if (pct >= 60) stars = '★★★★ (4 Estrelas)';
+      else if (pct >= 40) stars = '★★★ (3 Estrelas)';
+      else if (pct >= 20) stars = '★★ (2 Estrelas)';
+      document.getElementById('dmStarsLabel').textContent = `${stars} • ${pct}%`;
+    }
+
+    function importSampleJson() {
+      dmCurrentPts += totalUnitPts;
+      document.getElementById('dmUnitPts').textContent = dmCurrentPts;
+      document.getElementById('dmUnitTitle').textContent = 'Pantera + Falcão (Consolidado)';
+      recalcDirectorStars();
+      document.getElementById('dmFeedback').textContent = `✓ Backup (.json) importado! Total consolidado: ${dmCurrentPts} pts.`;
+    }
+
+    function registerClubEvent() {
+      const ev = document.getElementById('dmEventName').value.trim();
+      if (!ev) { alert('Informe o nome do evento para registrar.'); return; }
+      document.getElementById('dmFeedback').textContent = `📅 Evento "${ev}" salvo com assinatura e pronto para PDF!`;
+      document.getElementById('dmEventName').value = '';
+    }
+
+    function downloadBackup(type) {
+      let data = {};
+      if (type === 'classes') {
+        data = { sistema: 'Classes de Amigo a Guia v2.2', contatos: 'Luiz Eduardo (92 99393-9567) • Gabriela Neves (92 99223-0892)', nome: document.getElementById('inpName').value, xp: currentXp };
+      } else if (type === 'ranking') {
+        data = { sistema: 'Ranking Unidades v2.0', clube: 'Arautos da Verdade', unidade: 'Unidade Falcão', integrantes: memberCount, pontosTotais: totalUnitPts };
+      } else {
+        data = { sistema: 'App Diretor Master v2.0', contatos: 'Luiz Eduardo (92 99393-9567) • Gabriela Neves (92 99223-0892)', pontosConsolidados: dmCurrentPts, meta5Estrelas: document.getElementById('dmMaxStars').value };
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_gl_tecnologia_${type}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    showClsScreen('inicial');
+    showRkScreen('lancamento');
+    showDmScreen('quadro');
+    atualizarResumoPix();
+  </script>
+</body>
+</html>
