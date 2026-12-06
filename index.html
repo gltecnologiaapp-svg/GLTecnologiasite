@@ -114,7 +114,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -122,7 +122,7 @@
       text-decoration: none;
       color: var(--navy);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       padding: 6px 10px;
       border-radius: 8px;
       transition: all 0.2s;
@@ -850,6 +850,46 @@
       font-size: 0.8rem;
     }
 
+    /* ================= PAGBANK PIX CARD ================= */
+    .pix-panel {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 12px 32px rgba(15, 35, 66, 0.08);
+      padding: 28px;
+    }
+
+    .bank-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: #14532D;
+    }
+
+    .bank-box strong {
+      color: #0F2342;
+    }
+
+    .pix-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .pix-result-box {
+      display: none;
+      margin-top: 18px;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
     /* ================= FOOTER ================= */
     footer {
       background: var(--navy-dark);
@@ -934,7 +974,8 @@
       .hero-grid,
       .app-showcase,
       .app-showcase.reverse,
-      .footer-grid {
+      .footer-grid,
+      .pix-grid-3 {
         grid-template-columns: 1fr;
       }
 
@@ -963,7 +1004,7 @@
         <a href="#classes">Classes de Amigo à Guia</a>
         <a href="#ranking">Ranking Unidades</a>
         <a href="#diretor-master">Diretor Master</a>
-        <a href="#simulador">Testar ao Vivo</a>
+        <a href="#licenca-pix">Adquirir via Pix</a>
         <a href="#contato" class="btn-nav">Contato</a>
       </nav>
     </div>
@@ -987,7 +1028,7 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#diretor-master" class="btn-primary">⭐ Conhecer o Diretor Master</a>
+          <a href="#licenca-pix" class="btn-primary">💠 Gerar Pix e Senha de Ativação</a>
           <a href="#contato" class="btn-outline">📱 Ver Contatos</a>
         </div>
       </div>
@@ -1119,6 +1160,77 @@
       </div>
     </div>
 
+  </section>
+
+  <!-- ================= SEÇÃO PAGBANK PIX & CONTADOR DE SENHA ================= -->
+  <section id="licenca-pix" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Licenciamento por Quantidade • PagBank Pix</div>
+      <h2>Gerar Pagamento em Pix & Senha de Ativação</h2>
+      <p>Escolha quantas instalações o clube precisa (30, 50 ou qualquer quantidade), gere o código Pix Copia e Cola e vincule a senha ao contador de licenças.</p>
+    </div>
+
+    <div class="pix-panel">
+      <div class="bank-box">
+        <strong>🏦 Dados Bancários Recebedor (PagBank):</strong><br/>
+        Favorecido: <strong>LUIZ EDUARDO CRUZ DA SILVA</strong> • Chave Pix (CPF): <strong>561.286.902-97</strong><br/>
+        Banco: <strong>290 - PagSeguro Internet Instituição de Pagamento S.A.</strong> • Agência: <strong>0001</strong> • Conta de pagamento: <strong>19386945-0</strong>
+      </div>
+
+      <div class="pix-grid-3">
+        <div class="form-group">
+          <label>Quantidade de aplicativos (ex.: 30, 50)</label>
+          <input type="number" id="pixQtdApps" value="30" min="1" oninput="atualizarResumoPix()" />
+        </div>
+
+        <div class="form-group">
+          <label>Valor unitário por licença (R$)</label>
+          <input type="number" id="pixValorUnit" value="15.00" step="0.50" min="0.01" oninput="atualizarResumoPix()" />
+        </div>
+
+        <div class="form-group">
+          <label>Total a pagar em Pix</label>
+          <input type="text" id="pixTotalFormatado" readonly value="R$ 450,00" style="font-weight: 900; background: #F8FAFC; color: var(--green);" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>URL do servidor / banco online do contador de senhas (Firebase / Supabase / API)</label>
+        <input type="text" id="apiLicencaUrl" placeholder="Ex.: https://seu-projeto.firebaseio.com/licencas.json" />
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn-sm" style="background: var(--green);" onclick="gerarPixESenha()">
+          💠 Gerar Pagamento em Pix e Senha
+        </button>
+        <button type="button" class="btn-sm" style="background: var(--orange);" onclick="copiarCodigoPix()">
+          📋 Copiar Código Pix
+        </button>
+        <button type="button" class="btn-sm" style="background: var(--blue);" onclick="simularAtivacaoApp()">
+          📲 Testar Contador (+1 App)
+        </button>
+      </div>
+
+      <div id="pixResultadoBox" class="pix-result-box">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <div>
+            <small style="color: var(--text-muted); font-weight: 700;">SENHA GERADA PARA O CLUBE:</small>
+            <div id="senhaGeradaTexto" style="font-size: 1.15rem; font-weight: 900; color: var(--navy); letter-spacing: 1px;">---</div>
+          </div>
+          <div style="text-align: right;">
+            <small style="color: var(--text-muted); font-weight: 700;">CONTADOR DE ATIVAÇÕES:</small>
+            <div id="contadorLicencaTexto" style="font-size: 1.05rem; font-weight: 900; color: var(--green);">0 / 30 usados</div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label>Pix Copia e Cola (Chave CPF: 561.286.902-97 • PagBank):</label>
+          <textarea id="pixCopiaCola" rows="3" readonly style="font-size: 0.78rem; background: #fff; font-family: monospace;"></textarea>
+        </div>
+
+        <div id="statusUsoSenha" style="font-size: 0.84rem; font-weight: 700; color: var(--navy);"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ================= INTERACTIVE SANDBOX ================= -->
@@ -1315,6 +1427,166 @@
 
   <!-- ================= SCRIPTS ================= -->
   <script>
+    /* ---------- GERADOR REAL DE PIX (BR CODE EMV + CRC16) PAGBANK ---------- */
+    const DADOS_PAGBANK = {
+      chavePix: '56128690297',
+      favorecido: 'LUIZ EDUARDO CRUZ DA SILV',
+      cidade: 'MANAUS',
+      banco: '290 - PagSeguro Internet Instituição de Pagamento S.A.',
+      agencia: '0001',
+      conta: '19386945-0'
+    };
+
+    function formatarCampoEMV(id, valor) {
+      const len = String(valor.length).padStart(2, '0');
+      return `${id}${len}${valor}`;
+    }
+
+    function calcularCRC16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function montarPayloadPix(valorNumerico, txid) {
+      const gui = formatarCampoEMV('00', 'br.gov.bcb.pix');
+      const chave = formatarCampoEMV('01', DADOS_PAGBANK.chavePix);
+      const merchantAccount = formatarCampoEMV('26', gui + chave);
+      const merchantCategory = formatarCampoEMV('52', '0000');
+      const currency = formatarCampoEMV('53', '986');
+      const amount = formatarCampoEMV('54', valorNumerico.toFixed(2));
+      const country = formatarCampoEMV('58', 'BR');
+      const name = formatarCampoEMV('59', DADOS_PAGBANK.favorecido);
+      const city = formatarCampoEMV('60', DADOS_PAGBANK.cidade);
+      const txidField = formatarCampoEMV('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || 'GLTECHAPP');
+      const additionalData = formatarCampoEMV('62', txidField);
+
+      const semCrc =
+        formatarCampoEMV('00', '01') +
+        merchantAccount +
+        merchantCategory +
+        currency +
+        amount +
+        country +
+        name +
+        city +
+        additionalData +
+        '6304';
+
+      return semCrc + calcularCRC16(semCrc);
+    }
+
+    let licencaAtual = {
+      senha: '',
+      limite: 30,
+      usados: 0,
+      aparelhos: []
+    };
+
+    function atualizarResumoPix() {
+      const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const unit = Math.max(0.01, parseFloat(document.getElementById('pixValorUnit').value) || 0);
+      const total = (qtd * unit).toFixed(2).replace('.', ',');
+      document.getElementById('pixTotalFormatado').value = `R$ ${total}`;
+    }
+
+    function gerarCodigoSenha(qtd) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let bloco = '';
+      for (let i = 0; i < 6; i++) {
+        bloco += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `GL-${qtd}APP-${bloco}`;
+    }
+
+    async function gerarPixESenha() {
+      const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const unit = Math.max(0.01, parseFloat(document.getElementById('pixValorUnit').value) || 0);
+      const valorTotal = Number((qtd * unit).toFixed(2));
+      const apiUrl = document.getElementById('apiLicencaUrl').value.trim();
+
+      const senha = gerarCodigoSenha(qtd);
+      const pixPayload = montarPayloadPix(valorTotal, senha);
+
+      licencaAtual = {
+        senha,
+        limite: qtd,
+        usados: 0,
+        aparelhos: []
+      };
+
+      if (apiUrl) {
+        try {
+          await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              senha: licencaAtual.senha,
+              limite_apps: licencaAtual.limite,
+              usados: 0,
+              valor_pix: valorTotal,
+              recebedor: DADOS_PAGBANK.favorecido,
+              criado_em: new Date().toISOString()
+            })
+          });
+        } catch (e) {
+          console.warn('Servidor remoto indisponível no momento; mantendo sessão local.', e);
+        }
+      }
+
+      document.getElementById('pixResultadoBox').style.display = 'block';
+      document.getElementById('senhaGeradaTexto').textContent = licencaAtual.senha;
+      document.getElementById('contadorLicencaTexto').textContent = `0 / ${licencaAtual.limite} usados`;
+      document.getElementById('pixCopiaCola').value = pixPayload;
+      document.getElementById('statusUsoSenha').style.color = 'var(--green)';
+      document.getElementById('statusUsoSenha').textContent =
+        `✓ Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} gerado para PagBank (Luiz Eduardo) e senha vinculada a ${licencaAtual.limite} instalações.`;
+    }
+
+    function copiarCodigoPix() {
+      const campo = document.getElementById('pixCopiaCola');
+      if (!campo.value) {
+        alert('Gere primeiro o pagamento em Pix.');
+        return;
+      }
+      campo.select();
+      navigator.clipboard.writeText(campo.value);
+      alert('Código Pix Copia e Cola copiado! Cole no app do banco para pagar.');
+    }
+
+    function simularAtivacaoApp() {
+      if (!licencaAtual.senha) {
+        alert('Clique primeiro em "Gerar Pagamento em Pix e Senha".');
+        return;
+      }
+
+      if (licencaAtual.usados >= licencaAtual.limite) {
+        document.getElementById('statusUsoSenha').style.color = 'var(--red)';
+        document.getElementById('statusUsoSenha').textContent =
+          `⛔ Bloqueado! A senha ${licencaAtual.senha} já atingiu o limite de ${licencaAtual.limite} aplicativos.`;
+        return;
+      }
+
+      licencaAtual.usados += 1;
+      const idSimulado = `DEV-${String(licencaAtual.usados).padStart(3, '0')}`;
+      licencaAtual.aparelhos.push(idSimulado);
+
+      document.getElementById('contadorLicencaTexto').textContent =
+        `${licencaAtual.usados} / ${licencaAtual.limite} usados`;
+      document.getElementById('statusUsoSenha').style.color = 'var(--navy)';
+      document.getElementById('statusUsoSenha').textContent =
+        `✓ Ativação #${licencaAtual.usados} liberada no aparelho ${idSimulado} (restam ${licencaAtual.limite - licencaAtual.usados}).`;
+    }
+
     /* ---------- TELAS DO APP 1: CLASSES DE AMIGO À GUIA ---------- */
     const clsScreens = {
       inicial: `
@@ -1915,6 +2187,7 @@
     showClsScreen('inicial');
     showRkScreen('lancamento');
     showDmScreen('quadro');
+    atualizarResumoPix();
   </script>
 </body>
 </html>
