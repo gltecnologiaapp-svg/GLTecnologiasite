@@ -26,7 +26,7 @@
       --border-light: #E2E8F0;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -637,6 +637,75 @@
       border-top: 1px dashed #CBD5E1;
     }
 
+    /* ================= SOBRE OS CRIADORES ================= */
+    .creators-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .creator-card {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 28px rgba(15, 35, 66, 0.06);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .creator-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .creator-photo {
+      width: 104px;
+      height: 104px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 3px solid var(--orange);
+      background: #F1F5F9;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(15, 35, 66, 0.15);
+    }
+
+    .creator-role-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #B45309;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .creator-top h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .creator-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 3px;
+    }
+
+    .creator-bio {
+      display: grid;
+      gap: 10px;
+      font-size: 0.91rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
     /* ================= FOOTER ================= */
     footer {
       background: var(--navy-dark);
@@ -695,7 +764,7 @@
 
     @media (max-width: 1050px) { .sandbox-grid { grid-template-columns: 1fr; } }
     @media (max-width: 960px) {
-      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3, .app-choice-tabs { grid-template-columns: 1fr; }
+      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3, .app-choice-tabs, .creators-grid { grid-template-columns: 1fr; }
       nav { display: none; }
     }
   </style>
@@ -720,6 +789,7 @@
         <a href="#ranking">Ranking Unidades</a>
         <a href="#diretor-master">Diretor Master</a>
         <a href="#licenca-pix">Adquirir via Pix</a>
+        <a href="#sobre-nos">Sobre Nós</a>
         <a href="#contato" class="btn-nav">Contato</a>
       </nav>
     </div>
@@ -744,7 +814,7 @@
 
         <div class="hero-actions">
           <a href="#licenca-pix" class="btn-primary">💠 Adquirir Licenças via Pix</a>
-          <a href="#contato" class="btn-outline">📱 Ver Contatos</a>
+          <a href="#sobre-nos" class="btn-outline">👥 Conheça a Equipe</a>
         </div>
       </div>
 
@@ -799,7 +869,7 @@
     <!-- 2. RANKING UNIDADES -->
     <div id="ranking" class="section-header" style="margin-top: 72px;">
       <div class="eyebrow">Aplicativo 02 • Versão 2.0</div>
-      <h2>Ranking Unidades — Arautos da Verdade</h2>
+      <h2>Ranking Unidades — Clube Desbravador</h2>
       <p>Pontuação automatizada de presença, pontualidade, uniforme, convidados externos, atividades da unidade e geração de Ranking PDF.</p>
     </div>
 
@@ -812,7 +882,7 @@
         <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.0</span>
         <h3>Controle Completo da Unidade & Pontuação por Critérios</h3>
         <p>
-          Desenvolvido para o <strong>Clube Arautos da Verdade</strong> (ex.: <em>Unidade Falcão</em>), organiza lançamentos por data, horário de referência e período, gerando o <strong>Ranking PDF</strong> e exportando o backup <code>.json</code> para o Diretor Master.
+          Desenvolvido para o <strong>Clube Desbravador</strong> (ex.: <em>Unidade Falcão</em>), organiza lançamentos por data, horário de referência e período, gerando o <strong>Ranking PDF</strong> e exportando o backup <code>.json</code> para o Diretor Master.
         </p>
         <ul class="feature-list">
           <li><span>⏱️</span><div><strong>1. Clube, Unidade, Dia e Horário:</strong> Regra automática de horário (até <code>+5 min = 100% dos pontos</code>; após = metade) e botão <em>Somar Dia para Todos</em>.</div></li>
@@ -907,7 +977,7 @@
       <div class="pix-grid-3">
         <div class="form-group">
           <label>Nome do Clube ou Comprador *</label>
-          <input type="text" id="pixClienteNome" placeholder="Ex.: Clube Arautos da Verdade" />
+          <input type="text" id="pixClienteNome" placeholder="Ex.: Clube Desbravador" />
         </div>
 
         <div class="form-group">
@@ -1028,23 +1098,23 @@
       <div class="sandbox-card">
         <div>
           <h3>🏕️ 1. Classes (v2.2)</h3>
-          <p>Conclua requisitos e assine com a senha de administrador.</p>
+          <p>Exemplo ilustrativo de preenchimento da ficha e assinatura.</p>
           <div class="status-banner">
             <div>
-              <strong id="simPathfinderName" style="color: var(--navy);">Luiz Eduardo Cruz da Silva</strong>
-              <div style="font-size: 0.74rem; color: var(--text-muted);">52 anos • O+ • Aspirante</div>
+              <strong id="simPathfinderName" style="color: var(--navy);">João Silva</strong>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">12 anos • O+ • Aspirante</div>
             </div>
             <div style="background: #FEF3C7; color: #B45309; padding: 5px 10px; border-radius: 99px; font-weight: 900; font-size: 0.78rem;">
               <span id="simXpVal">220</span> / 300 XP
             </div>
           </div>
           <div class="form-group">
-            <label>Nome do Desbravador(a)</label>
-            <input type="text" id="inpName" value="Luiz Eduardo Cruz da Silva" oninput="updateSimProfile()" />
+            <label>Nome do Desbravador(a) (exemplo)</label>
+            <input type="text" id="inpName" value="João Silva" oninput="updateSimProfile()" />
           </div>
           <div class="form-group">
             <label>Requisito (#3 Voto e Lei • +30 XP)</label>
-            <textarea id="inpNote" rows="2">Decorado e explicado o significado do Voto e da Lei dos Desbravadores.</textarea>
+            <textarea id="inpNote" rows="2">Exemplo: preencher aqui o resumo ou explicação do requisito solicitado.</textarea>
           </div>
         </div>
         <div>
@@ -1059,7 +1129,7 @@
       <div class="sandbox-card">
         <div>
           <h3>🏆 2. Ranking Unidades (v2.0)</h3>
-          <p>Clube <strong>Arautos da Verdade</strong> • Unidade Falcão.</p>
+          <p>Clube <strong>Clube Desbravador</strong> • Unidade Falcão.</p>
           <div class="status-banner">
             <div>
               <strong style="color: var(--navy);">Unidade Falcão</strong>
@@ -1137,6 +1207,81 @@
     </div>
   </section>
 
+  <!-- ================= SOBRE OS CRIADORES ================= -->
+  <section id="sobre-nos" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Liderança & Propósito</div>
+      <h2>Sobre os Criadores</h2>
+      <p>Conheça quem está por trás da GL TECNOLOGIA APP unindo vivência real nos Clubes de Desbravadores com tecnologia prática para líderes, unidades e diretorias.</p>
+    </div>
+
+    <div class="creators-grid">
+      <!-- LUIZ EDUARDO -->
+      <div class="creator-card">
+        <div>
+          <div class="creator-top">
+            <img src="luiz.png" alt="Luiz Eduardo Cruz da Silva — Líder de Desbravadores" class="creator-photo" onerror="this.style.display='none'" />
+            <div>
+              <span class="creator-role-badge">👑 Idealizador & Líder de Desbravadores</span>
+              <h3>Luiz Eduardo Cruz da Silva</h3>
+              <div class="creator-sub">Distrital no Distrito de Redenção 2 • Manaus - AM</div>
+            </div>
+          </div>
+
+          <div class="creator-bio" style="margin-top: 16px;">
+            <p>
+              <strong>Luiz Eduardo Cruz da Silva</strong> é Líder de Desbravadores com atuação contínua de <strong>2017 a 2026</strong>, construindo uma caminhada marcada pelo serviço, pela formação de jovens e pelo apoio prático às lideranças locais.
+            </p>
+            <p>
+              Ao longo dessa trajetória, serviu em diferentes funções de liderança e coordenação, passando pelos cargos de <strong>Diretor</strong>, <strong>Regional</strong>, <strong>Distrital</strong> e <strong>Diretor Associado</strong>. Atualmente, atua como <strong>Distrital no distrito de Redenção 2</strong> e é <strong>membro da igreja de Redenção 3, em Manaus, Amazonas</strong>.
+            </p>
+            <p>
+              Unindo a vivência de campo com a tecnologia aplicada, idealizou os projetos e aplicativos da <strong>GL TECNOLOGIA APP</strong> para facilitar o acompanhamento de classes, o controle de rankings de unidades e a gestão da diretoria no dia a dia dos clubes.
+            </p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="whatsapp-btn">
+            💬 Falar com Luiz Eduardo (92 99393-9567)
+          </a>
+        </div>
+      </div>
+
+      <!-- MARIA GABRIELA -->
+      <div class="creator-card">
+        <div>
+          <div class="creator-top">
+            <img src="gabriela.png" alt="Maria Gabriela — Equipe GL Tecnologia APP" class="creator-photo" onerror="this.style.display='none'" />
+            <div>
+              <span class="creator-role-badge">🏕️ Apoio, Atendimento & Ministério</span>
+              <h3>Maria Gabriela</h3>
+              <div class="creator-sub">Conselheira, Ex-Secretária de Clube & Suporte</div>
+            </div>
+          </div>
+
+          <div class="creator-bio" style="margin-top: 16px;">
+            <p>
+              <strong>Maria Gabriela</strong> é uma jovem adventista que encontrou no Clube de Desbravadores uma oportunidade de desenvolver habilidades e crescer nos aspectos <strong>físico, mental e espiritual</strong>.
+            </p>
+            <p>
+              Iniciou sua caminhada como desbravadora, <strong>completou todas as classes</strong>, tornou-se <strong>conselheira</strong> e atuou como <strong>secretária do clube</strong> por um período, encontrando-se sempre disposta a levar o evangelho de Deus através desse ministério.
+            </p>
+            <p>
+              Na <strong>GL TECNOLOGIA APP</strong>, soma no atendimento, no suporte e na divulgação das soluções digitais criadas para os clubes, contribuindo para que líderes, unidades e diretorias tenham mais organização no dia a dia.
+            </p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a href="https://wa.me/5592992230892" target="_blank" rel="noopener" class="whatsapp-btn">
+            💬 Falar com Maria Gabriela (92 99223-0892)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FOOTER ================= -->
   <footer id="contato">
     <div class="footer-grid">
@@ -1150,7 +1295,7 @@
         <h4>Sistemas Publicados</h4>
         <ul style="list-style: none; font-size: 0.86rem; display: grid; gap: 6px;">
           <li>• Classes de Amigo à Guia (v2.2)</li>
-          <li>• Ranking Unidades — Arautos da Verdade (v2.0)</li>
+          <li>• Ranking Unidades — Clube Desbravador (v2.0)</li>
           <li>• App Diretor Master — Quadro 5 Estrelas (v2.0)</li>
         </ul>
       </div>
@@ -1162,20 +1307,20 @@
             <p style="font-size: 0.92rem; color: #FBBF24; font-weight: 800;">📱 92 99393-9567</p>
           </div>
           <div class="contact-person">
-            <p style="font-size: 0.92rem; color: #fff; font-weight: 800;">👤 Gabriela Neves</p>
+            <p style="font-size: 0.92rem; color: #fff; font-weight: 800;">👤 Maria Gabriela</p>
             <p style="font-size: 0.92rem; color: #FBBF24; font-weight: 800;">📱 92 99223-0892</p>
           </div>
           <p style="font-size: 0.78rem; color: #CBD5E1;">Projeto Líder Luiz Eduardo • Manaus - AM</p>
           <div class="whatsapp-row">
             <a href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="whatsapp-btn">💬 WhatsApp Luiz Eduardo</a>
-            <a href="https://wa.me/5592992230892" target="_blank" rel="noopener" class="whatsapp-btn">💬 WhatsApp Gabriela Neves</a>
+            <a href="https://wa.me/5592992230892" target="_blank" rel="noopener" class="whatsapp-btn">💬 WhatsApp Maria Gabriela</a>
           </div>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 GL TECNOLOGIA APP — Todos os direitos reservados.</span>
-      <span>Contatos: Luiz Eduardo (92 99393-9567) • Gabriela Neves (92 99223-0892)</span>
+      <span>Contatos: Luiz Eduardo (92 99393-9567) • Maria Gabriela (92 99223-0892)</span>
     </div>
   </footer>
 
@@ -1187,7 +1332,7 @@
 
     const DADOS_PAGBANK = {
       chavePix: '56128690297',
-      favorecido: 'LUIZ EDUARDO CRUZ DA SILV',
+      favorecido: 'LUIZ EDUARDO CRUZ DA SILVA',
       cidade: 'MANAUS'
     };
 
@@ -1247,8 +1392,8 @@
       const currency = formatarCampoEMV('53', '986');
       const amount = formatarCampoEMV('54', valorNumerico.toFixed(2));
       const country = formatarCampoEMV('58', 'BR');
-      const name = formatarCampoEMV('59', DADOS_PAGBANK.favorecido);
-      const city = formatarCampoEMV('60', DADOS_PAGBANK.cidade);
+      const name = formatarCampoEMV('59', DADOS_PAGBANK.favorecido.slice(0, 25));
+      const city = formatarCampoEMV('60', DADOS_PAGBANK.cidade.slice(0, 15));
       const txidField = formatarCampoEMV('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || 'GLTECHAPP');
       const additionalData = formatarCampoEMV('62', txidField);
 
@@ -1335,7 +1480,7 @@
       document.getElementById('resumoQtdTexto').textContent = qtd;
 
       const msgWpp = encodeURIComponent(
-        `Olá Luiz Eduardo! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appSelecionadoNome}*) para *${cliente}*. Segue o comprovante para liberar a senha:`
+        `Olá! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appSelecionadoNome}*) para *${cliente}*. Segue o comprovante para liberar a senha:`
       );
       document.getElementById('btnEnviarComprovanteWpp').href = `https://wa.me/5592993939567?text=${msgWpp}`;
     }
@@ -1368,7 +1513,7 @@
           document.getElementById('senhaLiberadaFinal').textContent = `${pedido.senha} (${pedido.aplicativo || appSelecionadoNome})`;
           document.getElementById('validarSenhaInput').value = pedido.senha;
         } else {
-          alert('Pagamento ainda pendente de confirmação. Envie o comprovante no WhatsApp para o Luiz Eduardo liberar.');
+          alert('Pagamento ainda pendente de confirmação. Envie o comprovante no WhatsApp para liberar.');
         }
       } catch (err) {
         alert('Erro ao consultar o status: ' + err.message);
@@ -1376,7 +1521,7 @@
     }
 
     async function abrirPainelAdmin() {
-      const pass = prompt('Digite a senha de Administrador (Luiz Eduardo):');
+      const pass = prompt('Digite a senha de Administrador:');
       if (pass !== SENHA_ADMIN) {
         if (pass !== null) alert('Senha de administrador incorreta.');
         return;
@@ -1547,11 +1692,11 @@
     }
 
     const clsScreens = {
-      inicial: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>Trilha Dividida: Físico & Espiritual</small><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><div style="font-size:0.65rem;opacity:0.85;">DESBRAVADOR(A)</div><strong>Desbravador(a)</strong><div style="font-size:0.68rem;">Idade: 10 anos | Sangue: -</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>0 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:2%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="color:#FBBF24;font-weight:800;font-size:0.78rem;">🎓 SELECIONE A CLASSE</div><select class="cls-select"><option>Classe de Amigo & Avançada (10 anos)</option><option>Classe de Companheiro (11 anos)</option><option>Classe de Pesquisador (12 anos)</option><option>Classe de Pioneiro (13 anos)</option><option>Classe de Excursionista (14 anos)</option><option>Classe de Guia (15 anos)</option></select></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Trilha Física e Prática</div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;">📖 Trilha Espiritual</div></div><div class="cls-card"><div style="text-align:center;font-size:0.72rem;color:#94A3B8;margin-bottom:8px;">Ferramentas:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🪪 Ficha & Identidade</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Relatório Geral</div></div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;margin-top:8px;">🔑 Líder</div></div><div class="cls-card"><div style="font-size:0.7rem;color:#CBD5E1;margin-bottom:8px;">🛡️ Backup local para não perder dados ao limpar o navegador:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#1D4ED8;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#334155;">📂 Restaurar</div></div></div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.72rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#D97706;color:#fff;">🎂<span class="node-num">#1</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.84rem;">1. Idade Mínima</strong><small style="color:#FBBF24;">Disponível</small></div></div>`,
-      trilhas: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><strong>Luiz Eduardo Cruz...</strong><div style="font-size:0.68rem;">Idade: 52 anos | Sangue: O+</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>220 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:73%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="background:#1E293B;border:1px solid #F59E0B;color:#FBBF24;padding:6px 12px;border-radius:99px;font-weight:800;font-size:0.75rem;display:inline-block;">📖 TRILHA ESPIRITUAL E DE LEITURA</div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.7rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#2563EB;color:#fff;">🏅<span class="node-num">#3</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.82rem;">3. Voto e Lei</strong><small style="color:#FBBF24;">Disponível</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">📚<span class="node-num">#4</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">4. Livro de Leitura</strong><small style="color:#94A3B8;">Bloqueado</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">🏺<span class="node-num">#5</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">5. Livro Vaso de Barro</strong><small style="color:#94A3B8;">Bloqueado</small></div></div></div>`,
-      ficha: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;"><div><h4 style="color:#FBBF24;font-size:0.9rem;">🪪 FICHA CADASTRAL DO DESBRAVADOR</h4><small style="color:#94A3B8;">Preencha seus dados oficiais.</small></div><div style="background:#1E293B;border:1px solid #F59E0B;border-radius:10px;padding:6px;text-align:center;font-size:0.65rem;"><div>🧑‍✈️ Foto 3×4</div><span style="background:#D97706;color:#fff;padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px;">📷 Bater Foto</span></div></div><div style="display:grid;gap:7px;font-size:0.74rem;"><div><span style="color:#94A3B8;">Nome Completo *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Luiz Eduardo Cruz da Silva</div></div><div><span style="color:#94A3B8;">Data de Nascimento (DD/MM/AAAA) *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">15/10/1974</div></div><div><span style="color:#94A3B8;">Idade Calculada</span><div style="background:#0B1221;padding:7px;border-radius:8px;color:#FBBF24;font-weight:800;">52 anos</div></div><div><span style="color:#94A3B8;">Número de Celular</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">92993939567</div></div><div><span style="color:#94A3B8;">CPF</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">561.286.902-97</div></div><div><span style="color:#94A3B8;">Nome do Pai / Mãe</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Aluísio Perez • Francisca Cruz</div></div><div><span style="color:#94A3B8;">Tipo Sanguíneo & Alergias</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">O+ • Alergias: Não</div></div></div></div></div>`,
-      fase: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:center;"><small style="color:#FBBF24;font-weight:800;">I. GERAIS</small><span style="background:#78350F;color:#FBBF24;padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;">+30 XP</span></div><h4 style="font-size:0.95rem;margin:4px 0 8px;">1. IDADE MÍNIMA</h4><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;margin-bottom:8px;">Ter, no mínimo, 10 anos de idade.</div><div style="font-size:0.72rem;color:#FBBF24;margin-bottom:4px;">✏️ Suas Anotações / Resposta / Resumo:</div><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;border:1px solid #334155;margin-bottom:10px;">Eu tenho 52 ano</div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;margin-bottom:10px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>☁️ Anexar Comprovantes (Fotos/PDF)</strong><span style="color:#38BDF8;">1 anexo</span></div><div style="color:#10B981;font-weight:700;">✓ 1 comprovante anexado!</div><div style="background:#1E293B;padding:6px;border-radius:6px;margin-top:5px;font-size:0.68rem;">🪪 Documento_Identidade_JPEG.jpg</div></div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:#FBBF24;">✍️ Assinatura Digital do Líder</strong><span style="color:#10B981;font-weight:800;">Assinado</span></div><p style="font-size:0.66rem;color:#94A3B8;margin-bottom:6px;">Exige senha do líder para converter assinatura em PNG limpo.</p><div style="background:#fff;color:#0F172A;padding:6px;border-radius:6px;text-align:center;font-size:0.65rem;"><em>✍️ Assinatura Validada</em><br/><strong>Luiz Eduardo Cruz da Silva</strong><br/><span>490869 - Líder de Desbravadores • 2ª Região - AAmaR - UNoB</span></div></div></div></div>`,
-      relatorio: `<div class="cls-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#34D399;font-size:0.82rem;">📑 RELATÓRIOS DA CLASSE</strong><span style="background:#0F766E;padding:4px 10px;border-radius:8px;font-size:0.72rem;font-weight:800;">🖨️ Imprimir</span></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Físico</div><div class="ui-pill-btn" style="background:#1E293B;">📖 Espiritual</div></div><div class="report-paper"><div style="text-align:center;"><span style="border:1px solid #D97706;color:#B45309;padding:2px 8px;border-radius:99px;font-weight:800;font-size:0.66rem;">CLASSE DE AMIGO</span><h5>CLUBE DE DESBRAVADORES - RELATÓRIO FÍSICO E PRÁTICO</h5><small style="color:#64748B;">Portfólio Oficial • Projeto Líder Luiz Eduardo - Versão 2.2</small></div><div class="report-grid"><div><strong>Nome:</strong> Luiz Eduardo Cruz</div><div><strong>Idade:</strong> 52 anos</div><div><strong>Celular:</strong> 92993939567</div><div><strong>CPF:</strong> 561.286.902-97</div><div><strong>Pai:</strong> Aluísio Perez</div><div><strong>Mãe:</strong> Francisca Cruz</div><div><strong>Sangue:</strong> O+</div><div><strong>Alergias:</strong> Não</div></div><strong style="color:#B45309;">Progresso Físico e Prático:</strong><div class="req-box" style="margin-top:5px;"><strong style="color:#15803D;">[CONCLUÍDO] Fase #1: 1. Idade Mínima</strong> — Ter, no mínimo, 10 anos de idade.<br/><em>Resumo: Eu tenho 52 ano</em><br/><span style="color:#0F766E;font-weight:700;">✓ Assinado pelo Líder: Luiz Eduardo Cruz da Silva</span></div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #30: 6. Flores e Insetos</strong> — Identificar 10 flores silvestres e 10 insetos.</div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #31: 7. Fogueira Natural</strong> — Começar fogueira com materiais naturais.</div><div class="sig-grid"><div class="sig-slot"><strong>Diretor(a)</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Regional</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Distrital</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Instrutor de classes</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div></div></div></div>`
+      inicial: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>Trilha Dividida: Físico & Espiritual</small><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><div style="font-size:0.65rem;opacity:0.85;">DESBRAVADOR(A)</div><strong>Nome do Aluno (Exemplo)</strong><div style="font-size:0.68rem;">Idade: 10 anos | Sangue: -</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>0 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:2%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="color:#FBBF24;font-weight:800;font-size:0.78rem;">🎓 SELECIONE A CLASSE</div><select class="cls-select"><option>Classe de Amigo & Avançada (10 anos)</option><option>Classe de Companheiro (11 anos)</option><option>Classe de Pesquisador (12 anos)</option><option>Classe de Pioneiro (13 anos)</option><option>Classe de Excursionista (14 anos)</option><option>Classe de Guia (15 anos)</option></select></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Trilha Física e Prática</div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;">📖 Trilha Espiritual</div></div><div class="cls-card"><div style="text-align:center;font-size:0.72rem;color:#94A3B8;margin-bottom:8px;">Ferramentas:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🪪 Ficha & Identidade</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Relatório Geral</div></div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;margin-top:8px;">🔑 Líder</div></div><div class="cls-card"><div style="font-size:0.7rem;color:#CBD5E1;margin-bottom:8px;">🛡️ Backup local para não perder dados ao limpar o navegador:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#1D4ED8;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#334155;">📂 Restaurar</div></div></div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.72rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#D97706;color:#fff;">🎂<span class="node-num">#1</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.84rem;">1. Idade Mínima</strong><small style="color:#FBBF24;">Disponível</small></div></div>`,
+      trilhas: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><strong>João Silva</strong><div style="font-size:0.68rem;">Idade: 12 anos | Sangue: O+</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>220 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:73%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="background:#1E293B;border:1px solid #F59E0B;color:#FBBF24;padding:6px 12px;border-radius:99px;font-weight:800;font-size:0.75rem;display:inline-block;">📖 TRILHA ESPIRITUAL E DE LEITURA</div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.7rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#2563EB;color:#fff;">🏅<span class="node-num">#3</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.82rem;">3. Voto e Lei</strong><small style="color:#FBBF24;">Disponível</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">📚<span class="node-num">#4</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">4. Livro de Leitura</strong><small style="color:#94A3B8;">Bloqueado</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">🏺<span class="node-num">#5</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">5. Livro Vaso de Barro</strong><small style="color:#94A3B8;">Bloqueado</small></div></div></div>`,
+      ficha: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;"><div><h4 style="color:#FBBF24;font-size:0.9rem;">🪪 FICHA CADASTRAL DO DESBRAVADOR</h4><small style="color:#94A3B8;">Preencha com os dados do desbravador.</small></div><div style="background:#1E293B;border:1px solid #F59E0B;border-radius:10px;padding:6px;text-align:center;font-size:0.65rem;"><div>🧑‍✈️ Foto 3×4</div><span style="background:#D97706;color:#fff;padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px;">📷 Bater Foto</span></div></div><div style="display:grid;gap:7px;font-size:0.74rem;"><div><span style="color:#94A3B8;">Nome Completo * (ex.: João Silva)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">João Silva</div></div><div><span style="color:#94A3B8;">Data de Nascimento (DD/MM/AAAA) *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">15/05/2014</div></div><div><span style="color:#94A3B8;">Idade Calculada</span><div style="background:#0B1221;padding:7px;border-radius:8px;color:#FBBF24;font-weight:800;">12 anos</div></div><div><span style="color:#94A3B8;">Número de Celular (ex.: 92999990000)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">92999990000</div></div><div><span style="color:#94A3B8;">CPF (exemplo: 000.000.000-00)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">000.000.000-00</div></div><div><span style="color:#94A3B8;">Nome do Pai / Mãe (exemplo)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Carlos Almeida • Maria Almeida</div></div><div><span style="color:#94A3B8;">Tipo Sanguíneo & Alergias (exemplo)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">O+ • Alergias: Nenhuma</div></div></div></div></div>`,
+      fase: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:center;"><small style="color:#FBBF24;font-weight:800;">I. GERAIS</small><span style="background:#78350F;color:#FBBF24;padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;">+30 XP</span></div><h4 style="font-size:0.95rem;margin:4px 0 8px;">1. IDADE MÍNIMA</h4><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;margin-bottom:8px;">Ter, no mínimo, 10 anos de idade.</div><div style="font-size:0.72rem;color:#FBBF24;margin-bottom:4px;">✏️ Suas Anotações / Resposta / Resumo:</div><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;border:1px solid #334155;margin-bottom:10px;">Exemplo: digite aqui a resposta do requisito.</div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;margin-bottom:10px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>☁️ Anexar Comprovantes (Fotos/PDF)</strong><span style="color:#38BDF8;">1 anexo</span></div><div style="color:#10B981;font-weight:700;">✓ Exemplo de comprovante anexado!</div><div style="background:#1E293B;padding:6px;border-radius:6px;margin-top:5px;font-size:0.68rem;">🪪 Comprovante_Exemplo.jpg</div></div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:#FBBF24;">✍️ Assinatura Digital do Líder</strong><span style="color:#10B981;font-weight:800;">Assinado</span></div><p style="font-size:0.66rem;color:#94A3B8;margin-bottom:6px;">Exige senha do líder para converter assinatura em PNG limpo.</p><div style="background:#fff;color:#0F172A;padding:6px;border-radius:6px;text-align:center;font-size:0.65rem;"><em>✍️ Assinatura Validada</em><br/><strong>Líder Responsável (Exemplo)</strong><br/><span>Registro do Líder • Clube Desbravador</span></div></div></div></div>`,
+      relatorio: `<div class="cls-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#34D399;font-size:0.82rem;">📑 RELATÓRIOS DA CLASSE</strong><span style="background:#0F766E;padding:4px 10px;border-radius:8px;font-size:0.72rem;font-weight:800;">🖨️ Imprimir</span></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Físico</div><div class="ui-pill-btn" style="background:#1E293B;">📖 Espiritual</div></div><div class="report-paper"><div style="text-align:center;"><span style="border:1px solid #D97706;color:#B45309;padding:2px 8px;border-radius:99px;font-weight:800;font-size:0.66rem;">CLASSE DE AMIGO</span><h5>CLUBE DESBRAVADOR - RELATÓRIO FÍSICO E PRÁTICO</h5><small style="color:#64748B;">Portfólio Oficial • Projeto Líder Luiz Eduardo - Versão 2.2</small></div><div class="report-grid"><div><strong>Nome:</strong> João Silva</div><div><strong>Idade:</strong> 12 anos</div><div><strong>Celular:</strong> 92999990000</div><div><strong>CPF:</strong> 000.000.000-00</div><div><strong>Pai:</strong> Carlos Almeida</div><div><strong>Mãe:</strong> Maria Almeida</div><div><strong>Sangue:</strong> O+</div><div><strong>Alergias:</strong> Nenhuma</div></div><strong style="color:#B45309;">Progresso Físico e Prático:</strong><div class="req-box" style="margin-top:5px;"><strong style="color:#15803D;">[CONCLUÍDO] Fase #1: 1. Idade Mínima</strong> — Ter, no mínimo, 10 anos de idade.<br/><em>Resumo: Exemplo de preenchimento do requisito.</em><br/><span style="color:#0F766E;font-weight:700;">✓ Assinado pelo Líder: Líder Responsável</span></div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #30: 6. Flores e Insetos</strong> — Identificar 10 flores silvestres e 10 insetos.</div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #31: 7. Fogueira Natural</strong> — Começar fogueira com materiais naturais.</div><div class="sig-grid"><div class="sig-slot"><strong>Diretor(a)</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Regional</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Distrital</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Instrutor de classes</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div></div></div></div>`
     };
 
     function showClsScreen(key, btn) {
@@ -1563,9 +1708,9 @@
     }
 
     const rkScreens = {
-      lancamento: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Arautos da Verdade • 2026-12-05 a 2027-01-03 • Hora: 08:30</small></div><div class="rk-tabs"><div class="rk-tab active">👥 Contagem</div><div class="rk-tab">📅 Período</div><div class="rk-tab" style="background:#FEF3C7;color:#B45309;border-color:#F59E0B;">📄 Ranking PDF</div></div><div class="rk-card blue-tint"><h5 style="color:#1E3A8A;">1. Clube, Unidade, Dia e Horário do Lançamento</h5><label style="font-size:0.68rem;color:#475569;">Nome do Clube</label><div class="rk-input">Arautos da Verdade</div><label style="font-size:0.68rem;color:#475569;">Nome da Unidade</label><div class="rk-input">Unidade Falcão</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div><label style="font-size:0.66rem;">Dia (AAAA-MM-DD)</label><div class="rk-input">2026-12-05</div></div><div><label style="font-size:0.66rem;">Horário (HH:mm)</label><div class="rk-input">08:30</div></div></div><p style="font-size:0.68rem;color:#334155;margin:4px 0 8px;">Horário definido: 08:30 (até +5 min = 100% dos pontos; após = metade).</p><div class="ui-pill-btn" style="background:#0F766E;margin-bottom:6px;">➕ Somar Dia (2026-12-05 • 08:30) para Todos</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#15803D;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#1D4ED8;">🔄 Restaurar</div></div></div><div class="rk-card"><h5 style="color:#1E3A8A;">2. Meta 5 Estrelas: 0 / 6 cadastrados (+0 pts)</h5><label style="font-size:0.68rem;color:#475569;">Quantidade de integrantes da unidade (ex: 6, 8, 10)</label><div class="rk-input">6</div><p style="font-size:0.68rem;color:#475569;">Faltam 6 cadastro(s) para 5 estrelas (+500 pts e premiação). Pode adicionar quantos membros precisar.</p></div>`,
-      integrantes: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Arautos da Verdade • Unidade Falcão • Hora: 12:00</small></div><div class="rk-card purple-tint"><h5 style="color:#5B21B6;">3. Cadastrar Integrante com Foto</h5><div class="rk-input" style="color:#94A3B8;">Nome</div><div class="role-chips"><div class="role-chip">Conselheiro</div><div class="role-chip">Capitão</div><div class="role-chip">Secretário</div><div class="role-chip selected">Desbravador</div></div><div class="cls-grid-2" style="margin:8px 0;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto Câmera</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div></div><div class="ui-pill-btn" style="background:#15803D;">➕ Adicionar na Unidade</div></div><div class="rk-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:0.9rem;">carlos</strong><div style="font-size:0.7rem;color:#1D4ED8;font-weight:700;">Conselheiro(a) • Acumulado: 30 pts (1 dia(s))</div><div style="font-size:0.68rem;color:#15803D;">Hora gravada/foto: 12:00 • Ref: 12:00 (no prazo (+5 min))</div></div><span style="color:#DC2626;font-size:1rem;">🗑️</span></div><div class="pts-grid"><div class="pts-pill" style="background:#15803D;">+30 Horário</div><div class="pts-pill" style="background:#6D28D9;">+30 Cad/Can/Bíbli</div><div class="pts-pill" style="background:#F58220;">✓ +300 Lenço</div><div class="pts-pill" style="background:#0F766E;">👤 +500 Amigo</div></div></div>`,
-      convidados: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Arautos da Verdade • Projeto Líder Luiz Eduardo - v2.0</small></div><div class="rk-card green-tint"><h5 style="color:#15803D;">4. Convidados Externos — 2.000 pts cada</h5><p style="font-size:0.7rem;margin-bottom:6px;">Meta da unidade: 2 pessoas (1/2) • Total liberado: 0 pts</p><div class="rk-input" style="color:#94A3B8;">Nome do convidado</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div><div class="ui-pill-btn" style="background:#15803D;">Registrar</div></div><div style="font-size:0.72rem;color:#B45309;font-weight:700;">• luiz (pendente senha diretor)</div></div><div class="rk-card pink-tint"><h5 style="color:#9D174D;">5. Atividades da Unidade</h5><div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;">☐ Unidade completa na Escola Sabatina (+500 pts)</span><span style="background:#F58220;color:#fff;padding:4px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">📷 Foto</span></div><div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;">☐ Unidade completa com kit (caderno, caneta e Bíblia) (+500 pts)</span><span style="background:#F58220;color:#fff;padding:4px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">📷 Foto</span></div></div>`
+      lancamento: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Clube Desbravador • 2026-12-05 a 2027-01-03 • Hora: 08:30</small></div><div class="rk-tabs"><div class="rk-tab active">👥 Contagem</div><div class="rk-tab">📅 Período</div><div class="rk-tab" style="background:#FEF3C7;color:#B45309;border-color:#F59E0B;">📄 Ranking PDF</div></div><div class="rk-card blue-tint"><h5 style="color:#1E3A8A;">1. Clube, Unidade, Dia e Horário do Lançamento</h5><label style="font-size:0.68rem;color:#475569;">Nome do Clube</label><div class="rk-input">Clube Desbravador</div><label style="font-size:0.68rem;color:#475569;">Nome da Unidade</label><div class="rk-input">Unidade Falcão</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div><label style="font-size:0.66rem;">Dia (AAAA-MM-DD)</label><div class="rk-input">2026-12-05</div></div><div><label style="font-size:0.66rem;">Horário (HH:mm)</label><div class="rk-input">08:30</div></div></div><p style="font-size:0.68rem;color:#334155;margin:4px 0 8px;">Horário definido: 08:30 (até +5 min = 100% dos pontos; após = metade).</p><div class="ui-pill-btn" style="background:#0F766E;margin-bottom:6px;">➕ Somar Dia (2026-12-05 • 08:30) para Todos</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#15803D;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#1D4ED8;">🔄 Restaurar</div></div></div><div class="rk-card"><h5 style="color:#1E3A8A;">2. Meta 5 Estrelas: 0 / 6 cadastrados (+0 pts)</h5><label style="font-size:0.68rem;color:#475569;">Quantidade de integrantes da unidade (ex: 6, 8, 10)</label><div class="rk-input">6</div><p style="font-size:0.68rem;color:#475569;">Faltam 6 cadastro(s) para 5 estrelas (+500 pts e premiação). Pode adicionar quantos membros precisar.</p></div>`,
+      integrantes: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Clube Desbravador • Unidade Falcão • Hora: 12:00</small></div><div class="rk-card purple-tint"><h5 style="color:#5B21B6;">3. Cadastrar Integrante com Foto</h5><div class="rk-input" style="color:#94A3B8;">Nome</div><div class="role-chips"><div class="role-chip">Conselheiro</div><div class="role-chip">Capitão</div><div class="role-chip">Secretário</div><div class="role-chip selected">Desbravador</div></div><div class="cls-grid-2" style="margin:8px 0;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto Câmera</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div></div><div class="ui-pill-btn" style="background:#15803D;">➕ Adicionar na Unidade</div></div><div class="rk-card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:0.9rem;">carlos</strong><div style="font-size:0.7rem;color:#1D4ED8;font-weight:700;">Conselheiro(a) • Acumulado: 30 pts (1 dia(s))</div><div style="font-size:0.68rem;color:#15803D;">Hora gravada/foto: 12:00 • Ref: 12:00 (no prazo (+5 min))</div></div><span style="color:#DC2626;font-size:1rem;">🗑️</span></div><div class="pts-grid"><div class="pts-pill" style="background:#15803D;">+30 Horário</div><div class="pts-pill" style="background:#6D28D9;">+30 Cad/Can/Bíbli</div><div class="pts-pill" style="background:#F58220;">✓ +300 Lenço</div><div class="pts-pill" style="background:#0F766E;">👤 +500 Amigo</div></div></div>`,
+      convidados: `<div class="rk-header"><h4>🏆 Ranking Unidades</h4><small>Clube Desbravador • Projeto Líder Luiz Eduardo - v2.0</small></div><div class="rk-card green-tint"><h5 style="color:#15803D;">4. Convidados Externos — 2.000 pts cada</h5><p style="font-size:0.7rem;margin-bottom:6px;">Meta da unidade: 2 pessoas (1/2) • Total liberado: 0 pts</p><div class="rk-input" style="color:#94A3B8;">Nome do convidado</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div><div class="ui-pill-btn" style="background:#15803D;">Registrar</div></div><div style="font-size:0.72rem;color:#B45309;font-weight:700;">• Convidado Exemplo (pendente senha diretor)</div></div><div class="rk-card pink-tint"><h5 style="color:#9D174D;">5. Atividades da Unidade</h5><div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;">☐ Unidade completa na Escola Sabatina (+500 pts)</span><span style="background:#F58220;color:#fff;padding:4px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">📷 Foto</span></div><div style="background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:0.72rem;font-weight:700;">☐ Unidade completa com kit (caderno, caneta e Bíblia) (+500 pts)</span><span style="background:#F58220;color:#fff;padding:4px 8px;border-radius:99px;font-size:0.68rem;font-weight:800;">📷 Foto</span></div></div>`
     };
 
     function showRkScreen(key, btn) {
@@ -1577,7 +1722,7 @@
     }
 
     const dmScreens = {
-      quadro: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>1 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab active">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card blue-tint"><div class="ui-pill-btn" style="background:#1D4ED8;margin-bottom:6px;">📂 Puxar Backups dos Conselheiros (.json)</div><div class="cls-grid-2" style="margin-bottom:6px;"><div class="ui-pill-btn" style="background:#15803D;">🖨️ Imprimir / PD</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Salvar PDF</div></div><div class="ui-pill-btn" style="background:#DC2626;">🗑️ Limpar Tudo</div></div><div class="rk-card gold-tint"><h5 style="color:#B45309;">★★★★★ QUADRO DE ESTRELAS</h5><div class="star-unit-box"><div style="display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#FBBF24;font-weight:700;">Unidade • ★★★★★</small><div style="font-size:1.05rem;font-weight:900;">Pantera</div></div><strong style="color:#FBBF24;font-size:1rem;">1045 pts</strong></div><div class="star-progress"><div class="star-progress-fill" style="width:100%;"></div></div><small style="font-size:0.68rem;color:#CBD5E1;">100% • 5★ • 100%</small></div><div style="background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#1D4ED8;font-weight:700;">Conselheiro • ★★★★★</small><br/><strong>Luiz (Pantera)</strong><br/><small style="color:#64748B;">100% • 5★ • 100%</small></div><strong style="color:#1D4ED8;">45 pts</strong></div><div style="background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#6D28D9;font-weight:700;">Capitão • ★</small><br/><strong>João (Pantera)</strong></div><strong style="color:#6D28D9;">0 pts</strong></div></div>`,
+      quadro: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>1 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab active">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card blue-tint"><div class="ui-pill-btn" style="background:#1D4ED8;margin-bottom:6px;">📂 Puxar Backups dos Conselheiros (.json)</div><div class="cls-grid-2" style="margin-bottom:6px;"><div class="ui-pill-btn" style="background:#15803D;">🖨️ Imprimir / PD</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Salvar PDF</div></div><div class="ui-pill-btn" style="background:#DC2626;">🗑️ Limpar Tudo</div></div><div class="rk-card gold-tint"><h5 style="color:#B45309;">★★★★★ QUADRO DE ESTRELAS</h5><div class="star-unit-box"><div style="display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#FBBF24;font-weight:700;">Unidade • ★★★★★</small><div style="font-size:1.05rem;font-weight:900;">Pantera</div></div><strong style="color:#FBBF24;font-size:1rem;">1045 pts</strong></div><div class="star-progress"><div class="star-progress-fill" style="width:100%;"></div></div><small style="font-size:0.68rem;color:#CBD5E1;">100% • 5★ • 100%</small></div><div style="background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#1D4ED8;font-weight:700;">Conselheiro • ★★★★★</small><br/><strong>Conselheiro (Pantera)</strong><br/><small style="color:#64748B;">100% • 5★ • 100%</small></div><strong style="color:#1D4ED8;">45 pts</strong></div><div style="background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;"><div><small style="color:#6D28D9;font-weight:700;">Capitão • ★</small><br/><strong>Capitão (Pantera)</strong></div><strong style="color:#6D28D9;">0 pts</strong></div></div>`,
       inicial: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>0 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab active">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card blue-tint"><div class="ui-pill-btn" style="background:#1D4ED8;margin-bottom:6px;">📂 Puxar Backups dos Conselheiros (.json)</div><div class="cls-grid-2" style="margin-bottom:6px;"><div class="ui-pill-btn" style="background:#15803D;">🖨️ Imprimir / PD</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Salvar PDF</div></div><div class="ui-pill-btn" style="background:#DC2626;">🗑️ Limpar Tudo</div></div><div class="rk-card"><p style="color:#334155;font-size:0.8rem;line-height:1.5;">Importe os arquivos <strong>.json</strong> de backup dos conselheiros ou configure os valores e porcentagens na aba <strong>Cinco Estrelas</strong>.</p></div>`,
       eventos: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>0 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab">🏆 Ranking 5 Estrelas</div><div class="rk-tab purple-active">📅 Eventos e PDF</div><div class="rk-tab">⭐ 5 Estrelas</div></div><div class="rk-card purple-tint"><h5 style="color:#5B21B6;">Eventos — Foto, Assinaturas e Relatório PDF</h5><div class="rk-input" style="color:#64748B;">Nome do evento</div><label style="font-size:0.66rem;color:#475569;">Data do evento (AAAA-MM-DD)</label><div class="rk-input">2026-12-05</div><div class="rk-input" style="color:#64748B;">Descrição / relatório do evento</div><div class="cls-grid-2" style="margin:8px 0;"><div class="ui-pill-btn" style="background:#F58220;">📷 Foto Celular</div><div class="ui-pill-btn" style="background:#0F766E;">🖼️ Galeria</div></div><div class="ui-pill-btn" style="background:#6D28D9;margin-bottom:6px;">✍️ Coletar Assinatura (0)</div><div class="ui-pill-btn" style="background:#15803D;">💾 Salvar Evento</div></div>`,
       estrelas: `<div class="rk-header"><h4>⭐ App Diretor Master</h4><small>0 unidade(s) • 0 evento(s)</small></div><div class="rk-card"><div class="rk-input" style="color:#64748B;">Nome do diretor</div><div class="rk-input" style="color:#64748B;margin-bottom:0;">Nome do clube</div></div><div class="rk-tabs"><div class="rk-tab">🏆 Ranking 5 Estrelas</div><div class="rk-tab">📅 Eventos e PDF</div><div class="rk-tab orange-active">⭐ Cinco Estrelas</div></div><div class="rk-card gold-tint"><h5 style="color:#0F2342;">★★★★★ Cinco Estrelas — Valor Total e Porcentagens</h5><p style="font-size:0.7rem;color:#475569;margin-bottom:8px;">Informe o valor total de 5 estrelas e, de 5 até 1 estrela, preencha o valor em pontos e a porcentagem (%).</p><div class="rk-input" style="color:#64748B;">Valor total de 5 estrelas (pontos)</div></div><div class="rk-card"><h5>★★★★★ (5 estrelas)</h5><div class="cls-grid-2"><div class="rk-input" style="color:#64748B;margin-bottom:0;">Valor (5★)</div><div class="rk-input" style="margin-bottom:0;">100%</div></div></div><div class="rk-card"><h5>★★★★ (4 estrelas)</h5><div class="cls-grid-2"><div class="rk-input" style="color:#64748B;margin-bottom:0;">Valor (4★)</div><div class="rk-input" style="margin-bottom:0;">70%</div></div></div>`
@@ -1606,7 +1751,7 @@
       if (pass === SENHA_ADMIN) {
         currentXp = Math.min(300, currentXp + 30);
         document.getElementById('simXpVal').textContent = currentXp;
-        document.getElementById('clsFeedback').textContent = '✓ Assinado pelo Líder Luiz Eduardo Cruz da Silva (+30 XP)!';
+        document.getElementById('clsFeedback').textContent = '✓ Assinado pelo Líder (+30 XP)!';
       } else if (pass !== null) {
         alert('Senha de administrador incorreta.');
       }
@@ -1669,11 +1814,11 @@
     function downloadBackup(type) {
       let data = {};
       if (type === 'classes') {
-        data = { sistema: 'Classes de Amigo a Guia v2.2', contatos: 'Luiz Eduardo (92 99393-9567) • Gabriela Neves (92 99223-0892)', nome: document.getElementById('inpName').value, xp: currentXp };
+        data = { sistema: 'Classes de Amigo a Guia v2.2', contatos: 'Luiz Eduardo (92 99393-9567) • Maria Gabriela (92 99223-0892)', nome: document.getElementById('inpName').value, xp: currentXp };
       } else if (type === 'ranking') {
-        data = { sistema: 'Ranking Unidades v2.0', clube: 'Arautos da Verdade', unidade: 'Unidade Falcão', integrantes: memberCount, pontosTotais: totalUnitPts };
+        data = { sistema: 'Ranking Unidades v2.0', clube: 'Clube Desbravador', unidade: 'Unidade Falcão', integrantes: memberCount, pontosTotais: totalUnitPts };
       } else {
-        data = { sistema: 'App Diretor Master v2.0', contatos: 'Luiz Eduardo (92 99393-9567) • Gabriela Neves (92 99223-0892)', pontosConsolidados: dmCurrentPts, meta5Estrelas: document.getElementById('dmMaxStars').value };
+        data = { sistema: 'App Diretor Master v2.0', contatos: 'Luiz Eduardo (92 99393-9567) • Maria Gabriela (92 99223-0892)', pontosConsolidados: dmCurrentPts, meta5Estrelas: document.getElementById('dmMaxStars').value };
       }
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
