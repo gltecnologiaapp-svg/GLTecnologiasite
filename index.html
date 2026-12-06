@@ -512,6 +512,8 @@
       border-radius: 10px;
       border: 1px solid #CBD5E1;
       font-size: 0.85rem;
+      background: #fff;
+      color: var(--text-main);
     }
 
     .action-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
@@ -578,6 +580,33 @@
     }
 
     .bank-box strong { color: #0F2342; }
+
+    .app-choice-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 14px;
+    }
+
+    .app-choice-btn {
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--navy);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .app-choice-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(15, 35, 66, 0.18);
+    }
 
     .pix-grid-3 {
       display: grid;
@@ -666,7 +695,7 @@
 
     @media (max-width: 1050px) { .sandbox-grid { grid-template-columns: 1fr; } }
     @media (max-width: 960px) {
-      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3 { grid-template-columns: 1fr; }
+      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3, .app-choice-tabs { grid-template-columns: 1fr; }
       nav { display: none; }
     }
   </style>
@@ -844,7 +873,7 @@
     <div class="section-header">
       <div class="eyebrow">Licenciamento por Quantidade • PagBank Pix + Firebase</div>
       <h2>Adquirir Licenças via Pix</h2>
-      <p>Informe o nome do clube/comprador e a quantidade de aplicativos (1, 30, 50 ou quantos precisar). O código Pix é gerado na hora e a senha é liberada assim que o pagamento for confirmado.</p>
+      <p>Escolha qual aplicativo deseja comprar, informe o nome do clube/comprador e a quantidade (1, 30, 50 ou quantos precisar). O código Pix é gerado na hora e a senha é liberada assim que o pagamento for confirmado.</p>
     </div>
 
     <div class="pix-panel">
@@ -852,6 +881,27 @@
         <strong>🏦 Conta Recebedora (PagBank):</strong><br/>
         Favorecido: <strong>LUIZ EDUARDO CRUZ DA SILVA</strong> • Chave Pix (CPF): <strong>561.286.902-97</strong> • Valor por aplicativo: <strong>R$ 30,00</strong><br/>
         Banco: <strong>290 - PagSeguro Internet Instituição de Pagamento S.A.</strong> • Ag: <strong>0001</strong> • Conta: <strong>19386945-0</strong>
+      </div>
+
+      <!-- ABA PARA ESCOLHER QUAL APLICATIVO COMPRAR -->
+      <div class="form-group">
+        <label>Escolha qual aplicativo deseja comprar *</label>
+        <div class="app-choice-tabs" id="appChoiceTabs">
+          <button type="button" class="app-choice-btn active" onclick="selecionarAppCompra('Classes de Amigo à Guia (v2.2)', 'CLASSE', this)">
+            🎓 Classes de Amigo à Guia (v2.2)
+          </button>
+          <button type="button" class="app-choice-btn" onclick="selecionarAppCompra('Ranking Unidades (v2.0)', 'RANKING', this)">
+            🏆 Ranking Unidades (v2.0)
+          </button>
+          <button type="button" class="app-choice-btn" onclick="selecionarAppCompra('App Diretor Master (v2.0)', 'MASTER', this)">
+            ⭐ Diretor Master (v2.0)
+          </button>
+        </div>
+        <select id="pixAppSelecionado" onchange="sincronizarAbaAppCompra()">
+          <option value="Classes de Amigo à Guia (v2.2)|CLASSE">Classes de Amigo à Guia (v2.2)</option>
+          <option value="Ranking Unidades (v2.0)|RANKING">Ranking Unidades (v2.0)</option>
+          <option value="App Diretor Master (v2.0)|MASTER">App Diretor Master (v2.0)</option>
+        </select>
       </div>
 
       <div class="pix-grid-3">
@@ -884,7 +934,7 @@
       <div id="pixResultadoBox" class="pix-result-box">
         <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
           <div>
-            <small style="color: var(--text-muted); font-weight: 700;">CÓDIGO DO PEDIDO:</small>
+            <small style="color: var(--text-muted); font-weight: 700;">CÓDIGO DO PEDIDO & APLICATIVO:</small>
             <div id="pedidoCodigoTexto" style="font-size: 1.05rem; font-weight: 900; color: var(--navy);">---</div>
           </div>
           <div style="text-align: right;">
@@ -899,7 +949,7 @@
         </div>
 
         <p style="font-size: 0.82rem; color: #334155; margin-bottom: 10px;">
-          <strong>2º Passo:</strong> Após pagar o Pix, envie o comprovante no WhatsApp para liberarmos sua senha imediatamente (válida para <strong id="resumoQtdTexto">1</strong> aparelho(s)):
+          <strong>2º Passo:</strong> Após pagar o Pix, envie o comprovante no WhatsApp para liberarmos sua senha de <strong id="resumoAppTexto">Classes de Amigo à Guia (v2.2)</strong> (válida para <strong id="resumoQtdTexto">1</strong> aparelho(s)):
         </p>
 
         <div class="action-row">
@@ -944,7 +994,7 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
           <div class="form-group">
             <label>Senha da Licença</label>
-            <input type="text" id="validarSenhaInput" placeholder="Ex.: GL30-A1B2C3" />
+            <input type="text" id="validarSenhaInput" placeholder="Ex.: CLASSE30-A1B2C3" />
           </div>
           <div class="form-group">
             <label>ID do Aparelho (ex.: Android ID)</label>
@@ -1142,6 +1192,36 @@
     };
 
     let pedidoAtualCodigo = '';
+    let appSelecionadoNome = 'Classes de Amigo à Guia (v2.2)';
+    let appSelecionadoPrefixo = 'CLASSE';
+
+    function selecionarAppCompra(nomeApp, prefixo, btn) {
+      appSelecionadoNome = nomeApp;
+      appSelecionadoPrefixo = prefixo;
+      document.getElementById('pixAppSelecionado').value = `${nomeApp}|${prefixo}`;
+      if (btn) {
+        document.querySelectorAll('#appChoiceTabs .app-choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    function sincronizarAbaAppCompra() {
+      const val = document.getElementById('pixAppSelecionado').value;
+      const [nomeApp, prefixo] = val.split('|');
+      appSelecionadoNome = nomeApp;
+      appSelecionadoPrefixo = prefixo;
+      const botoes = document.querySelectorAll('#appChoiceTabs .app-choice-btn');
+      botoes.forEach((b, idx) => {
+        b.classList.remove('active');
+        if (
+          (prefixo === 'CLASSE' && idx === 0) ||
+          (prefixo === 'RANKING' && idx === 1) ||
+          (prefixo === 'MASTER' && idx === 2)
+        ) {
+          b.classList.add('active');
+        }
+      });
+    }
 
     function formatarCampoEMV(id, valor) {
       const len = String(valor.length).padStart(2, '0');
@@ -1203,6 +1283,7 @@
     }
 
     async function gerarPedidoPix() {
+      sincronizarAbaAppCompra();
       const cliente = document.getElementById('pixClienteNome').value.trim();
       if (!cliente) {
         alert('Por favor, informe o Nome do Clube ou Comprador antes de gerar o Pix.');
@@ -1213,7 +1294,7 @@
       const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
       const valorTotal = Number((qtd * VALOR_UNITARIO).toFixed(2));
       const pedidoId = gerarCodigoAleatorio('PED');
-      const senhaSecreta = gerarCodigoAleatorio(`GL${qtd}`);
+      const senhaSecreta = gerarCodigoAleatorio(`${appSelecionadoPrefixo}${qtd}`);
       const pixPayload = montarPayloadPix(valorTotal, pedidoId);
 
       pedidoAtualCodigo = pedidoId;
@@ -1221,6 +1302,8 @@
       const dadosPedido = {
         pedido_id: pedidoId,
         cliente,
+        aplicativo: appSelecionadoNome,
+        app_codigo: appSelecionadoPrefixo,
         senha: senhaSecreta,
         limite_apps: qtd,
         usados: 0,
@@ -1244,14 +1327,15 @@
 
       document.getElementById('pixResultadoBox').style.display = 'block';
       document.getElementById('boxSenhaLiberada').style.display = 'none';
-      document.getElementById('pedidoCodigoTexto').textContent = pedidoId;
+      document.getElementById('pedidoCodigoTexto').textContent = `${pedidoId} • ${appSelecionadoNome}`;
       document.getElementById('statusPedidoBadge').style.color = '#B45309';
       document.getElementById('statusPedidoBadge').textContent = '🔒 Aguardando Pagamento Pix';
       document.getElementById('pixCopiaCola').value = pixPayload;
+      document.getElementById('resumoAppTexto').textContent = appSelecionadoNome;
       document.getElementById('resumoQtdTexto').textContent = qtd;
 
       const msgWpp = encodeURIComponent(
-        `Olá Luiz Eduardo! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} aplicativo(s)) para *${cliente}*. Segue o comprovante para liberar a senha:`
+        `Olá Luiz Eduardo! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appSelecionadoNome}*) para *${cliente}*. Segue o comprovante para liberar a senha:`
       );
       document.getElementById('btnEnviarComprovanteWpp').href = `https://wa.me/5592993939567?text=${msgWpp}`;
     }
@@ -1281,7 +1365,7 @@
           document.getElementById('statusPedidoBadge').style.color = 'var(--green)';
           document.getElementById('statusPedidoBadge').textContent = '✅ Pago e Liberado';
           document.getElementById('boxSenhaLiberada').style.display = 'block';
-          document.getElementById('senhaLiberadaFinal').textContent = pedido.senha;
+          document.getElementById('senhaLiberadaFinal').textContent = `${pedido.senha} (${pedido.aplicativo || appSelecionadoNome})`;
           document.getElementById('validarSenhaInput').value = pedido.senha;
         } else {
           alert('Pagamento ainda pendente de confirmação. Envie o comprovante no WhatsApp para o Luiz Eduardo liberar.');
@@ -1319,7 +1403,7 @@
             <div style="background:#fff;border:1px solid #FCD34D;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.82rem;">
               <div>
                 <strong>${p.cliente}</strong> • Pedido: <code>${p.pedido_id}</code><br/>
-                Qtd: <strong>${p.limite_apps} app(s)</strong> • Valor: <strong>R$ ${Number(p.valor_pix).toFixed(2).replace('.', ',')}</strong><br/>
+                App: <strong>${p.aplicativo || 'Não informado'}</strong> • Qtd: <strong>${p.limite_apps} app(s)</strong> • Valor: <strong>R$ ${Number(p.valor_pix).toFixed(2).replace('.', ',')}</strong><br/>
                 Senha: <strong>${p.senha}</strong> • Status: <strong style="color:${pago ? '#15803D' : '#B45309'}">${pago ? 'LIBERADA (' + (p.usados || 0) + '/' + p.limite_apps + ')' : 'AGUARDANDO PIX'}</strong>
               </div>
               <div>
@@ -1356,6 +1440,7 @@
           body: JSON.stringify({
             senha: pedido.senha,
             cliente: pedido.cliente,
+            aplicativo: pedido.aplicativo || appSelecionadoNome,
             limite_apps: pedido.limite_apps,
             usados: 0,
             bloqueada: false,
@@ -1364,7 +1449,7 @@
           })
         });
 
-        alert(`Pagamento confirmado! A senha ${pedido.senha} foi liberada para até ${pedido.limite_apps} aplicativo(s).`);
+        alert(`Pagamento confirmado! A senha ${pedido.senha} (${pedido.aplicativo || appSelecionadoNome}) foi liberada para até ${pedido.limite_apps} aplicativo(s).`);
         abrirPainelAdmin();
       } catch (err) {
         alert('Erro ao aprovar pedido: ' + err.message);
@@ -1389,8 +1474,9 @@
         }
         const usados = Number(dados.usados || 0);
         const limite = Number(dados.limite_apps || 0);
+        const appInfo = dados.aplicativo ? ` [${dados.aplicativo}]` : '';
         out.style.color = usados >= limite ? 'var(--red)' : 'var(--green)';
-        out.textContent = `Senha ${senha} (${dados.cliente}): ${usados} / ${limite} ativações usadas — ${usados >= limite ? 'LIMITE ATINGIDO' : 'DISPONÍVEL'}.`;
+        out.textContent = `Senha ${senha}${appInfo} (${dados.cliente}): ${usados} / ${limite} ativações usadas — ${usados >= limite ? 'LIMITE ATINGIDO' : 'DISPONÍVEL'}.`;
       } catch (err) {
         out.style.color = 'var(--red)';
         out.textContent = `Erro ao consultar Firebase: ${err.message}`;
