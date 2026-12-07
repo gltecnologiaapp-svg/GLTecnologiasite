@@ -111,7 +111,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -119,8 +119,8 @@
       text-decoration: none;
       color: var(--navy);
       font-weight: 700;
-      font-size: 0.86rem;
-      padding: 6px 10px;
+      font-size: 0.85rem;
+      padding: 6px 9px;
       border-radius: 8px;
       transition: all 0.2s;
     }
@@ -274,6 +274,59 @@
       font-size: 0.86rem;
       margin: 10px auto 0;
       font-weight: 700;
+    }
+
+    /* ================= PROMO BANNER ================= */
+    .promo-banner {
+      background: linear-gradient(135deg, #0F2342 0%, #1E3A8A 100%);
+      border: 2.5px solid var(--orange);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(15, 35, 66, 0.16);
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .promo-banner h3 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #FBBF24;
+      margin-bottom: 4px;
+    }
+
+    .promo-banner p {
+      font-size: 0.88rem;
+      color: #E2E8F0;
+      max-width: 600px;
+    }
+
+    .promo-active-alert {
+      display: none;
+      background: #FEF3C7;
+      border: 1.5px solid #F59E0B;
+      color: #92400E;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
     /* ================= SECTIONS COMMON ================= */
@@ -637,6 +690,60 @@
       border-top: 1px dashed #CBD5E1;
     }
 
+    /* ================= FAQ ================= */
+    .faq-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-group-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 24px rgba(15, 35, 66, 0.05);
+      padding: 20px 24px;
+    }
+
+    .faq-group-card h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #F1F5F9;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #EEF2F6;
+      padding: 10px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--navy);
+      list-style: none;
+    }
+
+    .faq-item summary:hover {
+      color: var(--orange);
+    }
+
+    .faq-item p {
+      margin-top: 7px;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
     /* ================= SOBRE OS CRIADORES ================= */
     .creators-grid {
       display: grid;
@@ -807,7 +914,8 @@
         <a href="#classes">Classes de Amigo à Guia</a>
         <a href="#ranking">Ranking Unidades</a>
         <a href="#diretor-master">Diretor Master</a>
-        <a href="#licenca-pix">Adquirir via Pix</a>
+        <a href="#licenca-pix">Combo &amp; Pix</a>
+        <a href="#faq">FAQ</a>
         <a href="#sobre-nos">Sobre Nós</a>
         <a href="#contato" class="btn-nav">Contato</a>
       </nav>
@@ -828,11 +936,11 @@
           <div class="pill">🎓 Classes de Amigo à Guia (v2.2)</div>
           <div class="pill">🏆 Ranking Unidades (v2.0)</div>
           <div class="pill">⭐ App Diretor Master (v2.0)</div>
-          <div class="pill">🛡️ 100% Offline + Backup .JSON</div>
+          <div class="pill">🎁 Promoção Combo 30 Apps</div>
         </div>
 
         <div class="hero-actions">
-          <a href="#licenca-pix" class="btn-primary">💠 Adquirir Licenças via Pix</a>
+          <a href="#licenca-pix" onclick="aplicarComboPromocional()" class="btn-primary">🎁 Aproveitar Combo 30 Apps + 2 Grátis</a>
           <a href="#sobre-nos" class="btn-outline">👥 Conheça a Equipe</a>
         </div>
       </div>
@@ -841,7 +949,7 @@
         <div class="hero-logo-zoom-box">
           <img src="logo1.png" alt="GL Tecnologia APP — Logo Oficial" class="hero-logo-img" />
         </div>
-        <p>Projeto Líder Luiz Eduardo • Suíte Oficial v2.0 & v2.2</p>
+        <p>Projeto Líder Luiz Eduardo • Suíte Oficial v2.0 &amp; v2.2</p>
       </div>
     </div>
   </section>
@@ -852,7 +960,7 @@
     <div id="classes" class="section-header">
       <div class="eyebrow">Aplicativo 01 • Versão 2.2</div>
       <h2>Classes de Amigo à Guia</h2>
-      <p>Trilha dividida em Físico & Espiritual, Ficha Cadastral completa, anexos de provas, assinatura digital do líder e geração de Portfólio Oficial em PDF.</p>
+      <p>Trilha dividida em Físico &amp; Espiritual, Ficha Cadastral completa, anexos de provas, assinatura digital do líder e geração de Portfólio Oficial em PDF.</p>
     </div>
 
     <div class="app-showcase">
@@ -860,21 +968,21 @@
         <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.2</span>
         <h3>Cartões de Classes Gamificados com Portfólio Oficial</h3>
         <p>
-          Acompanhe o progresso de cada desbravador desde <strong>Amigo & Avançada (10 anos)</strong> até <strong>Guia</strong>. Cada requisito concluído soma XP, evolui a patente (ex.: <em>Patente: Aspirante • 220 / 300 XP</em>) e alimenta automaticamente o relatório imprimível.
+          Acompanhe o progresso de cada desbravador desde <strong>Amigo &amp; Avançada (10 anos)</strong> até <strong>Guia</strong>. Cada requisito concluído soma XP, evolui a patente (ex.: <em>Patente: Aspirante • 220 / 300 XP</em>) e alimenta automaticamente o relatório imprimível.
         </p>
         <ul class="feature-list">
           <li><span>🧭</span><div><strong>Trilha Dividida (Física e Espiritual):</strong> Navegação visual por fases (#1 Idade Mínima, #2 Membro Ativo, #3 Voto e Lei, #4 Livro de Leitura, #5 Vaso de Barro até #33 Especialidade Missionária/Agrícola).</div></li>
           <li><span>🪪</span><div><strong>Ficha Cadastral do Desbravador:</strong> Foto 3×4 pela câmera, Nome Completo, Data de Nascimento com cálculo automático de idade, Celular, CPF, Pai, Mãe, Tipo Sanguíneo e Alergias.</div></li>
-          <li><span>📎</span><div><strong>Comprovantes & Assinatura Digital:</strong> Anexe múltiplas fotos ou PDFs por requisito e valide com a <strong>Assinatura Digital do Líder</strong> protegida por senha, convertida para PNG limpo.</div></li>
-          <li><span>🖨️</span><div><strong>Relatórios da Classe & Assinaturas Oficiais:</strong> Relatório Físico/Prático e Espiritual pronto para impressão com campos de assinatura para <strong>Diretor(a)</strong>, <strong>Regional</strong>, <strong>Distrital</strong> e <strong>Instrutor de classes</strong>.</div></li>
+          <li><span>📎</span><div><strong>Comprovantes &amp; Assinatura Digital:</strong> Anexe múltiplas fotos ou PDFs por requisito e valide com a <strong>Assinatura Digital do Líder</strong> protegida por senha, convertida para PNG limpo.</div></li>
+          <li><span>🖨️</span><div><strong>Relatórios da Classe &amp; Assinaturas Oficiais:</strong> Relatório Físico/Prático e Espiritual pronto para impressão com campos de assinatura para <strong>Diretor(a)</strong>, <strong>Regional</strong>, <strong>Distrital</strong> e <strong>Instrutor de classes</strong>.</div></li>
         </ul>
         <div>
           <strong style="font-size: 0.84rem; color: var(--navy); display: block; margin-bottom: 8px;">Alterne entre as telas reais do aplicativo:</strong>
           <div class="screen-switcher" id="clsTabs">
             <button class="tab-btn active" onclick="showClsScreen('inicial', this)">1. Tela Inicial (0 XP)</button>
-            <button class="tab-btn" onclick="showClsScreen('trilhas', this)">2. Trilhas & Progresso</button>
+            <button class="tab-btn" onclick="showClsScreen('trilhas', this)">2. Trilhas &amp; Progresso</button>
             <button class="tab-btn" onclick="showClsScreen('ficha', this)">3. Ficha Cadastral</button>
-            <button class="tab-btn" onclick="showClsScreen('fase', this)">4. Fase #1 & Assinatura</button>
+            <button class="tab-btn" onclick="showClsScreen('fase', this)">4. Fase #1 &amp; Assinatura</button>
             <button class="tab-btn" onclick="showClsScreen('relatorio', this)">5. Relatório Oficial PDF</button>
           </div>
         </div>
@@ -899,22 +1007,22 @@
 
       <div class="app-info">
         <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.0</span>
-        <h3>Controle Completo da Unidade & Pontuação por Critérios</h3>
+        <h3>Controle Completo da Unidade &amp; Pontuação por Critérios</h3>
         <p>
           Desenvolvido para o <strong>Clube Desbravador</strong> (ex.: <em>Unidade Falcão</em>), organiza lançamentos por data, horário de referência e período, gerando o <strong>Ranking PDF</strong> e exportando o backup <code>.json</code> para o Diretor Master.
         </p>
         <ul class="feature-list">
           <li><span>⏱️</span><div><strong>1. Clube, Unidade, Dia e Horário:</strong> Regra automática de horário (até <code>+5 min = 100% dos pontos</code>; após = metade) e botão <em>Somar Dia para Todos</em>.</div></li>
           <li><span>⭐</span><div><strong>2. Meta 5 Estrelas (+500 pts):</strong> Define a quantidade de integrantes da unidade (ex.: 6, 8, 10) e calcula automaticamente quanto falta para a premiação 5 estrelas.</div></li>
-          <li><span>🧑‍🤝‍🧑</span><div><strong>3. Cadastro de Integrantes & Pontos Rápidos:</strong> Cargos (<em>Conselheiro, Capitão, Secretário, Desbravador</em>), foto pela câmera/galeria e botões <code>+30 Horário</code>, <code>+30 Cad/Can/Bíbli</code>, <code>+300 Lenço</code> e <code>+500 Amigo</code>.</div></li>
-          <li><span>🤝</span><div><strong>4. Convidados Externos & Atividades da Unidade:</strong> Convidados (<code>2.000 pts cada</code>) com senha do diretor e checklist com foto para Escola Sabatina e Kit Completo (<code>+500 pts</code>).</div></li>
+          <li><span>🧑‍🤝‍🧑</span><div><strong>3. Cadastro de Integrantes &amp; Pontos Rápidos:</strong> Cargos (<em>Conselheiro, Capitão, Secretário, Desbravador</em>), foto pela câmera/galeria e botões <code>+30 Horário</code>, <code>+30 Cad/Can/Bíbli</code>, <code>+300 Lenço</code> e <code>+500 Amigo</code>.</div></li>
+          <li><span>🤝</span><div><strong>4. Convidados Externos &amp; Atividades da Unidade:</strong> Convidados (<code>2.000 pts cada</code>) com senha do diretor e checklist com foto para Escola Sabatina e Kit Completo (<code>+500 pts</code>).</div></li>
         </ul>
         <div>
           <strong style="font-size: 0.84rem; color: var(--navy); display: block; margin-bottom: 8px;">Alterne entre as seções do Ranking Unidades:</strong>
           <div class="screen-switcher" id="rkTabs">
-            <button class="tab-btn active" onclick="showRkScreen('lancamento', this)">1. Lançamento & Meta 5★</button>
-            <button class="tab-btn" onclick="showRkScreen('integrantes', this)">2. Integrantes & Pontos</button>
-            <button class="tab-btn" onclick="showRkScreen('convidados', this)">3. Convidados & Atividades</button>
+            <button class="tab-btn active" onclick="showRkScreen('lancamento', this)">1. Lançamento &amp; Meta 5★</button>
+            <button class="tab-btn" onclick="showRkScreen('integrantes', this)">2. Integrantes &amp; Pontos</button>
+            <button class="tab-btn" onclick="showRkScreen('convidados', this)">3. Convidados &amp; Atividades</button>
           </div>
         </div>
       </div>
@@ -930,7 +1038,7 @@
     <div class="app-showcase">
       <div class="app-info">
         <span class="version-chip">Projeto Líder Luiz Eduardo — Versão 2.0</span>
-        <h3>Painel Executivo do Diretor & Quadro 5 Estrelas</h3>
+        <h3>Painel Executivo do Diretor &amp; Quadro 5 Estrelas</h3>
         <p>
           O <strong>App Diretor Master</strong> recebe os arquivos <code>.json</code> exportados pelos conselheiros no <em>Ranking Unidades</em>, soma automaticamente a pontuação de cada unidade e calcula o nível de estrelas (de <strong>1★</strong> a <strong>5★</strong>) e o destaque individual de <em>Conselheiros</em>, <em>Capitães</em> e <em>Secretários</em>.
         </p>
@@ -938,13 +1046,13 @@
           <li><span>📥</span><div><strong>Importação Consolidada (.json):</strong> Botão <strong>Puxar Backups dos Conselheiros (.json)</strong> que reúne todas as unidades do clube (ex.: <em>Unidade Pantera • 1045 pts • ★★★★★ 100%</em>) em um único painel.</div></li>
           <li><span>⭐</span><div><strong>Aba Cinco Estrelas (Valor Total e Porcentagens):</strong> Configure o <em>Valor total de 5 estrelas (pontos)</em> e defina as porcentagens personalizadas para <strong>5★ (100%)</strong>, <strong>4★ (70%)</strong>, <strong>3★</strong>, <strong>2★</strong> e <strong>1★</strong>.</div></li>
           <li><span>📅</span><div><strong>Aba Eventos e PDF:</strong> Registre eventos oficiais do clube com <em>Nome do evento</em>, <em>Data (AAAA-MM-DD)</em>, <em>Descrição / relatório</em>, <strong>Foto Celular / Galeria</strong> e <strong>Coletar Assinatura</strong> digital.</div></li>
-          <li><span>🖨️</span><div><strong>Relatório Geral & Impressão:</strong> Geração imediata de relatório consolidado pelos botões <strong>Imprimir / PD</strong> e <strong>Salvar PDF</strong>, além de opção <strong>Limpar Tudo</strong> para novo ciclo.</div></li>
+          <li><span>🖨️</span><div><strong>Relatório Geral &amp; Impressão:</strong> Geração imediata de relatório consolidado pelos botões <strong>Imprimir / PD</strong> e <strong>Salvar PDF</strong>, além de opção <strong>Limpar Tudo</strong> para novo ciclo.</div></li>
         </ul>
         <div>
           <strong style="font-size: 0.84rem; color: var(--navy); display: block; margin-bottom: 8px;">Alterne entre as telas reais do App Diretor Master:</strong>
           <div class="screen-switcher" id="dmTabs">
             <button class="tab-btn active" onclick="showDmScreen('quadro', this)">1. Quadro 5 Estrelas (Ativo)</button>
-            <button class="tab-btn" onclick="showDmScreen('inicial', this)">2. Tela Inicial & Importação</button>
+            <button class="tab-btn" onclick="showDmScreen('inicial', this)">2. Tela Inicial &amp; Importação</button>
             <button class="tab-btn" onclick="showDmScreen('eventos', this)">3. Eventos e PDF</button>
             <button class="tab-btn" onclick="showDmScreen('estrelas', this)">4. Config. Cinco Estrelas</button>
           </div>
@@ -966,6 +1074,26 @@
     </div>
 
     <div class="pix-panel">
+      <!-- BANNER DA PROMOÇÃO COMBO 30 APPS -->
+      <div class="promo-banner">
+        <div>
+          <span class="promo-tag">🔥 COMBO CLUBE COMPLETO • PROMOÇÃO ESPECIAL</span>
+          <h3>Compre 30 Apps Classes de Amigo à Guia e GANHE 2 Apps Grátis!</h3>
+          <p>
+            Na compra de <strong>30 licenças do App Classes de Amigo à Guia</strong> (R$ 900,00 no Pix), o seu clube ganha gratuitamente <strong>1 App Ranking Unidades</strong> + <strong>1 App Diretor Master</strong>!
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" onclick="aplicarComboPromocional()">
+            🎁 Selecionar Combo 30 Apps
+          </button>
+        </div>
+      </div>
+
+      <div id="promoAtivaAviso" class="promo-active-alert">
+        🎁 PROMOÇÃO COMBO ATIVA: 30x Classes de Amigo à Guia (v2.2) + BRINDE INCLUSO (1x Ranking Unidades v2.0 + 1x App Diretor Master v2.0)!
+      </div>
+
       <div class="bank-box">
         <strong>🏦 Conta Recebedora (PagBank):</strong><br/>
         Favorecido: <strong>LUIZ EDUARDO CRUZ DA SILVA</strong> • Chave Pix (CPF): <strong>561.286.902-97</strong> • Valor por aplicativo: <strong>R$ 30,00</strong><br/>
@@ -1023,7 +1151,7 @@
       <div id="pixResultadoBox" class="pix-result-box">
         <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
           <div>
-            <small style="color: var(--text-muted); font-weight: 700;">CÓDIGO DO PEDIDO & APLICATIVO:</small>
+            <small style="color: var(--text-muted); font-weight: 700;">CÓDIGO DO PEDIDO &amp; APLICATIVO:</small>
             <div id="pedidoCodigoTexto" style="font-size: 1.05rem; font-weight: 900; color: var(--navy);">---</div>
           </div>
           <div style="text-align: right;">
@@ -1038,7 +1166,7 @@
         </div>
 
         <p style="font-size: 0.82rem; color: #334155; margin-bottom: 10px;">
-          <strong>2º Passo:</strong> Após pagar o Pix, envie o comprovante no WhatsApp para liberarmos sua senha de <strong id="resumoAppTexto">Classes de Amigo à Guia (v2.2)</strong> (válida para <strong id="resumoQtdTexto">1</strong> aparelho(s)):
+          <strong>2º Passo:</strong> Após pagar o Pix, envie o comprovante no WhatsApp para liberarmos sua senha de <strong id="resumoAppTexto">Classes de Amigo à Guia (v2.2)</strong> (válida para <strong id="resumoQtdTexto">1</strong> aparelho(s))<span id="resumoBrindeTexto"></span>:
         </p>
 
         <div class="action-row">
@@ -1064,7 +1192,7 @@
             <div style="font-size: 0.78rem; color: #78350F;">Confirme aqui os pagamentos recebidos no PagBank para liberar a senha ao cliente.</div>
           </div>
           <button type="button" class="btn-sm" style="background: #92400E;" onclick="abrirPainelAdmin()">
-            🔓 Gerenciar & Liberar Senhas
+            🔓 Gerenciar &amp; Liberar Senhas
           </button>
         </div>
 
@@ -1226,10 +1354,99 @@
     </div>
   </section>
 
+  <!-- ================= PERGUNTAS E RESPOSTAS (FAQ 1 A 58) ================= -->
+  <section id="faq" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Dúvidas Frequentes</div>
+      <h2>Perguntas e Respostas</h2>
+      <p>Informações completas de 1 a 58 sobre licenças, combo promocional de 30 aplicativos, classes progressivas, ranking de unidades, backups, segurança e suporte.</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-group-card">
+        <h3>💰 Preços, Pacotes e Condições Comerciais (1 a 12)</h3>
+        <details class="faq-item"><summary>1. Qual é o valor do aplicativo de Classes?</summary><p>O valor padrão de referência por licença do aplicativo no sistema é R$ 30,00 por aplicativo.</p></details>
+        <details class="faq-item"><summary>2. Os R$ 30 são pagos individualmente por cada desbravador?</summary><p>Na compra avulsa, cada licença/acesso tem o valor unitário de R$ 30,00, conforme a quantidade de acessos selecionada no pedido (1, 30, 50 ou mais).</p></details>
+        <details class="faq-item"><summary>3. Como funciona a condição especial para os clubes que adquirem 30 acessos?</summary><p>Na compra de 30 licenças do aplicativo de Classes de Amigo à Guia (R$ 900,00 no Pix), o clube garante automaticamente a condição promocional especial do Combo Clube Completo diretamente no site e com a equipe.</p></details>
+        <details class="faq-item"><summary>4. Ao adquirir 30 acessos do aplicativo de Classes, quais aplicativos complementares são disponibilizados?</summary><p>Na compra de 30 licenças do aplicativo de Classes de Amigo à Guia, o clube ganha gratuitamente 1 licença do aplicativo Ranking Unidades (v2.0) e 1 licença do aplicativo Diretor Master (v2.0).</p></details>
+        <details class="faq-item"><summary>5. Se o clube adquirir mais de 30 acessos, continuará recebendo a mesma quantidade de aplicativos complementares?</summary><p>A quantidade de licenças segue o número de acessos contratado, e condições especiais adicionais acima de 30 acessos podem ser tratadas diretamente com a equipe pelo WhatsApp.</p></details>
+        <details class="faq-item"><summary>6. É possível adquirir os aplicativos individualmente?</summary><p>Sim. Na seção de aquisição via Pix, você pode escolher separadamente Classes de Amigo à Guia (v2.2), Ranking Unidades (v2.0) ou App Diretor Master (v2.0).</p></details>
+        <details class="faq-item"><summary>7. O pagamento é realizado por pessoa ou pelo clube?</summary><p>Pode ser realizado tanto para uma licença individual quanto de forma centralizada pelo clube ou comprador, informando a quantidade total de aplicativos desejada.</p></details>
+        <details class="faq-item"><summary>8. É possível realizar o pagamento de todos os participantes de uma só vez?</summary><p>Sim. Basta informar a quantidade total de aplicativos no campo de quantidade e gerar o pagamento Pix consolidado.</p></details>
+        <details class="faq-item"><summary>9. É possível adicionar novos participantes depois da primeira compra?</summary><p>Sim. Sempre que o clube precisar de mais acessos ou licenças, pode gerar um novo pedido com a quantidade adicional desejada.</p></details>
+        <details class="faq-item"><summary>10. Existe um prazo para o clube atingir a quantidade necessária de participantes?</summary><p>Não há prazo obrigatório imposto pelo sistema para atingir uma quantidade mínima; você solicita a quantidade necessária para o momento do clube.</p></details>
+        <details class="faq-item"><summary>11. Existe alguma taxa adicional para utilizar os aplicativos?</summary><p>Não há taxa extra embutida nos aplicativos para uso offline, geração de relatórios PDF ou exportação de backup .json.</p></details>
+        <details class="faq-item"><summary>12. O valor pago inclui atualizações dos aplicativos?</summary><p>As atualizações da suíte são disponibilizadas pela GL Tecnologia APP; para confirmar políticas de novas versões maiores no futuro, consulte a equipe de suporte.</p></details>
+      </div>
+
+      <div class="faq-group-card">
+        <h3>🎓 Classes Progressivas, Dados Offline e Cartão Físico (13 a 21)</h3>
+        <details class="faq-item"><summary>13. Quais classes estão disponíveis no aplicativo?</summary><p>Estão contempladas as classes de Amigo &amp; Avançada (10 anos), Companheiro (11 anos), Pesquisador (12 anos), Pioneiro (13 anos), Excursionista (14 anos) e Guia (15 anos).</p></details>
+        <details class="faq-item"><summary>14. É possível realizar mais de uma classe no mesmo aplicativo?</summary><p>Sim, o seletor permite alternar entre as classes disponíveis dentro do aplicativo.</p></details>
+        <details class="faq-item"><summary>15. Posso acompanhar o desenvolvimento de diferentes classes simultaneamente?</summary><p>Você pode selecionar a classe desejada e acompanhar o progresso de XP, patente e fases de cada classe conforme o preenchimento no aplicativo.</p></details>
+        <details class="faq-item"><summary>16. O aplicativo permite acompanhar os requisitos que já foram concluídos e os que ainda estão pendentes?</summary><p>Sim. O aplicativo exibe o progresso em XP e patente, destaca os requisitos concluídos e mostra o que ainda está pendente nos relatórios da classe.</p></details>
+        <details class="faq-item"><summary>17. É possível consultar os requisitos de cada especialidade ou classe?</summary><p>Sim, o aplicativo organiza os requisitos da classe por fases e trilhas (Física e Espiritual), permitindo consultar e registrar respostas ou anotações.</p></details>
+        <details class="faq-item"><summary>18. É possível utilizar o aplicativo em diferentes dispositivos?</summary><p>Sim, desde que o dispositivo seja compatível e tenha ativação válida conforme o limite de licenças contratado.</p></details>
+        <details class="faq-item"><summary>19. É possível recuperar os dados caso eu troque de celular?</summary><p>Sim, utilizando as funções Salvar Backup (.json) e Restaurar para levar os dados para o novo aparelho.</p></details>
+        <details class="faq-item"><summary>20. O aplicativo funciona sem conexão com a internet?</summary><p>Sim. Os aplicativos funcionam 100% offline no uso diário, salvando dados localmente e gerando relatórios/backups sem depender de internet contínua.</p></details>
+        <details class="faq-item"><summary>21. O aplicativo substitui o cartão físico ou o manual de classes?</summary><p>Ele atua como ferramenta digital de acompanhamento, organização e emissão de relatório/portfólio em PDF, mantendo a validação oficial conforme as diretrizes do clube e do Ministério de Desbravadores.</p></details>
+      </div>
+
+      <div class="faq-group-card">
+        <h3>🏆 Ranking das Unidades e Integração entre os Apps (22 a 33)</h3>
+        <details class="faq-item"><summary>22. Quais critérios são utilizados para estabelecer o ranking?</summary><p>Consideram-se critérios como data e horário de chegada (com tolerância de até +5 min para pontuação integral), dias lançados, itens/materiais (caderno, caneta, Bíblia), lenço, meta de integrantes para 5 estrelas, convidados externos e atividades da unidade.</p></details>
+        <details class="faq-item"><summary>23. O ranking é atualizado automaticamente?</summary><p>Sim, os lançamentos de pontos para integrantes, atividades e bônus atualizam o total da unidade e a classificação automaticamente.</p></details>
+        <details class="faq-item"><summary>24. Os participantes conseguem visualizar a classificação da unidade?</summary><p>Os responsáveis e líderes com acesso ao aplicativo ou aos relatórios/PDFs da unidade conseguem acompanhar a pontuação e a classificação.</p></details>
+        <details class="faq-item"><summary>25. É possível acompanhar o histórico de pontuação?</summary><p>Sim, os lançamentos por dia/período e os pontos acumulados ficam registrados na unidade e podem ser exportados em backup .json ou PDF.</p></details>
+        <details class="faq-item"><summary>26. É necessário que todos os integrantes tenham o aplicativo de Classes para participar do ranking?</summary><p>Não. O Ranking Unidades cadastra e pontua os integrantes diretamente dentro do próprio aplicativo de ranking.</p></details>
+        <details class="faq-item"><summary>27. O aplicativo permite acompanhar o desempenho geral do clube?</summary><p>Sim. No App Diretor Master, ao importar os backups .json dos conselheiros, o diretor consolida todas as unidades e acompanha o quadro geral e de estrelas do clube.</p></details>
+        <details class="faq-item"><summary>28. O aplicativo possui recursos exclusivos para diretores?</summary><p>Sim. O App Diretor Master reúne importação consolidada de backups .json, configuração de valores e porcentagens de 1★ a 5★, registro de eventos com foto e assinatura digital e geração de relatório/PDF geral.</p></details>
+        <details class="faq-item"><summary>29. O secretário e os conselheiros também podem utilizar o aplicativo?</summary><p>Sim. No Ranking Unidades existem perfis/cargos para Conselheiro(a), Capitão(ã), Secretário(a) de Unidade e Desbravador(a).</p></details>
+        <details class="faq-item"><summary>30. Os aplicativos compartilham informações entre si?</summary><p>A comunicação entre o Ranking Unidades e o App Diretor Master ocorre principalmente pela exportação e importação dos arquivos de backup .json.</p></details>
+        <details class="faq-item"><summary>31. É necessário utilizar o mesmo cadastro nos três aplicativos?</summary><p>Não há conta de login única obrigatória na nuvem entre os três aplicativos; cada app gerencia seus dados locais e respectivos backups e relatórios.</p></details>
+        <details class="faq-item"><summary>32. Se uma informação for atualizada em um aplicativo, ela também será atualizada nos demais?</summary><p>Não em tempo real automático. Para levar novas pontuações de uma unidade ao App Diretor Master, basta gerar um novo backup .json na unidade e importá-lo no painel do diretor.</p></details>
+        <details class="faq-item"><summary>33. O aplicativo do Diretor permite visualizar informações do Ranking da Unidade?</summary><p>Sim, após importar o arquivo .json da unidade, o App Diretor Master apresenta a pontuação da unidade, o quadro de estrelas e os destaques por cargo.</p></details>
+      </div>
+
+      <div class="faq-group-card">
+        <h3>📱 Plataformas, Acesso, Requisitos Técnicos e Backup (34 a 46)</h3>
+        <details class="faq-item"><summary>34. Os aplicativos estão disponíveis para Android e iOS?</summary><p>O foco nativo com APK é para Android, além de existir versão web/HTML para uso em navegador. Para verificar disponibilidade em outros formatos ou dispositivos, fale com o suporte.</p></details>
+        <details class="faq-item"><summary>35. É necessário criar uma conta para utilizar os aplicativos?</summary><p>Não é preciso criar conta com e-mail e senha tradicional para utilizar o aplicativo; a liberação é feita por senha de ativação/licença.</p></details>
+        <details class="faq-item"><summary>36. Como vincular meu cadastro ao clube?</summary><p>Basta preencher o nome do clube e os dados da unidade ou participante nos campos do aplicativo e utilizar a licença correspondente ao seu clube.</p></details>
+        <details class="faq-item"><summary>37. É possível utilizar o mesmo acesso em outro celular?</summary><p>A validação por senha controla o limite de aparelhos permitido para aquela licença; caso o limite já esteja completo, será necessária nova vaga ou nova licença.</p></details>
+        <details class="faq-item"><summary>38. É possível trocar o dispositivo sem perder as informações?</summary><p>Sim, exportando o backup .json antes da troca e restaurando o arquivo no novo aparelho.</p></details>
+        <details class="faq-item"><summary>39. Como adicionar novos participantes ao clube?</summary><p>No Ranking Unidades, basta cadastrar novos integrantes na seção da unidade; no app de Classes, preenche-se ou cadastra-se a ficha do novo desbravador.</p></details>
+        <details class="faq-item"><summary>40. O diretor precisa realizar algum procedimento para liberar os acessos?</summary><p>Quando o fluxo envolve liberação de pedidos/senhas ou validação de regras e convidados da diretoria, o responsável confirma a liberação conforme o procedimento acordado.</p></details>
+        <details class="faq-item"><summary>41. Existe alguma exigência mínima de armazenamento ou versão do sistema operacional?</summary><p>Recomenda-se um aparelho Android atualizado com espaço livre suficiente para o aplicativo, fotos anexadas, backups .json e relatórios em PDF.</p></details>
+        <details class="faq-item"><summary>42. É possível salvar o backup no Google Drive?</summary><p>Sim. Após gerar o arquivo de backup .json ou o PDF no aparelho, você pode enviá-lo ou salvá-lo no Google Drive pelo gerenciador de arquivos ou opção de compartilhamento.</p></details>
+        <details class="faq-item"><summary>43. Com que frequência é recomendado realizar o backup?</summary><p>Recomenda-se fazer backup após cada reunião ou evento importante do clube, ou pelo menos semanalmente.</p></details>
+        <details class="faq-item"><summary>44. O que acontece com os dados se eu desinstalar o aplicativo?</summary><p>Os dados guardados localmente no armazenamento interno do aplicativo são removidos ao desinstalar ou limpar os dados do app, por isso mantenha sempre um backup .json guardado fora do app.</p></details>
+        <details class="faq-item"><summary>45. O que acontece se eu perder ou trocar meu celular?</summary><p>Os dados salvos em backup .json (por exemplo, no Google Drive) podem ser restaurados em outro aparelho, enquanto a ativação da licença segue o limite de aparelhos da chave.</p></details>
+        <details class="faq-item"><summary>46. É possível transferir as informações para outro dispositivo?</summary><p>Sim, transferindo o arquivo .json de backup para o outro dispositivo e utilizando a função Restaurar.</p></details>
+      </div>
+
+      <div class="faq-group-card">
+        <h3>🔒 Segurança, Privacidade, Garantia e Suporte (47 a 58)</h3>
+        <details class="faq-item"><summary>47. Os dados dos participantes ficam protegidos?</summary><p>Os dados permanecem localmente no dispositivo do usuário, e ações sensíveis podem exigir senha. Recomenda-se manter o celular protegido por senha/biometria e ter cuidado ao compartilhar arquivos de backup.</p></details>
+        <details class="faq-item"><summary>48. Quem pode visualizar as informações cadastradas?</summary><p>Apenas quem tiver acesso ao aparelho, aos arquivos de backup .json ou aos relatórios e PDFs gerados e compartilhados.</p></details>
+        <details class="faq-item"><summary>49. Existe alguma forma de recuperar informações excluídas?</summary><p>Se um item for apagado sem backup anterior, não há recuperação automática de itens excluídos; apenas é possível restaurar um backup .json salvo previamente.</p></details>
+        <details class="faq-item"><summary>50. O backup precisa ser realizado individualmente por cada usuário?</summary><p>Sim, cada dispositivo ou usuário exporta o seu próprio arquivo de backup .json referente aos dados que administra.</p></details>
+        <details class="faq-item"><summary>51. Qual é o período de garantia oferecido?</summary><p>O prazo e as condições de garantia devem ser confirmados diretamente com a equipe da GL Tecnologia APP no momento da contratação.</p></details>
+        <details class="faq-item"><summary>52. A garantia de três meses cobre quais situações?</summary><p>Quando aplicada a garantia de três meses, os detalhes exatos de cobertura (como problemas técnicos ou de ativação) devem ser verificados diretamente com o suporte.</p></details>
+        <details class="faq-item"><summary>53. O acesso aos aplicativos é permanente ou possui prazo de validade?</summary><p>A ativação funciona por licença sem cobrança mensal recorrente dentro do aplicativo; eventuais condições específicas podem ser confirmadas com a equipe.</p></details>
+        <details class="faq-item"><summary>54. O pagamento é realizado uma única vez ou existe mensalidade?</summary><p>No fluxo do site, o pagamento é feito por pedido e quantidade de licenças (valor unitário de referência de R$ 30,00), sem mensalidade automática cobrada pelo sistema.</p></details>
+        <details class="faq-item"><summary>55. As atualizações são gratuitas?</summary><p>Consulte diretamente a equipe de suporte para confirmar as condições de atualização da sua versão.</p></details>
+        <details class="faq-item"><summary>56. Como entrar em contato com a equipe de suporte?</summary><p>Fale diretamente pelo WhatsApp com Luiz Eduardo (92 99393-9567) ou Maria Gabriela (92 99223-0892), ou pelos canais oficiais no Instagram (@gltecnologiaapp), Facebook e YouTube (@GLTecnologiaAPP).</p></details>
+        <details class="faq-item"><summary>57. Como solicitar ajuda para recuperar o acesso?</summary><p>Entre em contato pelo WhatsApp com Luiz Eduardo (92 99393-9567) ou Maria Gabriela (92 99223-0892) informando o nome do clube/comprador, o aplicativo e o código do pedido ou comprovante.</p></details>
+        <details class="faq-item"><summary>58. Existe algum canal para enviar sugestões de melhorias?</summary><p>Sim, envie as suas sugestões diretamente pelo WhatsApp de Luiz Eduardo (92 99393-9567) ou Maria Gabriela (92 99223-0892), ou pelas redes sociais oficiais da GL Tecnologia APP.</p></details>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= SOBRE OS CRIADORES ================= -->
   <section id="sobre-nos" class="section" style="padding-top: 10px;">
     <div class="section-header">
-      <div class="eyebrow">Liderança & Propósito</div>
+      <div class="eyebrow">Liderança &amp; Propósito</div>
       <h2>Sobre os Criadores</h2>
       <p>Conheça quem está por trás da GL TECNOLOGIA APP unindo vivência real nos Clubes de Desbravadores com tecnologia prática para líderes, unidades e diretorias.</p>
     </div>
@@ -1241,7 +1458,7 @@
           <div class="creator-top">
             <img src="luiz.png" alt="Luiz Eduardo Cruz da Silva — Líder de Desbravadores" class="creator-photo" />
             <div>
-              <span class="creator-role-badge">👑 Idealizador & Líder de Desbravadores</span>
+              <span class="creator-role-badge">👑 Idealizador &amp; Líder de Desbravadores</span>
               <h3>Luiz Eduardo Cruz da Silva</h3>
               <div class="creator-sub">Distrital no Distrito de Redenção 2 • Manaus - AM</div>
             </div>
@@ -1273,9 +1490,9 @@
           <div class="creator-top">
             <img src="gabriela.png" alt="Maria Gabriela — Equipe GL Tecnologia APP" class="creator-photo" />
             <div>
-              <span class="creator-role-badge">🏕️ Apoio, Atendimento & Ministério</span>
+              <span class="creator-role-badge">🏕️ Apoio, Atendimento &amp; Ministério</span>
               <h3>Maria Gabriela</h3>
-              <div class="creator-sub">Conselheira, Ex-Secretária de Clube & Suporte</div>
+              <div class="creator-sub">Conselheira, Ex-Secretária de Clube &amp; Suporte</div>
             </div>
           </div>
 
@@ -1321,10 +1538,11 @@
           <li>• Classes de Amigo à Guia (v2.2)</li>
           <li>• Ranking Unidades — Clube Desbravador (v2.0)</li>
           <li>• App Diretor Master — Quadro 5 Estrelas (v2.0)</li>
+          <li style="color: #FBBF24; font-weight: 700;">• Combo 30 Classes + 1 Ranking + 1 Diretor Master Grátis</li>
         </ul>
       </div>
       <div>
-        <h4>Atendimento & Contato</h4>
+        <h4>Atendimento &amp; Contato</h4>
         <div class="contact-card-footer">
           <div class="contact-person">
             <p style="font-size: 0.92rem; color: #fff; font-weight: 800;">👤 Luiz Eduardo</p>
@@ -1369,6 +1587,24 @@
     let appSelecionadoNome = 'Classes de Amigo à Guia (v2.2)';
     let appSelecionadoPrefixo = 'CLASSE';
 
+    function verificarElegibilidadeCombo() {
+      const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const isCombo = appSelecionadoPrefixo === 'CLASSE' && qtd >= 30;
+      const aviso = document.getElementById('promoAtivaAviso');
+      if (aviso) {
+        aviso.style.display = isCombo ? 'block' : 'none';
+      }
+      return isCombo;
+    }
+
+    function aplicarComboPromocional() {
+      const primeiroBotao = document.querySelector('#appChoiceTabs .app-choice-btn');
+      selecionarAppCompra('Classes de Amigo à Guia (v2.2)', 'CLASSE', primeiroBotao);
+      document.getElementById('pixQtdApps').value = 30;
+      atualizarResumoPix();
+      document.getElementById('pixClienteNome').focus();
+    }
+
     function selecionarAppCompra(nomeApp, prefixo, btn) {
       appSelecionadoNome = nomeApp;
       appSelecionadoPrefixo = prefixo;
@@ -1377,6 +1613,7 @@
         document.querySelectorAll('#appChoiceTabs .app-choice-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
+      verificarElegibilidadeCombo();
     }
 
     function sincronizarAbaAppCompra() {
@@ -1395,6 +1632,7 @@
           b.classList.add('active');
         }
       });
+      verificarElegibilidadeCombo();
     }
 
     function formatarCampoEMV(id, valor) {
@@ -1445,6 +1683,7 @@
       const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
       const total = (qtd * VALOR_UNITARIO).toFixed(2).replace('.', ',');
       document.getElementById('pixTotalFormatado').value = `R$ ${total}`;
+      verificarElegibilidadeCombo();
     }
 
     function gerarCodigoAleatorio(prefixo) {
@@ -1466,6 +1705,7 @@
       }
 
       const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const isCombo = verificarElegibilidadeCombo();
       const valorTotal = Number((qtd * VALOR_UNITARIO).toFixed(2));
       const pedidoId = gerarCodigoAleatorio('PED');
       const senhaSecreta = gerarCodigoAleatorio(`${appSelecionadoPrefixo}${qtd}`);
@@ -1481,6 +1721,7 @@
         senha: senhaSecreta,
         limite_apps: qtd,
         usados: 0,
+        combo_brinde: isCombo ? '1x Ranking Unidades (v2.0) + 1x App Diretor Master (v2.0)' : '',
         pago: false,
         status: 'aguardando_pagamento',
         valor_unitario: VALOR_UNITARIO,
@@ -1507,9 +1748,16 @@
       document.getElementById('pixCopiaCola').value = pixPayload;
       document.getElementById('resumoAppTexto').textContent = appSelecionadoNome;
       document.getElementById('resumoQtdTexto').textContent = qtd;
+      document.getElementById('resumoBrindeTexto').innerHTML = isCombo
+        ? ' + <strong>BRINDE PROMOCIONAL: 1 App Ranking Unidades + 1 App Diretor Master grátis</strong>'
+        : '';
+
+      const textoComboWpp = isCombo
+        ? ' + Brinde Combo (1 App Ranking Unidades + 1 App Diretor Master)'
+        : '';
 
       const msgWpp = encodeURIComponent(
-        `Olá! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appSelecionadoNome}*) para *${cliente}*. Segue o comprovante para liberar a senha:`
+        `Olá! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appSelecionadoNome}*${textoComboWpp}) para *${cliente}*. Segue o comprovante para liberar a(s) senha(s):`
       );
       document.getElementById('btnEnviarComprovanteWpp').href = `https://wa.me/5592993939567?text=${msgWpp}`;
     }
@@ -1539,7 +1787,8 @@
           document.getElementById('statusPedidoBadge').style.color = 'var(--green)';
           document.getElementById('statusPedidoBadge').textContent = '✅ Pago e Liberado';
           document.getElementById('boxSenhaLiberada').style.display = 'block';
-          document.getElementById('senhaLiberadaFinal').textContent = `${pedido.senha} (${pedido.aplicativo || appSelecionadoNome})`;
+          const infoCombo = pedido.combo_brinde ? ` | Brinde: ${pedido.combo_brinde}` : '';
+          document.getElementById('senhaLiberadaFinal').textContent = `${pedido.senha} (${pedido.aplicativo || appSelecionadoNome})${infoCombo}`;
           document.getElementById('validarSenhaInput').value = pedido.senha;
         } else {
           alert('Pagamento ainda pendente de confirmação. Envie o comprovante no WhatsApp para liberar.');
@@ -1572,19 +1821,23 @@
         let html = '';
         Object.keys(pedidos).reverse().forEach(key => {
           const p = pedidos[key];
+          const pedidoId = p.pedido_id || key;
+          const senha = p.senha || '';
           const pago = p.pago === true;
+          const brindeLinha = p.combo_brinde ? `<br/><span style="color:#B45309;font-weight:800;">🎁 Brinde Combo: ${p.combo_brinde}</span>` : '';
           html += `
             <div style="background:#fff;border:1px solid #FCD34D;border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.82rem;">
               <div>
-                <strong>${p.cliente}</strong> • Pedido: <code>${p.pedido_id}</code><br/>
-                App: <strong>${p.aplicativo || 'Não informado'}</strong> • Qtd: <strong>${p.limite_apps} app(s)</strong> • Valor: <strong>R$ ${Number(p.valor_pix).toFixed(2).replace('.', ',')}</strong><br/>
-                Senha: <strong>${p.senha}</strong> • Status: <strong style="color:${pago ? '#15803D' : '#B45309'}">${pago ? 'LIBERADA (' + (p.usados || 0) + '/' + p.limite_apps + ')' : 'AGUARDANDO PIX'}</strong>
+                <strong>${p.cliente || 'Cliente'}</strong> • Pedido: <code>${pedidoId}</code><br/>
+                App: <strong>${p.aplicativo || 'Não informado'}</strong> • Qtd: <strong>${p.limite_apps || 1} app(s)</strong> • Valor: <strong>R$ ${Number(p.valor_pix || 0).toFixed(2).replace('.', ',')}</strong>${brindeLinha}<br/>
+                Senha: <strong>${senha}</strong> • Status: <strong style="color:${pago ? '#15803D' : '#B45309'}">${pago ? 'LIBERADA (' + (p.usados || 0) + '/' + (p.limite_apps || 1) + ')' : 'AGUARDANDO PIX'}</strong>
               </div>
-              <div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                 ${pago
                   ? `<span style="background:#DCFCE7;color:#15803D;padding:6px 10px;border-radius:8px;font-weight:800;">✓ Aprovado</span>`
-                  : `<button class="btn-sm" style="background:#15803D;" onclick="aprovarPedidoAdmin('${p.pedido_id}')">✅ Confirmar Pix e Liberar Senha</button>`
+                  : `<button type="button" class="btn-sm" style="background:#15803D;" onclick="aprovarPedidoAdmin('${pedidoId}')">✅ Confirmar Pix e Liberar Senha</button>`
                 }
+                <button type="button" class="btn-sm" style="background:#DC2626;" onclick="excluirPedidoELicenca('${pedidoId}', '${senha}')">🗑️ Excluir</button>
               </div>
             </div>
           `;
@@ -1593,6 +1846,28 @@
         container.innerHTML = html;
       } catch (err) {
         container.innerHTML = `<div style="color:red;font-size:0.82rem;">Erro ao carregar pedidos: ${err.message}</div>`;
+      }
+    }
+
+    async function excluirPedidoELicenca(pedidoId, senha) {
+      const confirmar = confirm(`Deseja realmente excluir o pedido ${pedidoId}${senha ? ' e a senha ' + senha : ''} do Firebase?`);
+      if (!confirmar) return;
+
+      try {
+        if (pedidoId) {
+          await fetch(`${FIREBASE_URL}/pedidos/${encodeURIComponent(pedidoId)}.json`, {
+            method: 'DELETE'
+          });
+        }
+        if (senha) {
+          await fetch(`${FIREBASE_URL}/licencas/${encodeURIComponent(String(senha).toUpperCase())}.json`, {
+            method: 'DELETE'
+          });
+        }
+        alert('Registro excluído com sucesso.');
+        abrirPainelAdmin();
+      } catch (err) {
+        alert('Erro ao excluir registro: ' + err.message);
       }
     }
 
@@ -1615,6 +1890,7 @@
             senha: pedido.senha,
             cliente: pedido.cliente,
             aplicativo: pedido.aplicativo || appSelecionadoNome,
+            app_codigo: pedido.app_codigo || '',
             limite_apps: pedido.limite_apps,
             usados: 0,
             bloqueada: false,
@@ -1623,7 +1899,47 @@
           })
         });
 
-        alert(`Pagamento confirmado! A senha ${pedido.senha} (${pedido.aplicativo || appSelecionadoNome}) foi liberada para até ${pedido.limite_apps} aplicativo(s).`);
+        let msgExtraCombo = '';
+        if (pedido.combo_brinde) {
+          const senhaRankingBrinde = gerarCodigoAleatorio('RANKING1');
+          const senhaMasterBrinde = gerarCodigoAleatorio('MASTER1');
+
+          await fetch(`${FIREBASE_URL}/licencas/${encodeURIComponent(senhaRankingBrinde)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              senha: senhaRankingBrinde,
+              cliente: pedido.cliente,
+              aplicativo: 'Ranking Unidades (v2.0) [Brinde Combo]',
+              app_codigo: 'RANKING',
+              limite_apps: 1,
+              usados: 0,
+              bloqueada: false,
+              aparelhos: {},
+              liberado_em: new Date().toISOString()
+            })
+          });
+
+          await fetch(`${FIREBASE_URL}/licencas/${encodeURIComponent(senhaMasterBrinde)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              senha: senhaMasterBrinde,
+              cliente: pedido.cliente,
+              aplicativo: 'App Diretor Master (v2.0) [Brinde Combo]',
+              app_codigo: 'MASTER',
+              limite_apps: 1,
+              usados: 0,
+              bloqueada: false,
+              aparelhos: {},
+              liberado_em: new Date().toISOString()
+            })
+          });
+
+          msgExtraCombo = `\n\n🎁 Brindes do Combo gerados e liberados:\n• Ranking Unidades (1 app): ${senhaRankingBrinde}\n• App Diretor Master (1 app): ${senhaMasterBrinde}`;
+        }
+
+        alert(`Pagamento confirmado! A senha ${pedido.senha} (${pedido.aplicativo || appSelecionadoNome}) foi liberada para até ${pedido.limite_apps} aplicativo(s).${msgExtraCombo}`);
         abrirPainelAdmin();
       } catch (err) {
         alert('Erro ao aprovar pedido: ' + err.message);
@@ -1721,9 +2037,9 @@
     }
 
     const clsScreens = {
-      inicial: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>Trilha Dividida: Físico & Espiritual</small><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><div style="font-size:0.65rem;opacity:0.85;">DESBRAVADOR(A)</div><strong>Nome do Aluno (Exemplo)</strong><div style="font-size:0.68rem;">Idade: 10 anos | Sangue: -</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>0 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:2%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="color:#FBBF24;font-weight:800;font-size:0.78rem;">🎓 SELECIONE A CLASSE</div><select class="cls-select"><option>Classe de Amigo & Avançada (10 anos)</option><option>Classe de Companheiro (11 anos)</option><option>Classe de Pesquisador (12 anos)</option><option>Classe de Pioneiro (13 anos)</option><option>Classe de Excursionista (14 anos)</option><option>Classe de Guia (15 anos)</option></select></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Trilha Física e Prática</div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;">📖 Trilha Espiritual</div></div><div class="cls-card"><div style="text-align:center;font-size:0.72rem;color:#94A3B8;margin-bottom:8px;">Ferramentas:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🪪 Ficha & Identidade</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Relatório Geral</div></div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;margin-top:8px;">🔑 Líder</div></div><div class="cls-card"><div style="font-size:0.7rem;color:#CBD5E1;margin-bottom:8px;">🛡️ Backup local para não perder dados ao limpar o navegador:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#1D4ED8;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#334155;">📂 Restaurar</div></div></div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.72rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#D97706;color:#fff;">🎂<span class="node-num">#1</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.84rem;">1. Idade Mínima</strong><small style="color:#FBBF24;">Disponível</small></div></div>`,
+      inicial: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>Trilha Dividida: Físico &amp; Espiritual</small><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><div style="font-size:0.65rem;opacity:0.85;">DESBRAVADOR(A)</div><strong>Nome do Aluno (Exemplo)</strong><div style="font-size:0.68rem;">Idade: 10 anos | Sangue: -</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>0 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:2%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="color:#FBBF24;font-weight:800;font-size:0.78rem;">🎓 SELECIONE A CLASSE</div><select class="cls-select"><option>Classe de Amigo &amp; Avançada (10 anos)</option><option>Classe de Companheiro (11 anos)</option><option>Classe de Pesquisador (12 anos)</option><option>Classe de Pioneiro (13 anos)</option><option>Classe de Excursionista (14 anos)</option><option>Classe de Guia (15 anos)</option></select></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Trilha Física e Prática</div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;">📖 Trilha Espiritual</div></div><div class="cls-card"><div style="text-align:center;font-size:0.72rem;color:#94A3B8;margin-bottom:8px;">Ferramentas:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🪪 Ficha &amp; Identidade</div><div class="ui-pill-btn" style="background:#0F766E;">📄 Relatório Geral</div></div><div class="ui-pill-btn" style="background:#1E293B;border:1px solid #334155;margin-top:8px;">🔑 Líder</div></div><div class="cls-card"><div style="font-size:0.7rem;color:#CBD5E1;margin-bottom:8px;">🛡️ Backup local para não perder dados ao limpar o navegador:</div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#1D4ED8;">💾 Salvar Backup</div><div class="ui-pill-btn" style="background:#334155;">📂 Restaurar</div></div></div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.72rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#D97706;color:#fff;">🎂<span class="node-num">#1</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.84rem;">1. Idade Mínima</strong><small style="color:#FBBF24;">Disponível</small></div></div>`,
       trilhas: `<div class="cls-topbar"><h4>CLASSES DE AMIGO À GUIA</h4><small>👑 Projeto Líder Luiz Eduardo - Versão 2.2</small><div class="cls-xp-box"><div><strong>João Silva</strong><div style="font-size:0.68rem;">Idade: 12 anos | Sangue: O+</div></div><div style="text-align:right;"><div style="font-size:0.68rem;font-weight:800;">PATENTE: ASPIRANTE</div><strong>220 / 300 XP</strong><div class="xp-bar"><div class="xp-fill" style="width:73%;"></div></div></div></div></div><div class="cls-body"><div class="cls-card" style="text-align:center;"><div style="background:#1E293B;border:1px solid #F59E0B;color:#FBBF24;padding:6px 12px;border-radius:99px;font-weight:800;font-size:0.75rem;display:inline-block;">📖 TRILHA ESPIRITUAL E DE LEITURA</div><div class="trail-node"><div style="background:#FACC15;color:#0F172A;font-weight:900;font-size:0.7rem;padding:3px 10px;border-radius:99px;margin-bottom:8px;">🥾 Você está aqui</div><div class="node-badge" style="background:#2563EB;color:#fff;">🏅<span class="node-num">#3</span></div><small style="color:#FBBF24;font-weight:700;">I. Gerais</small><strong style="font-size:0.82rem;">3. Voto e Lei</strong><small style="color:#FBBF24;">Disponível</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">📚<span class="node-num">#4</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">4. Livro de Leitura</strong><small style="color:#94A3B8;">Bloqueado</small></div><div class="trail-node" style="opacity:0.75;"><div class="node-badge" style="background:#1E293B;border:1px solid #475569;">🏺<span class="node-num">#5</span></div><small style="color:#FBBF24;">I. Gerais</small><strong style="font-size:0.8rem;">5. Livro Vaso de Barro</strong><small style="color:#94A3B8;">Bloqueado</small></div></div></div>`,
-      ficha: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;"><div><h4 style="color:#FBBF24;font-size:0.9rem;">🪪 FICHA CADASTRAL DO DESBRAVADOR</h4><small style="color:#94A3B8;">Preencha com os dados do desbravador.</small></div><div style="background:#1E293B;border:1px solid #F59E0B;border-radius:10px;padding:6px;text-align:center;font-size:0.65rem;"><div>🧑‍✈️ Foto 3×4</div><span style="background:#D97706;color:#fff;padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px;">📷 Bater Foto</span></div></div><div style="display:grid;gap:7px;font-size:0.74rem;"><div><span style="color:#94A3B8;">Nome Completo * (ex.: João Silva)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">João Silva</div></div><div><span style="color:#94A3B8;">Data de Nascimento (DD/MM/AAAA) *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">15/05/2014</div></div><div><span style="color:#94A3B8;">Idade Calculada</span><div style="background:#0B1221;padding:7px;border-radius:8px;color:#FBBF24;font-weight:800;">12 anos</div></div><div><span style="color:#94A3B8;">Número de Celular (ex.: 92999990000)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">92999990000</div></div><div><span style="color:#94A3B8;">CPF (exemplo: 000.000.000-00)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">000.000.000-00</div></div><div><span style="color:#94A3B8;">Nome do Pai / Mãe (exemplo)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Carlos Almeida • Maria Almeida</div></div><div><span style="color:#94A3B8;">Tipo Sanguíneo & Alergias (exemplo)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">O+ • Alergias: Nenhuma</div></div></div></div></div>`,
+      ficha: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;"><div><h4 style="color:#FBBF24;font-size:0.9rem;">🪪 FICHA CADASTRAL DO DESBRAVADOR</h4><small style="color:#94A3B8;">Preencha com os dados do desbravador.</small></div><div style="background:#1E293B;border:1px solid #F59E0B;border-radius:10px;padding:6px;text-align:center;font-size:0.65rem;"><div>🧑‍✈️ Foto 3×4</div><span style="background:#D97706;color:#fff;padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px;">📷 Bater Foto</span></div></div><div style="display:grid;gap:7px;font-size:0.74rem;"><div><span style="color:#94A3B8;">Nome Completo * (ex.: João Silva)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">João Silva</div></div><div><span style="color:#94A3B8;">Data de Nascimento (DD/MM/AAAA) *</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">15/05/2014</div></div><div><span style="color:#94A3B8;">Idade Calculada</span><div style="background:#0B1221;padding:7px;border-radius:8px;color:#FBBF24;font-weight:800;">12 anos</div></div><div><span style="color:#94A3B8;">Número de Celular (ex.: 92999990000)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">92999990000</div></div><div><span style="color:#94A3B8;">CPF (exemplo: 000.000.000-00)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">000.000.000-00</div></div><div><span style="color:#94A3B8;">Nome do Pai / Mãe (exemplo)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">Carlos Almeida • Maria Almeida</div></div><div><span style="color:#94A3B8;">Tipo Sanguíneo &amp; Alergias (exemplo)</span><div style="background:#0B1221;padding:7px;border-radius:8px;border:1px solid #334155;">O+ • Alergias: Nenhuma</div></div></div></div></div>`,
       fase: `<div class="cls-body"><div class="cls-card" style="border-color:#F59E0B;"><div style="display:flex;justify-content:space-between;align-items:center;"><small style="color:#FBBF24;font-weight:800;">I. GERAIS</small><span style="background:#78350F;color:#FBBF24;padding:2px 8px;border-radius:99px;font-size:0.7rem;font-weight:800;">+30 XP</span></div><h4 style="font-size:0.95rem;margin:4px 0 8px;">1. IDADE MÍNIMA</h4><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;margin-bottom:8px;">Ter, no mínimo, 10 anos de idade.</div><div style="font-size:0.72rem;color:#FBBF24;margin-bottom:4px;">✏️ Suas Anotações / Resposta / Resumo:</div><div style="background:#0B1221;padding:8px;border-radius:8px;font-size:0.75rem;border:1px solid #334155;margin-bottom:10px;">Exemplo: digite aqui a resposta do requisito.</div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;margin-bottom:10px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><strong>☁️ Anexar Comprovantes (Fotos/PDF)</strong><span style="color:#38BDF8;">1 anexo</span></div><div style="color:#10B981;font-weight:700;">✓ Exemplo de comprovante anexado!</div><div style="background:#1E293B;padding:6px;border-radius:6px;margin-top:5px;font-size:0.68rem;">🪪 Comprovante_Exemplo.jpg</div></div><div style="background:#0F172A;border:1px solid #334155;border-radius:10px;padding:9px;font-size:0.72rem;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="color:#FBBF24;">✍️ Assinatura Digital do Líder</strong><span style="color:#10B981;font-weight:800;">Assinado</span></div><p style="font-size:0.66rem;color:#94A3B8;margin-bottom:6px;">Exige senha do líder para converter assinatura em PNG limpo.</p><div style="background:#fff;color:#0F172A;padding:6px;border-radius:6px;text-align:center;font-size:0.65rem;"><em>✍️ Assinatura Validada</em><br/><strong>Líder Responsável (Exemplo)</strong><br/><span>Registro do Líder • Clube Desbravador</span></div></div></div></div>`,
       relatorio: `<div class="cls-body"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#34D399;font-size:0.82rem;">📑 RELATÓRIOS DA CLASSE</strong><span style="background:#0F766E;padding:4px 10px;border-radius:8px;font-size:0.72rem;font-weight:800;">🖨️ Imprimir</span></div><div class="cls-grid-2"><div class="ui-pill-btn" style="background:#D97706;">🥾 Físico</div><div class="ui-pill-btn" style="background:#1E293B;">📖 Espiritual</div></div><div class="report-paper"><div style="text-align:center;"><span style="border:1px solid #D97706;color:#B45309;padding:2px 8px;border-radius:99px;font-weight:800;font-size:0.66rem;">CLASSE DE AMIGO</span><h5>CLUBE DESBRAVADOR - RELATÓRIO FÍSICO E PRÁTICO</h5><small style="color:#64748B;">Portfólio Oficial • Projeto Líder Luiz Eduardo - Versão 2.2</small></div><div class="report-grid"><div><strong>Nome:</strong> João Silva</div><div><strong>Idade:</strong> 12 anos</div><div><strong>Celular:</strong> 92999990000</div><div><strong>CPF:</strong> 000.000.000-00</div><div><strong>Pai:</strong> Carlos Almeida</div><div><strong>Mãe:</strong> Maria Almeida</div><div><strong>Sangue:</strong> O+</div><div><strong>Alergias:</strong> Nenhuma</div></div><strong style="color:#B45309;">Progresso Físico e Prático:</strong><div class="req-box" style="margin-top:5px;"><strong style="color:#15803D;">[CONCLUÍDO] Fase #1: 1. Idade Mínima</strong> — Ter, no mínimo, 10 anos de idade.<br/><em>Resumo: Exemplo de preenchimento do requisito.</em><br/><span style="color:#0F766E;font-weight:700;">✓ Assinado pelo Líder: Líder Responsável</span></div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #30: 6. Flores e Insetos</strong> — Identificar 10 flores silvestres e 10 insetos.</div><div class="req-box"><strong style="color:#64748B;">[PENDENTE] Fase #31: 7. Fogueira Natural</strong> — Começar fogueira com materiais naturais.</div><div class="sig-grid"><div class="sig-slot"><strong>Diretor(a)</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Regional</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Distrital</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div><div class="sig-slot"><strong>Instrutor de classes</strong><br/><span style="color:#D97706;">Escolher arquivo</span></div></div></div></div>`
     };
