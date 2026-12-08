@@ -1188,6 +1188,9 @@
           <a id="btnEnviarComprovanteWpp" href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="btn-sm" style="background: #16A34A;">
             📲 Enviar Comprovante no WhatsApp (Luiz Eduardo)
           </a>
+          <a id="btnEnviarComprovanteGabriela" href="https://wa.me/5592992230892" target="_blank" rel="noopener" class="btn-sm" style="background: #0F766E;">
+            📲 Enviar Mesma Mensagem para Gabriela
+          </a>
           <button type="button" class="btn-sm" style="background: var(--navy);" onclick="verificarLiberacaoCliente()">
             🔄 Já paguei — Verificar Liberação da Senha
           </button>
@@ -1756,6 +1759,20 @@
       return `${prefixo}-${bloco}`;
     }
 
+    function atualizarLinksComprovanteWhatsApp({ pedidoId, qtd, appNome, cliente, valorTotal, isCombo }) {
+      const textoComboWpp = isCombo
+        ? ' + Brinde Combo (1 App Ranking Unidades + 1 App Diretor Master)'
+        : '';
+      const textoMensagem =
+        `Olá! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appNome}*${textoComboWpp}) para *${cliente}*. Segue o comprovante para liberar a(s) senha(s):`;
+      const msgCodificada = encodeURIComponent(textoMensagem);
+
+      document.getElementById('btnEnviarComprovanteWpp').href =
+        `https://wa.me/5592993939567?text=${msgCodificada}`;
+      document.getElementById('btnEnviarComprovanteGabriela').href =
+        `https://wa.me/5592992230892?text=${msgCodificada}`;
+    }
+
     async function gerarPedidoPix() {
       sincronizarAbaAppCompra();
       const cliente = document.getElementById('pixClienteNome').value.trim();
@@ -1814,14 +1831,14 @@
         ? ' + <strong>BRINDE PROMOCIONAL: 1 App Ranking Unidades + 1 App Diretor Master grátis</strong>'
         : '';
 
-      const textoComboWpp = isCombo
-        ? ' + Brinde Combo (1 App Ranking Unidades + 1 App Diretor Master)'
-        : '';
-
-      const msgWpp = encodeURIComponent(
-        `Olá! Fiz o Pix de R$ ${valorTotal.toFixed(2).replace('.', ',')} referente ao pedido *${pedidoId}* (${qtd} licença(s) de *${appSelecionadoNome}*${textoComboWpp}) para *${cliente}*. Segue o comprovante para liberar a(s) senha(s):`
-      );
-      document.getElementById('btnEnviarComprovanteWpp').href = `https://wa.me/5592993939567?text=${msgWpp}`;
+      atualizarLinksComprovanteWhatsApp({
+        pedidoId,
+        qtd,
+        appNome: appSelecionadoNome,
+        cliente,
+        valorTotal,
+        isCombo
+      });
     }
 
     function copiarCodigoPix() {
