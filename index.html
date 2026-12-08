@@ -1583,6 +1583,14 @@
       cidade: 'MANAUS'
     };
 
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker não registrado:', err);
+        });
+      });
+    }
+
     let pedidoAtualCodigo = '';
     let appSelecionadoNome = 'Classes de Amigo à Guia (v2.2)';
     let appSelecionadoPrefixo = 'CLASSE';
@@ -1635,9 +1643,20 @@
       verificarElegibilidadeCombo();
     }
 
+    function limparTextoEMV(texto, maxLen) {
+      return String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9 .\-]/g, '')
+        .trim()
+        .slice(0, maxLen);
+    }
+
     function formatarCampoEMV(id, valor) {
-      const len = String(valor.length).padStart(2, '0');
-      return `${id}${len}${valor}`;
+      const str = String(valor ?? '');
+      const len = String(str.length).padStart(2, '0');
+      return `${id}${len}${str}`;
     }
 
     function calcularCRC16(payload) {
@@ -1652,16 +1671,23 @@
     }
 
     function montarPayloadPix(valorNumerico, txid) {
+      const chaveLimpa = String(DADOS_PAGBANK.chavePix || '').replace(/\D/g, '').trim();
+      const nomeLimpo = limparTextoEMV(DADOS_PAGBANK.favorecido, 25) || 'LUIZ EDUARDO';
+      const cidadeLimpa = limparTextoEMV(DADOS_PAGBANK.cidade, 15) || 'MANAUS';
+      const txidLimpo = limparTextoEMV(txid, 25).replace(/[^A-Z0-9]/g, '') || 'GLTECHAPP';
+
       const gui = formatarCampoEMV('00', 'br.gov.bcb.pix');
-      const chave = formatarCampoEMV('01', DADOS_PAGBANK.chavePix);
+      const chave = formatarCampoEMV('01', chaveLimpa);
       const merchantAccount = formatarCampoEMV('26', gui + chave);
       const merchantCategory = formatarCampoEMV('52', '0000');
       const currency = formatarCampoEMV('53', '986');
-      const amount = formatarCampoEMV('54', valorNumerico.toFixed(2));
+      const amount = Number.isFinite(Number(valorNumerico)) && Number(valorNumerico) > 0
+        ? formatarCampoEMV('54', Number(valorNumerico).toFixed(2))
+        : '';
       const country = formatarCampoEMV('58', 'BR');
-      const name = formatarCampoEMV('59', DADOS_PAGBANK.favorecido.slice(0, 25));
-      const city = formatarCampoEMV('60', DADOS_PAGBANK.cidade.slice(0, 15));
-      const txidField = formatarCampoEMV('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || 'GLTECHAPP');
+      const name = formatarCampoEMV('59', nomeLimpo);
+      const city = formatarCampoEMV('60', cidadeLimpa);
+      const txidField = formatarCampoEMV('05', txidLimpo);
       const additionalData = formatarCampoEMV('62', txidField);
 
       const semCrc =
@@ -1769,7 +1795,9 @@
         return;
       }
       campo.select();
-      navigator.clipboard.writeText(campo.value);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(campo.value).catch(() => {});
+      }
       alert('Código Pix Copia e Cola copiado! Abra o app do seu banco para pagar.');
     }
 
@@ -1984,10 +2012,10 @@
       }
 
       const deviceKey = deviceIdRaw.replace(/[.#$/[\]]/g, '_');
-      const endpoint = `${FIREBASE_URL}/licencas/${encodeURIComponent(senha)}.json`;
+      const baseLicencaUrl = `${FIREBASE_URL}/licencas/${encodeURIComponent(senha)}`;
 
       try {
-        const resp = await fetch(endpoint);
+        const resp = await fetch(`${baseLicencaUrl}.json`);
         const dados = await resp.json();
 
         if (!dados) {
@@ -1996,7 +2024,7 @@
           return;
         }
 
-        const limite = Number(dados.limite_apps || 0);
+        const limite = Math.max(1, Number(dados.limite_apps || 1));
         const aparelhos = dados.aparelhos || {};
 
         if (aparelhos[deviceKey]) {
@@ -2013,19 +2041,18 @@
         }
 
         const novoTotal = usadosAtual + 1;
-        aparelhos[deviceKey] = {
-          device_id: deviceIdRaw,
-          ativado_em: new Date().toISOString()
-        };
-
-        await fetch(endpoint, {
-          method: 'PATCH',
+        await fetch(`${baseLicencaUrl}/aparelhos/${deviceKey}.json`, {
+          method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            usados: novoTotal,
-            bloqueada: novoTotal >= limite,
-            aparelhos
+            device_id: deviceIdRaw,
+            ativado_em: new Date().toISOString()
           })
+        });
+        await fetch(`${baseLicencaUrl}/usados.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(novoTotal)
         });
 
         out.style.color = 'var(--green)';
