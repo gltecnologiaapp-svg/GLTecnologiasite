@@ -1106,7 +1106,7 @@
 
       <div class="bank-box">
         <strong>🏦 Conta Recebedora (PagBank):</strong><br/>
-        Favorecido: <strong>LUIZ EDUARDO CRUZ DA SILVA</strong> • Chave Pix (CPF): <strong>561.286.902-97</strong> • Valor por aplicativo: <strong>R$ 30,00</strong><br/>
+        Favorecido: <strong>LUIZ EDUARDO CRUZ DA SILVA</strong> • Chave Pix (Aleatória): <strong>f43522b2-a497-4994-887a-70957411496d</strong> • Valor por aplicativo: <strong>R$ 30,00</strong><br/>
         Banco: <strong>290 - PagSeguro Internet Instituição de Pagamento S.A.</strong> • Ag: <strong>0001</strong> • Conta: <strong>19386945-0</strong>
       </div>
 
@@ -1593,7 +1593,7 @@
     const SENHA_ADMIN = 'Glpjapp156#';
 
     const DADOS_PAGBANK = {
-      chavePix: '56128690297',
+      chavePix: 'f43522b2-a497-4994-887a-70957411496d',
       favorecido: 'LUIZ EDUARDO CRUZ DA SILVA',
       cidade: 'MANAUS'
     };
@@ -1668,6 +1668,13 @@
         .slice(0, maxLen);
     }
 
+    function limparChavePixEMV(chave) {
+      return String(chave || '')
+        .trim()
+        .replace(/\s+/g, '')
+        .toLowerCase();
+    }
+
     function formatarCampoEMV(id, valor) {
       const str = String(valor ?? '');
       const len = String(str.length).padStart(2, '0');
@@ -1686,7 +1693,7 @@
     }
 
     function montarPayloadPix(valorNumerico, txid) {
-      const chaveLimpa = String(DADOS_PAGBANK.chavePix || '').replace(/\D/g, '').trim();
+      const chaveLimpa = limparChavePixEMV(DADOS_PAGBANK.chavePix);
       const nomeLimpo = limparTextoEMV(DADOS_PAGBANK.favorecido, 25) || 'LUIZ EDUARDO';
       const cidadeLimpa = limparTextoEMV(DADOS_PAGBANK.cidade, 15) || 'MANAUS';
       const txidLimpo = limparTextoEMV(txid, 25).replace(/[^A-Z0-9]/g, '') || 'GLTECHAPP';
