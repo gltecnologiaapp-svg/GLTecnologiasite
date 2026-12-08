@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GL TECNOLOGIA APP — Projeto Líder Luiz Eduardo</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
   <style>
     :root {
       --navy: #0F2342;
@@ -676,6 +677,15 @@
       padding: 16px;
     }
 
+    .qr-pix-wrap {
+      margin-top: 12px;
+      text-align: center;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
     .admin-box {
       margin-top: 22px;
       padding: 16px;
@@ -1070,7 +1080,7 @@
     <div class="section-header">
       <div class="eyebrow">Licenciamento por Quantidade • PagBank Pix + Firebase</div>
       <h2>Adquirir Licenças via Pix</h2>
-      <p>Escolha qual aplicativo deseja comprar, informe o nome do clube/comprador e a quantidade (1, 30, 50 ou quantos precisar). O código Pix é gerado na hora e a senha é liberada assim que o pagamento for confirmado.</p>
+      <p>Escolha qual aplicativo deseja comprar, informe o nome do clube/comprador e a quantidade (1, 30, 50 ou quantos precisar). O QR Code e o código Pix são gerados na hora e a senha é liberada assim que o pagamento for confirmado.</p>
     </div>
 
     <div class="pix-panel">
@@ -1161,11 +1171,16 @@
         </div>
 
         <div class="form-group" style="margin-bottom: 8px;">
-          <label>1º Passo — Copie e pague o Pix no app do seu banco:</label>
+          <label>1º Passo — Copie e pague o Pix no app do seu banco ou escaneie o QR Code:</label>
           <textarea id="pixCopiaCola" rows="3" readonly style="font-size: 0.78rem; background: #fff; font-family: monospace;"></textarea>
         </div>
 
-        <p style="font-size: 0.82rem; color: #334155; margin-bottom: 10px;">
+        <div class="qr-pix-wrap">
+          <div style="font-size: 0.82rem; font-weight: 800; color: var(--navy); margin-bottom: 8px;">QR Code Pix do Pedido</div>
+          <div id="qrCodePixContainer" style="display: inline-block;"></div>
+        </div>
+
+        <p style="font-size: 0.82rem; color: #334155; margin: 12px 0 10px;">
           <strong>2º Passo:</strong> Após pagar o Pix, envie o comprovante no WhatsApp para liberarmos sua senha de <strong id="resumoAppTexto">Classes de Amigo à Guia (v2.2)</strong> (válida para <strong id="resumoQtdTexto">1</strong> aparelho(s))<span id="resumoBrindeTexto"></span>:
         </p>
 
@@ -1705,6 +1720,19 @@
       return semCrc + calcularCRC16(semCrc);
     }
 
+    function renderizarQrCodePix(payload) {
+      const box = document.getElementById('qrCodePixContainer');
+      if (!box) return;
+      if (typeof qrcode === 'undefined') {
+        box.innerHTML = '<span style="font-size:0.78rem;color:#64748B;">Biblioteca de QR Code indisponível sem internet. Utilize o Pix Copia e Cola acima.</span>';
+        return;
+      }
+      const qr = qrcode(0, 'M');
+      qr.addData(payload);
+      qr.make();
+      box.innerHTML = qr.createImgTag(5, 8);
+    }
+
     function atualizarResumoPix() {
       const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
       const total = (qtd * VALOR_UNITARIO).toFixed(2).replace('.', ',');
@@ -1772,6 +1800,7 @@
       document.getElementById('statusPedidoBadge').style.color = '#B45309';
       document.getElementById('statusPedidoBadge').textContent = '🔒 Aguardando Pagamento Pix';
       document.getElementById('pixCopiaCola').value = pixPayload;
+      renderizarQrCodePix(pixPayload);
       document.getElementById('resumoAppTexto').textContent = appSelecionadoNome;
       document.getElementById('resumoQtdTexto').textContent = qtd;
       document.getElementById('resumoBrindeTexto').innerHTML = isCombo
