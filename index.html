@@ -330,6 +330,34 @@
       font-weight: 800;
     }
 
+    /* ================= ANÚNCIO CARTÃO DE CRÉDITO ================= */
+    .card-payment-banner {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 2px solid #2563EB;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .card-payment-banner strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .card-payment-banner span {
+      display: block;
+      font-size: 0.84rem;
+      color: #1E3A8A;
+    }
+
     /* ================= SECTIONS COMMON ================= */
     .section {
       max-width: 1200px;
@@ -924,7 +952,7 @@
         <a href="#classes">Classes de Amigo à Guia</a>
         <a href="#ranking">Ranking Unidades</a>
         <a href="#diretor-master">Diretor Master</a>
-        <a href="#licenca-pix">Combo &amp; Pix</a>
+        <a href="#licenca-pix">Combo, Pix &amp; Cartão</a>
         <a href="#faq">FAQ</a>
         <a href="#sobre-nos">Sobre Nós</a>
         <a href="#contato" class="btn-nav">Contato</a>
@@ -1075,12 +1103,12 @@
     </div>
   </section>
 
-  <!-- ================= SEÇÃO PAGBANK PIX & CONTADOR FIREBASE ================= -->
+  <!-- ================= SEÇÃO PAGBANK PIX, CARTÃO & CONTADOR FIREBASE ================= -->
   <section id="licenca-pix" class="section" style="padding-top: 10px;">
     <div class="section-header">
-      <div class="eyebrow">Licenciamento por Quantidade • PagBank Pix + Firebase</div>
-      <h2>Adquirir Licenças via Pix</h2>
-      <p>Escolha qual aplicativo deseja comprar, informe o nome do clube/comprador e a quantidade (1, 30, 50 ou quantos precisar). O QR Code e o código Pix são gerados na hora e a senha é liberada assim que o pagamento for confirmado.</p>
+      <div class="eyebrow">Licenciamento por Quantidade • PagBank Pix + Cartão + Firebase</div>
+      <h2>Adquirir Licenças via Pix ou Cartão</h2>
+      <p>Escolha qual aplicativo deseja comprar, informe o nome do clube/comprador e a quantidade (1, 30, 50 ou quantos precisar). Pague na hora por Pix ou combine a compra parcelada no cartão pelo WhatsApp.</p>
     </div>
 
     <div class="pix-panel">
@@ -1102,6 +1130,19 @@
 
       <div id="promoAtivaAviso" class="promo-active-alert">
         🎁 PROMOÇÃO COMBO ATIVA: 30x Classes de Amigo à Guia (v2.2) + BRINDE INCLUSO (1x Ranking Unidades v2.0 + 1x App Diretor Master v2.0)!
+      </div>
+
+      <!-- ANÚNCIO DE PAGAMENTO NO CARTÃO PELO WHATSAPP -->
+      <div class="card-payment-banner">
+        <div>
+          <strong>💳 Também vendemos no cartão, combinar compra pelo WhatsApp.</strong>
+          <span>Clique no botão ao lado para falar comigo no WhatsApp e eu gero o link de pagamento no cartão para você pagar em quantas parcelas quiser.</span>
+        </div>
+        <div>
+          <a id="btnComprarCartaoWpp" href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="btn-sm" style="background: var(--blue); padding: 11px 16px; font-size: 0.84rem;" onclick="prepararLinkCartaoWhatsApp()">
+            💳 Combinar Compra no Cartão (WhatsApp)
+          </a>
+        </div>
       </div>
 
       <div class="bank-box">
@@ -1134,7 +1175,7 @@
       <div class="pix-grid-3">
         <div class="form-group">
           <label>Nome do Clube ou Comprador *</label>
-          <input type="text" id="pixClienteNome" placeholder="Ex.: Clube Desbravador" />
+          <input type="text" id="pixClienteNome" placeholder="Ex.: Clube Desbravador" oninput="atualizarResumoPix()" />
         </div>
 
         <div class="form-group">
@@ -1143,7 +1184,7 @@
         </div>
 
         <div class="form-group">
-          <label>Total a pagar em Pix (R$ 30,00 cada)</label>
+          <label>Total (R$ 30,00 cada)</label>
           <input type="text" id="pixTotalFormatado" readonly value="R$ 30,00" style="font-weight: 900; background: #F8FAFC; color: var(--green);" />
         </div>
       </div>
@@ -1155,6 +1196,9 @@
         <button type="button" class="btn-sm" style="background: var(--orange);" onclick="copiarCodigoPix()">
           📋 Copiar Código Pix
         </button>
+        <a id="btnComprarCartaoAcao" href="https://wa.me/5592993939567" target="_blank" rel="noopener" class="btn-sm" style="background: var(--blue);" onclick="prepararLinkCartaoWhatsApp()">
+          💳 Comprar no Cartão pelo WhatsApp
+        </a>
       </div>
 
       <!-- RESULTADO DO PIX PARA O CLIENTE (SEM EXPOR A SENHA ANTES DO PAGAMENTO) -->
@@ -1388,9 +1432,9 @@
         <details class="faq-item"><summary>3. Como funciona a condição especial para os clubes que adquirem 30 acessos?</summary><p>Na compra de 30 licenças do aplicativo de Classes de Amigo à Guia (R$ 900,00 no Pix), o clube garante automaticamente a condição promocional especial do Combo Clube Completo diretamente no site e com a equipe.</p></details>
         <details class="faq-item"><summary>4. Ao adquirir 30 acessos do aplicativo de Classes, quais aplicativos complementares são disponibilizados?</summary><p>Na compra de 30 licenças do aplicativo de Classes de Amigo à Guia, o clube ganha gratuitamente 1 licença do aplicativo Ranking Unidades (v2.0) e 1 licença do aplicativo Diretor Master (v2.0).</p></details>
         <details class="faq-item"><summary>5. Se o clube adquirir mais de 30 acessos, continuará recebendo a mesma quantidade de aplicativos complementares?</summary><p>A quantidade de licenças segue o número de acessos contratado, e condições especiais adicionais acima de 30 acessos podem ser tratadas diretamente com a equipe pelo WhatsApp.</p></details>
-        <details class="faq-item"><summary>6. É possível adquirir os aplicativos individualmente?</summary><p>Sim. Na seção de aquisição via Pix, você pode escolher separadamente Classes de Amigo à Guia (v2.2), Ranking Unidades (v2.0) ou App Diretor Master (v2.0).</p></details>
+        <details class="faq-item"><summary>6. É possível adquirir os aplicativos individualmente?</summary><p>Sim. Na seção de aquisição via Pix ou cartão, você pode escolher separadamente Classes de Amigo à Guia (v2.2), Ranking Unidades (v2.0) ou App Diretor Master (v2.0).</p></details>
         <details class="faq-item"><summary>7. O pagamento é realizado por pessoa ou pelo clube?</summary><p>Pode ser realizado tanto para uma licença individual quanto de forma centralizada pelo clube ou comprador, informando a quantidade total de aplicativos desejada.</p></details>
-        <details class="faq-item"><summary>8. É possível realizar o pagamento de todos os participantes de uma só vez?</summary><p>Sim. Basta informar a quantidade total de aplicativos no campo de quantidade e gerar o pagamento Pix consolidado.</p></details>
+        <details class="faq-item"><summary>8. É possível realizar o pagamento de todos os participantes de uma só vez?</summary><p>Sim. Basta informar a quantidade total de aplicativos no campo de quantidade e gerar o pagamento Pix consolidado ou combinar o link parcelado no cartão pelo WhatsApp.</p></details>
         <details class="faq-item"><summary>9. É possível adicionar novos participantes depois da primeira compra?</summary><p>Sim. Sempre que o clube precisar de mais acessos ou licenças, pode gerar um novo pedido com a quantidade adicional desejada.</p></details>
         <details class="faq-item"><summary>10. Existe um prazo para o clube atingir a quantidade necessária de participantes?</summary><p>Não há prazo obrigatório imposto pelo sistema para atingir uma quantidade mínima; você solicita a quantidade necessária para o momento do clube.</p></details>
         <details class="faq-item"><summary>11. Existe alguma taxa adicional para utilizar os aplicativos?</summary><p>Não há taxa extra embutida nos aplicativos para uso offline, geração de relatórios PDF ou exportação de backup .json.</p></details>
@@ -1640,6 +1684,7 @@
         btn.classList.add('active');
       }
       verificarElegibilidadeCombo();
+      prepararLinkCartaoWhatsApp();
     }
 
     function sincronizarAbaAppCompra() {
@@ -1659,6 +1704,28 @@
         }
       });
       verificarElegibilidadeCombo();
+      prepararLinkCartaoWhatsApp();
+    }
+
+    function prepararLinkCartaoWhatsApp() {
+      const cliente = (document.getElementById('pixClienteNome').value || '').trim();
+      const qtd = Math.max(1, parseInt(document.getElementById('pixQtdApps').value, 10) || 1);
+      const isCombo = verificarElegibilidadeCombo();
+      const total = (qtd * VALOR_UNITARIO).toFixed(2).replace('.', ',');
+      const textoCliente = cliente ? ` para *${cliente}*` : '';
+      const textoCombo = isCombo
+        ? ' + Brinde Combo (1 App Ranking Unidades + 1 App Diretor Master)'
+        : '';
+
+      const mensagemCartao = encodeURIComponent(
+        `Olá Luiz Eduardo! Gostaria de combinar a compra no *cartão de crédito* de ${qtd} licença(s) de *${appSelecionadoNome}*${textoCombo}${textoCliente} (valor total de referência: R$ ${total}). Pode gerar o link de pagamento para eu escolher as parcelas?`
+      );
+      const urlWhatsApp = `https://wa.me/5592993939567?text=${mensagemCartao}`;
+
+      const btnBanner = document.getElementById('btnComprarCartaoWpp');
+      const btnAcao = document.getElementById('btnComprarCartaoAcao');
+      if (btnBanner) btnBanner.href = urlWhatsApp;
+      if (btnAcao) btnAcao.href = urlWhatsApp;
     }
 
     function limparTextoEMV(texto, maxLen) {
@@ -1748,6 +1815,7 @@
       const total = (qtd * VALOR_UNITARIO).toFixed(2).replace('.', ',');
       document.getElementById('pixTotalFormatado').value = `R$ ${total}`;
       verificarElegibilidadeCombo();
+      prepararLinkCartaoWhatsApp();
     }
 
     function gerarCodigoAleatorio(prefixo) {
