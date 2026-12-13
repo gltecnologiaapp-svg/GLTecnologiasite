@@ -112,7 +112,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -120,8 +120,8 @@
       text-decoration: none;
       color: var(--navy);
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 6px 9px;
+      font-size: 0.84rem;
+      padding: 6px 8px;
       border-radius: 8px;
       transition: all 0.2s;
     }
@@ -275,6 +275,156 @@
       font-size: 0.86rem;
       margin: 10px auto 0;
       font-weight: 700;
+    }
+
+    /* ================= DOWNLOAD BOXES, ABA GITHUB & INSTALL GUIDE ================= */
+    .app-download-box {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .app-download-box-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .download-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-download-android {
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+      transition: transform 0.12s;
+    }
+
+    .btn-download-iphone {
+      background: #1E293B;
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+      transition: transform 0.12s;
+    }
+
+    .btn-download-android:hover, .btn-download-iphone:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .app-download-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .github-downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .github-app-card {
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 26px rgba(15, 35, 66, 0.06);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .github-app-card h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .github-app-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .install-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .install-card {
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 26px rgba(15, 35, 66, 0.06);
+      padding: 24px;
+    }
+
+    .install-card h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .install-steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .install-steps li {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.86rem;
+      color: #1E293B;
+      line-height: 1.5;
+    }
+
+    .install-steps li strong {
+      color: var(--navy);
     }
 
     /* ================= PROMO BANNER ================= */
@@ -926,9 +1076,11 @@
       color: #94A3B8;
     }
 
-    @media (max-width: 1050px) { .sandbox-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1050px) {
+      .sandbox-grid, .github-downloads-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 960px) {
-      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3, .app-choice-tabs, .creators-grid { grid-template-columns: 1fr; }
+      .hero-grid, .app-showcase, .app-showcase.reverse, .footer-grid, .pix-grid-3, .app-choice-tabs, .creators-grid, .download-btn-row, .install-guide-grid { grid-template-columns: 1fr; }
       nav { display: none; }
     }
   </style>
@@ -952,6 +1104,8 @@
         <a href="#classes">Classes de Amigo à Guia</a>
         <a href="#ranking">Ranking Unidades</a>
         <a href="#diretor-master">Diretor Master</a>
+        <a href="#baixar-apps">Baixar Apps</a>
+        <a href="#como-instalar">Como Instalar</a>
         <a href="#licenca-pix">Combo, Pix &amp; Cartão</a>
         <a href="#faq">FAQ</a>
         <a href="#sobre-nos">Sobre Nós</a>
@@ -967,19 +1121,19 @@
         <div class="hero-badge">🏕️ Ecossistema Completo para Clubes de Desbravadores</div>
         <h1>Gestão integrada de <span>Classes</span>, <span>Unidades</span> e <span>Diretoria</span></h1>
         <p>
-          A <strong>GL TECNOLOGIA APP</strong> apresenta a suíte completa do <strong>Projeto Líder Luiz Eduardo</strong>: <em>Classes de Amigo à Guia</em>, <em>Ranking Unidades</em> e o <em>App Diretor Master</em> — todos funcionando 100% offline com relatórios oficiais em PDF.
+          A <strong>GL TECNOLOGIA APP</strong> apresenta a suíte completa do <strong>Projeto Líder Luiz Eduardo</strong>: <em>Classes de Amigo à Guia</em>, <em>Ranking Unidades</em> e o <em>App Diretor Master</em> — disponíveis via <strong>Link Smartphone Web App</strong> e <strong>Link Android Instalação APK</strong>, funcionando 100% offline com relatórios oficiais em PDF.
         </p>
 
         <div class="hero-pills">
           <div class="pill">🎓 Classes de Amigo à Guia (v2.2)</div>
           <div class="pill">🏆 Ranking Unidades (v2.0)</div>
           <div class="pill">⭐ App Diretor Master (v2.0)</div>
-          <div class="pill">🎁 Promoção Combo 30 Apps</div>
+          <div class="pill">📱 Smartphone Web App + 🤖 Android APK</div>
         </div>
 
         <div class="hero-actions">
-          <a href="#licenca-pix" onclick="aplicarComboPromocional()" class="btn-primary">🎁 Aproveitar Combo 30 Apps + 2 Grátis</a>
-          <a href="#sobre-nos" class="btn-outline">👥 Conheça a Equipe</a>
+          <a href="#baixar-apps" class="btn-primary">📥 Baixar Aplicativos (GitHub)</a>
+          <a href="#licenca-pix" onclick="aplicarComboPromocional()" class="btn-outline">🎁 Combo 30 Apps + 2 Grátis</a>
         </div>
       </div>
 
@@ -1008,6 +1162,26 @@
         <p>
           Acompanhe o progresso de cada desbravador desde <strong>Amigo &amp; Avançada (10 anos)</strong> até <strong>Guia</strong>. Cada requisito concluído soma XP, evolui a patente (ex.: <em>Patente: Aspirante • 220 / 300 XP</em>) e alimenta automaticamente o relatório imprimível.
         </p>
+
+        <!-- BOTÕES CLASSES -->
+        <div class="app-download-box">
+          <div class="app-download-box-title">
+            <span>📥 Classes de Amigo à Guia (v2.2)</span>
+            <span style="font-size:0.74rem;color:var(--orange-dark);">Ativação por senha após compra</span>
+          </div>
+          <div class="download-btn-row">
+            <a id="btnSmartphoneClasse" href="https://gltecnologiaapp-svg.github.io/rpg-desbravadores/" target="_blank" rel="noopener" class="btn-download-iphone" onclick="verificarLinkApp(event, 'classe', 'smartphone')">
+              📱 Link Smartphone Web App
+            </a>
+            <a id="btnAndroidClasse" href="https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appClassesAmigo.guia.apk" target="_blank" rel="noopener" class="btn-download-android" onclick="verificarLinkApp(event, 'classe', 'android')">
+              🤖 Link Android Instalação APK
+            </a>
+          </div>
+          <div class="app-download-note">
+            Acesse pelo <strong>Link Smartphone Web App</strong> ou baixe pelo <strong>Link Android Instalação APK</strong>.
+          </div>
+        </div>
+
         <ul class="feature-list">
           <li><span>🧭</span><div><strong>Trilha Dividida (Física e Espiritual):</strong> Navegação visual por fases (#1 Idade Mínima, #2 Membro Ativo, #3 Voto e Lei, #4 Livro de Leitura, #5 Vaso de Barro até #33 Especialidade Missionária/Agrícola).</div></li>
           <li><span>🪪</span><div><strong>Ficha Cadastral do Desbravador:</strong> Foto 3×4 pela câmera, Nome Completo, Data de Nascimento com cálculo automático de idade, Celular, CPF, Pai, Mãe, Tipo Sanguíneo e Alergias.</div></li>
@@ -1049,6 +1223,26 @@
         <p>
           Desenvolvido para o <strong>Clube Desbravador</strong> (ex.: <em>Unidade Falcão</em>), organiza lançamentos por data, horário de referência e período, gerando o <strong>Ranking PDF</strong> e exportando o backup <code>.json</code> para o Diretor Master.
         </p>
+
+        <!-- BOTÕES RANKING -->
+        <div class="app-download-box">
+          <div class="app-download-box-title">
+            <span>📥 Ranking Unidades (v2.0)</span>
+            <span style="font-size:0.74rem;color:var(--orange-dark);">Ativação por senha após compra</span>
+          </div>
+          <div class="download-btn-row">
+            <a id="btnSmartphoneRanking" href="https://gltecnologiaapp-svg.github.io/ranking-unidades/" target="_blank" rel="noopener" class="btn-download-iphone" onclick="verificarLinkApp(event, 'ranking', 'smartphone')">
+              📱 Link Smartphone Web App
+            </a>
+            <a id="btnAndroidRanking" href="https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appRankunidades.apk" target="_blank" rel="noopener" class="btn-download-android" onclick="verificarLinkApp(event, 'ranking', 'android')">
+              🤖 Link Android Instalação APK
+            </a>
+          </div>
+          <div class="app-download-note">
+            Acesse pelo <strong>Link Smartphone Web App</strong> ou baixe pelo <strong>Link Android Instalação APK</strong>.
+          </div>
+        </div>
+
         <ul class="feature-list">
           <li><span>⏱️</span><div><strong>1. Clube, Unidade, Dia e Horário:</strong> Regra automática de horário (até <code>+5 min = 100% dos pontos</code>; após = metade) e botão <em>Somar Dia para Todos</em>.</div></li>
           <li><span>⭐</span><div><strong>2. Meta 5 Estrelas (+500 pts):</strong> Define a quantidade de integrantes da unidade (ex.: 6, 8, 10) e calcula automaticamente quanto falta para a premiação 5 estrelas.</div></li>
@@ -1080,6 +1274,26 @@
         <p>
           O <strong>App Diretor Master</strong> recebe os arquivos <code>.json</code> exportados pelos conselheiros no <em>Ranking Unidades</em>, soma automaticamente a pontuação de cada unidade e calcula o nível de estrelas (de <strong>1★</strong> a <strong>5★</strong>) e o destaque individual de <em>Conselheiros</em>, <em>Capitães</em> e <em>Secretários</em>.
         </p>
+
+        <!-- BOTÕES DIRETOR MASTER -->
+        <div class="app-download-box">
+          <div class="app-download-box-title">
+            <span>📥 App Diretor Master (v2.0)</span>
+            <span style="font-size:0.74rem;color:var(--orange-dark);">Ativação por senha após compra</span>
+          </div>
+          <div class="download-btn-row">
+            <a id="btnSmartphoneMaster" href="https://gltecnologiaapp-svg.github.io/DiretorMasterapp/" target="_blank" rel="noopener" class="btn-download-iphone" onclick="verificarLinkApp(event, 'master', 'smartphone')">
+              📱 Link Smartphone Web App
+            </a>
+            <a id="btnAndroidMaster" href="https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appDiretorMaster.apk" target="_blank" rel="noopener" class="btn-download-android" onclick="verificarLinkApp(event, 'master', 'android')">
+              🤖 Link Android Instalação APK
+            </a>
+          </div>
+          <div class="app-download-note">
+            Acesse pelo <strong>Link Smartphone Web App</strong> ou baixe pelo <strong>Link Android Instalação APK</strong>.
+          </div>
+        </div>
+
         <ul class="feature-list">
           <li><span>📥</span><div><strong>Importação Consolidada (.json):</strong> Botão <strong>Puxar Backups dos Conselheiros (.json)</strong> que reúne todas as unidades do clube (ex.: <em>Unidade Pantera • 1045 pts • ★★★★★ 100%</em>) em um único painel.</div></li>
           <li><span>⭐</span><div><strong>Aba Cinco Estrelas (Valor Total e Porcentagens):</strong> Configure o <em>Valor total de 5 estrelas (pontos)</em> e defina as porcentagens personalizadas para <strong>5★ (100%)</strong>, <strong>4★ (70%)</strong>, <strong>3★</strong>, <strong>2★</strong> e <strong>1★</strong>.</div></li>
@@ -1099,6 +1313,100 @@
 
       <div class="phone-frame">
         <div class="phone-screen light-ui" id="dmPhoneScreen"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABA PARA BAIXAR OS APLICATIVOS DO GITHUB ================= -->
+  <section id="baixar-apps" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Downloads Oficiais • GitHub Release V2.2</div>
+      <h2>Baixar Aplicativos (GitHub)</h2>
+      <p>Acesse o Link Smartphone Web App ou baixe diretamente os instaladores APK salvos no GitHub.</p>
+    </div>
+
+    <div class="github-downloads-grid">
+      <div class="github-app-card">
+        <div>
+          <span class="version-chip">Versão 2.2</span>
+          <h3>🎓 Classes de Amigo à Guia</h3>
+          <p>Arquivo APK: <code>appClassesAmigo.guia.apk</code></p>
+        </div>
+        <div class="download-btn-row">
+          <a href="https://gltecnologiaapp-svg.github.io/rpg-desbravadores/" target="_blank" rel="noopener" class="btn-download-iphone">
+            📱 Link Smartphone Web App
+          </a>
+          <a href="https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appClassesAmigo.guia.apk" target="_blank" rel="noopener" class="btn-download-android">
+            🤖 Link Android Instalação APK
+          </a>
+        </div>
+      </div>
+
+      <div class="github-app-card">
+        <div>
+          <span class="version-chip">Versão 2.0</span>
+          <h3>🏆 Ranking Unidades</h3>
+          <p>Arquivo APK: <code>appRankunidades.apk</code></p>
+        </div>
+        <div class="download-btn-row">
+          <a href="https://gltecnologiaapp-svg.github.io/ranking-unidades/" target="_blank" rel="noopener" class="btn-download-iphone">
+            📱 Link Smartphone Web App
+          </a>
+          <a href="https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appRankunidades.apk" target="_blank" rel="noopener" class="btn-download-android">
+            🤖 Link Android Instalação APK
+          </a>
+        </div>
+      </div>
+
+      <div class="github-app-card">
+        <div>
+          <span class="version-chip">Versão 2.0</span>
+          <h3>⭐ App Diretor Master</h3>
+          <p>Arquivo APK: <code>appDiretorMaster.apk</code></p>
+        </div>
+        <div class="download-btn-row">
+          <a href="https://gltecnologiaapp-svg.github.io/DiretorMasterapp/" target="_blank" rel="noopener" class="btn-download-iphone">
+            📱 Link Smartphone Web App
+          </a>
+          <a href="https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appDiretorMaster.apk" target="_blank" rel="noopener" class="btn-download-android">
+            🤖 Link Android Instalação APK
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ORIENTAÇÕES DE INSTALAÇÃO (APENAS 2 CONFIGURAÇÕES) ================= -->
+  <section id="como-instalar" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <div class="eyebrow">Guia de Instalação</div>
+      <h2>Informações de Instalação: Smartphone Web App e Android APK</h2>
+      <p>Orientações para usar o Link Smartphone Web App no celular e instalar pelo Link Android Instalação APK.</p>
+    </div>
+
+    <div class="install-guide-grid">
+      <!-- 1. LINK SMARTPHONE WEB APP -->
+      <div class="install-card">
+        <h3>📱 Link Smartphone Web App</h3>
+        <p>Acesse o aplicativo direto no navegador do smartphone e fixe na tela inicial do aparelho:</p>
+        <ol class="install-steps">
+          <li><strong>1. Abra o Link Smartphone Web App:</strong> Toque no botão <strong>"Link Smartphone Web App"</strong> do aplicativo desejado para abrir no navegador do celular.</li>
+          <li><strong>2. Fixe na tela inicial do aparelho:</strong> No iPhone (Safari), toque em <em>Compartilhar</em> &rarr; <em>Adicionar à Tela de Início</em>. No Android (Chrome), toque nos três pontinhos (<code>⋮</code>) &rarr; <em>Adicionar à tela inicial</em> ou <em>Instalar aplicativo</em>.</li>
+          <li><strong>3. Ative com a senha:</strong> Abra pelo ícone criado na tela do smartphone e digite a <strong>senha liberada</strong> após a confirmação do pagamento.</li>
+          <li><strong>4. Faça backup (.json):</strong> Exporte o <strong>Backup (.json)</strong> periodicamente para manter seus registros sempre protegidos.</li>
+        </ol>
+      </div>
+
+      <!-- 2. LINK ANDROID INSTALAÇÃO APK -->
+      <div class="install-card">
+        <h3>🤖 Link Android Instalação APK</h3>
+        <p>Baixe e instale o aplicativo nativo em celulares e tablets Android pelo arquivo APK:</p>
+        <ol class="install-steps">
+          <li><strong>1. Baixe pelo Link Android Instalação APK:</strong> Toque no botão verde <strong>"Link Android Instalação APK"</strong> do aplicativo desejado e aguarde o download concluir.</li>
+          <li><strong>2. Abra o arquivo baixado:</strong> Toque no arquivo na notificação de download ou abra a pasta <strong>Downloads</strong> do celular e toque no arquivo APK.</li>
+          <li><strong>3. Libere a instalação:</strong> Se o Android solicitar permissão, toque em <em>Configurações</em> e ative <strong>"Permitir desta fonte"</strong> (<em>Instalar apps desconhecidos</em>).</li>
+          <li><strong>4. Instale e ative a licença:</strong> Toque em <strong>Instalar</strong>, abra o aplicativo no aparelho e digite a <strong>senha de ativação</strong> enviada após o pagamento.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -1201,7 +1509,7 @@
         </a>
       </div>
 
-      <!-- RESULTADO DO PIX PARA O CLIENTE (SEM EXPOR A SENHA ANTES DO PAGAMENTO) -->
+      <!-- RESULTADO DO PIX PARA O CLIENTE -->
       <div id="pixResultadoBox" class="pix-result-box">
         <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
           <div>
@@ -1235,14 +1543,6 @@
           <a id="btnEnviarComprovanteGabriela" href="https://wa.me/5592992230892" target="_blank" rel="noopener" class="btn-sm" style="background: #0F766E;">
             📲 Enviar Mesma Mensagem para Gabriela
           </a>
-          <button type="button" class="btn-sm" style="background: var(--navy);" onclick="verificarLiberacaoCliente()">
-            🔄 Já paguei — Verificar Liberação da Senha
-          </button>
-        </div>
-
-        <div id="boxSenhaLiberada" style="display:none; margin-top: 12px; background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 12px; padding: 12px; color: #14532D;">
-          <strong>✅ Pagamento Confirmado! Sua senha de ativação é:</strong>
-          <div id="senhaLiberadaFinal" style="font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; margin-top: 4px; color: #0F2342;"></div>
         </div>
       </div>
 
@@ -1472,14 +1772,14 @@
 
       <div class="faq-group-card">
         <h3>📱 Plataformas, Acesso, Requisitos Técnicos e Backup (34 a 46)</h3>
-        <details class="faq-item"><summary>34. Os aplicativos estão disponíveis para Android e iOS?</summary><p>O foco nativo com APK é para Android, além de existir versão web/HTML para uso em navegador. Para verificar disponibilidade em outros formatos ou dispositivos, fale com o suporte.</p></details>
+        <details class="faq-item"><summary>34. Como os aplicativos funcionam no Smartphone e no Android?</summary><p>Disponibilizamos o <strong>Link Smartphone Web App</strong> para acesso no smartphone e o <strong>Link Android Instalação APK</strong> para baixar e instalar o aplicativo em dispositivos Android.</p></details>
         <details class="faq-item"><summary>35. É necessário criar uma conta para utilizar os aplicativos?</summary><p>Não é preciso criar conta com e-mail e senha tradicional para utilizar o aplicativo; a liberação é feita por senha de ativação/licença.</p></details>
         <details class="faq-item"><summary>36. Como vincular meu cadastro ao clube?</summary><p>Basta preencher o nome do clube e os dados da unidade ou participante nos campos do aplicativo e utilizar a licença correspondente ao seu clube.</p></details>
         <details class="faq-item"><summary>37. É possível utilizar o mesmo acesso em outro celular?</summary><p>A validação por senha controla o limite de aparelhos permitido para aquela licença; caso o limite já esteja completo, será necessária nova vaga ou nova licença.</p></details>
         <details class="faq-item"><summary>38. É possível trocar o dispositivo sem perder as informações?</summary><p>Sim, exportando o backup .json antes da troca e restaurando o arquivo no novo aparelho.</p></details>
         <details class="faq-item"><summary>39. Como adicionar novos participantes ao clube?</summary><p>No Ranking Unidades, basta cadastrar novos integrantes na seção da unidade; no app de Classes, preenche-se ou cadastra-se a ficha do novo desbravador.</p></details>
         <details class="faq-item"><summary>40. O diretor precisa realizar algum procedimento para liberar os acessos?</summary><p>Quando o fluxo envolve liberação de pedidos/senhas ou validação de regras e convidados da diretoria, o responsável confirma a liberação conforme o procedimento acordado.</p></details>
-        <details class="faq-item"><summary>41. Existe alguma exigência mínima de armazenamento ou versão do sistema operacional?</summary><p>Recomenda-se um aparelho Android atualizado com espaço livre suficiente para o aplicativo, fotos anexadas, backups .json e relatórios em PDF.</p></details>
+        <details class="faq-item"><summary>41. Existe alguma exigência mínima de armazenamento ou versão do sistema operacional?</summary><p>Recomenda-se um aparelho atualizado com espaço livre suficiente para o aplicativo, fotos anexadas, backups .json e relatórios em PDF.</p></details>
         <details class="faq-item"><summary>42. É possível salvar o backup no Google Drive?</summary><p>Sim. Após gerar o arquivo de backup .json ou o PDF no aparelho, você pode enviá-lo ou salvá-lo no Google Drive pelo gerenciador de arquivos ou opção de compartilhamento.</p></details>
         <details class="faq-item"><summary>43. Com que frequência é recomendado realizar o backup?</summary><p>Recomenda-se fazer backup após cada reunião ou evento importante do clube, ou pelo menos semanalmente.</p></details>
         <details class="faq-item"><summary>44. O que acontece com os dados se eu desinstalar o aplicativo?</summary><p>Os dados guardados localmente no armazenamento interno do aplicativo são removidos ao desinstalar ou limpar os dados do app, por isso mantenha sempre um backup .json guardado fora do app.</p></details>
@@ -1597,9 +1897,9 @@
       <div>
         <h4>Sistemas Publicados</h4>
         <ul style="list-style: none; font-size: 0.86rem; display: grid; gap: 6px;">
-          <li>• Classes de Amigo à Guia (v2.2)</li>
-          <li>• Ranking Unidades — Clube Desbravador (v2.0)</li>
-          <li>• App Diretor Master — Quadro 5 Estrelas (v2.0)</li>
+          <li>• Classes de Amigo à Guia (v2.2) — Smartphone Web App &amp; Android APK</li>
+          <li>• Ranking Unidades (v2.0) — Smartphone Web App &amp; Android APK</li>
+          <li>• App Diretor Master (v2.0) — Smartphone Web App &amp; Android APK</li>
           <li style="color: #FBBF24; font-weight: 700;">• Combo 30 Classes + 1 Ranking + 1 Diretor Master Grátis</li>
         </ul>
       </div>
@@ -1638,6 +1938,59 @@
     const FIREBASE_URL = 'https://gl-tecnologia-licencas-default-rtdb.firebaseio.com';
     const VALOR_UNITARIO = 30.00;
     const SENHA_ADMIN = 'Glpjapp156#';
+
+    /* =====================================================================
+       LINKS DE SMARTPHONE WEB APP E LINKS ANDROID INSTALAÇÃO APK (GITHUB)
+       ===================================================================== */
+    const LINKS_APPS = {
+      classe: {
+        nome: 'Classes de Amigo à Guia (v2.2)',
+        smartphone: 'https://gltecnologiaapp-svg.github.io/rpg-desbravadores/',
+        android: 'https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appClassesAmigo.guia.apk'
+      },
+      ranking: {
+        nome: 'Ranking Unidades (v2.0)',
+        smartphone: 'https://gltecnologiaapp-svg.github.io/ranking-unidades/',
+        android: 'https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appRankunidades.apk'
+      },
+      master: {
+        nome: 'App Diretor Master (v2.0)',
+        smartphone: 'https://gltecnologiaapp-svg.github.io/DiretorMasterapp/',
+        android: 'https://github.com/gltecnologiaapp-svg/GLTecnologiasite/releases/download/V2.2/appDiretorMaster.apk'
+      }
+    };
+
+    function inicializarLinksDownload() {
+      const mapa = [
+        { id: 'btnSmartphoneClasse', url: LINKS_APPS.classe.smartphone },
+        { id: 'btnAndroidClasse', url: LINKS_APPS.classe.android },
+        { id: 'btnSmartphoneRanking', url: LINKS_APPS.ranking.smartphone },
+        { id: 'btnAndroidRanking', url: LINKS_APPS.ranking.android },
+        { id: 'btnSmartphoneMaster', url: LINKS_APPS.master.smartphone },
+        { id: 'btnAndroidMaster', url: LINKS_APPS.master.android }
+      ];
+      mapa.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el && item.url && !item.url.startsWith('COLE_AQUI')) {
+          el.href = item.url;
+        }
+      });
+    }
+
+    function verificarLinkApp(event, appKey, plataforma) {
+      const appInfo = LINKS_APPS[appKey];
+      const url = appInfo ? appInfo[plataforma] : '';
+      if (!url || url.startsWith('COLE_AQUI')) {
+        event.preventDefault();
+        const nomePlat = plataforma === 'android' ? 'Link Android Instalação APK' : 'Link Smartphone Web App';
+        const msgWpp = encodeURIComponent(
+          `Olá Luiz Eduardo! Gostaria de receber o *${nomePlat}* de *${appInfo.nome}*.`
+        );
+        if (confirm(`O ${nomePlat} de ${appInfo.nome} ainda não foi preenchido no código do site.\n\nDeseja solicitar agora pelo WhatsApp?`)) {
+          window.open(`https://wa.me/5592993939567?text=${msgWpp}`, '_blank', 'noopener');
+        }
+      }
+    }
 
     const DADOS_PAGBANK = {
       chavePix: 'f43522b2-a497-4994-887a-70957411496d',
@@ -1887,7 +2240,6 @@
       }
 
       document.getElementById('pixResultadoBox').style.display = 'block';
-      document.getElementById('boxSenhaLiberada').style.display = 'none';
       document.getElementById('pedidoCodigoTexto').textContent = `${pedidoId} • ${appSelecionadoNome}`;
       document.getElementById('statusPedidoBadge').style.color = '#B45309';
       document.getElementById('statusPedidoBadge').textContent = '🔒 Aguardando Pagamento Pix';
@@ -1920,31 +2272,6 @@
         navigator.clipboard.writeText(campo.value).catch(() => {});
       }
       alert('Código Pix Copia e Cola copiado! Abra o app do seu banco para pagar.');
-    }
-
-    async function verificarLiberacaoCliente() {
-      if (!pedidoAtualCodigo) {
-        alert('Gere um pedido Pix primeiro.');
-        return;
-      }
-
-      try {
-        const resp = await fetch(`${FIREBASE_URL}/pedidos/${encodeURIComponent(pedidoAtualCodigo)}.json`);
-        const pedido = await resp.json();
-
-        if (pedido && pedido.pago === true) {
-          document.getElementById('statusPedidoBadge').style.color = 'var(--green)';
-          document.getElementById('statusPedidoBadge').textContent = '✅ Pago e Liberado';
-          document.getElementById('boxSenhaLiberada').style.display = 'block';
-          const infoCombo = pedido.combo_brinde ? ` | Brinde: ${pedido.combo_brinde}` : '';
-          document.getElementById('senhaLiberadaFinal').textContent = `${pedido.senha} (${pedido.aplicativo || appSelecionadoNome})${infoCombo}`;
-          document.getElementById('validarSenhaInput').value = pedido.senha;
-        } else {
-          alert('Pagamento ainda pendente de confirmação. Envie o comprovante no WhatsApp para liberar.');
-        }
-      } catch (err) {
-        alert('Erro ao consultar o status: ' + err.message);
-      }
     }
 
     async function abrirPainelAdmin() {
@@ -2322,6 +2649,7 @@
       URL.revokeObjectURL(url);
     }
 
+    inicializarLinksDownload();
     showClsScreen('inicial');
     showRkScreen('lancamento');
     showDmScreen('quadro');
